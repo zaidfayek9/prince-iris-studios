@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en" data-screen="home">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prince Iris Studios — Captain Art</title>
+<meta name="description" content="Captain Art — a sea story by Prince Iris Studios. Two volumes, pages one after another.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232b1842'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='13' fill='%23c9a7f2' text-anchor='middle'%3EPI%3C/text%3E%3C/svg%3E">
+<link rel="preload" as="image" href="assets/art/prince-iris-logo.png">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div class="board" aria-hidden="true"></div>
+
+<!-- ===================== INTRO (home, first visit only) =====================
+     A board settles, the player's king (the Prince Iris logo) steps one square
+     and stands, the rival king tips over, the studio name lands.
+     Turned on by assets/js/site.js; skipped on any touch, click, scroll or Esc. -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-stage">
+    <div class="intro-board">
+      <span class="intro-ground" aria-hidden="true"></span>
+      <span class="intro-piece intro-hero">
+        <img src="assets/art/prince-iris-logo.png" alt="Prince Iris" width="990" height="990" decoding="async">
+      </span>
+      <span class="intro-piece intro-rival" aria-hidden="true">
+        <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <rect x="47" y="4" width="6" height="17" rx="1.5"/>
+          <rect x="40" y="9" width="20" height="6" rx="1.5"/>
+          <path d="M30 41 L30 22 L40 33 L50 19 L60 33 L70 22 L70 41 Z"/>
+          <path d="M34 41 H66 L68 68 H32 Z"/>
+          <rect x="28" y="68" width="44" height="13" rx="3"/>
+        </svg>
+      </span>
+      <span class="intro-veil"></span>
+      <p class="intro-word"><span>Prince Iris</span><span>Studios</span></p>
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <!-- ===================== HOME ===================== -->
+  <section class="screen screen--dark is-active" id="home">
+    <div class="wrap">
+      <header class="topbar">
+        <a class="brand" href="#home">
+          <img class="brand-logo" src="assets/art/prince-iris-logo.png" alt="" width="990" height="990" decoding="async">
+          <span class="brand-name">Prince Iris Studios</span>
+        </a>
+        <nav class="nav" aria-label="Main">
+          <a href="#volumes">Two Comics</a>
+          <a href="#volumes">Pirates</a>
+          <a href="#about">About</a>
+          <span class="nav-soon" tabindex="0">Story<span class="soon">soon</span></span>
+          <a href="#gallery">Gallery</a>
+        </nav>
+        <span class="stamp" aria-hidden="true">PI</span>
+      </header>
+
+      <div class="home-panel">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">Comics &middot; a sea story</p>
+            <h1>Captain Art</h1>
+            <p class="lede">A young noble joins the crew of Captain John Art, and finds himself as noble, surgeon and sailor on the open sea.</p>
+
+            <div class="hero-foot">
+              <a class="btn" href="#volumes">Open the volumes <span aria-hidden="true">&rarr;</span></a>
+              <p class="note">Six volumes, one chapter at a time.</p>
+            </div>
+          </div>
+
+          <div class="ph-cover" data-slot>
+            <span class="ph-kicker">Placeholder</span>
+            <span class="ph-title">Cover artwork slot &mdash; your own image</span>
+            <img class="art art-fit" data-art="assets/art/featured-cover" alt="Captain Art cover artwork">
+          </div>
+        </div>
+
+        <aside class="links">
+          <h2>Links</h2>
+          <ul>
+            <li><a href="https://m.youtube.com/@Prince-Iris-Studios" target="_blank" rel="noopener"><span>YouTube</span><span class="ar" aria-hidden="true">&#8599;</span></a></li>
+            <li><a href="https://www.instagram.com/prince_iris_studios" target="_blank" rel="noopener"><span>Instagram</span><span class="ar" aria-hidden="true">&#8599;</span></a></li>
+            <li><a href="https://www.tiktok.com/@princeirisstudios" target="_blank" rel="noopener"><span>TikTok</span><span class="ar" aria-hidden="true">&#8599;</span></a></li>
+            <li><a href="#" data-link="discord"><span>Discord</span><span class="ar" aria-hidden="true">&#8599;</span></a></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== VOLUMES ===================== -->
+  <section class="screen screen--dark theme-dark" id="volumes">
+    <div class="wrap">
+      <header class="topbar">
+        <a class="brand" href="#home">
+          <img class="brand-logo" src="assets/art/prince-iris-logo.png" alt="" width="990" height="990" decoding="async">
+          <span class="brand-name">Prince Iris Studios</span>
+        </a>
+        <nav class="nav" aria-label="Main">
+          <a href="#volumes">Two Comics</a>
+          <a href="#volumes">Pirates</a>
+          <a href="#about">About</a>
+          <span class="nav-soon" tabindex="0">Story<span class="soon">soon</span></span>
+          <a href="#gallery">Gallery</a>
+        </nav>
+        <a class="back" href="#home">&larr; Home</a>
+      </header>
+
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Library</p>
+          <h1>Comics</h1>
+          <p>Two comics from the studio. Captain Art is running now. Pick a volume, then a chapter.</p>
+        </div>
+      </div>
+
+      <!-- comics and volumes are drawn by assets/js/site.js from COMICS -->
+      <div class="cgrid" id="cgrid"></div>
+
+      <div class="subhead">
+        <h2>Captain Art &middot; Volumes</h2>
+        <p>Vol.1 is open. The rest arrive as they are drawn.</p>
+      </div>
+
+      <div class="vgrid" id="vgrid"></div>
+    </div>
+  </section>
+
+  <!-- ===================== CHAPTERS ===================== -->
+  <section class="screen screen--dark theme-dark" id="chapters">
+    <div class="wrap">
+      <header class="topbar">
+        <a class="brand" href="#home">
+          <img class="brand-logo" src="assets/art/prince-iris-logo.png" alt="" width="990" height="990" decoding="async">
+          <span class="brand-name">Prince Iris Studios</span>
+        </a>
+        <nav class="nav" aria-label="Main">
+          <a href="#volumes">Two Comics</a>
+          <a href="#volumes">Pirates</a>
+          <a href="#about">About</a>
+          <span class="nav-soon" tabindex="0">Story<span class="soon">soon</span></span>
+          <a href="#gallery">Gallery</a>
+        </nav>
+        <a class="back" href="#volumes">&larr; Back to volumes</a>
+      </header>
+
+      <div class="page-head">
+        <div>
+          <p class="eyebrow" id="ch-series">Captain Art</p>
+          <h1 id="ch-title">Vol.1 &middot; Before the mast</h1>
+          <p id="ch-sub">Pick a chapter. Its pages open in the reader, right to left.</p>
+        </div>
+      </div>
+
+      <!-- chapters are drawn by assets/js/site.js from COMICS -->
+      <div class="chgrid" id="chgrid"></div>
+    </div>
+  </section>
+
+  <!-- ===================== VOLUME OPEN (READER) ===================== -->
+  <section class="screen screen--dark theme-dark" id="volume">
+    <div class="wrap">
+      <div class="reader-bar">
+        <a class="back" href="#volume/1" id="reader-back">&larr; Back to chapters</a>
+        <div class="reader-title">
+          <h1 id="reader-name">Volume 1</h1>
+          <span id="reader-series">Captain Art</span>
+        </div>
+        <span class="chip" id="reader-count">0 pages</span>
+      </div>
+
+      <div class="reader">
+        <div class="stage is-flip" id="stage" data-mode="flip">
+          <!-- pages are rendered by assets/js/site.js -->
+        </div>
+
+        <div class="reader-controls">
+          <button class="pgbtn" id="prev" type="button" aria-label="Previous page">&rarr;</button>
+          <span class="pgcount" id="pgcount" aria-live="polite">Page 01 / 01</span>
+          <button class="pgbtn" id="next" type="button" aria-label="Next page">&larr;</button>
+          <button class="modebtn" id="mode" type="button" aria-pressed="false">Scroll view</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ABOUT ===================== -->
+  <section class="screen screen--paper" id="about">
+    <div class="wrap">
+      <header class="topbar">
+        <a class="brand" href="#home">
+          <img class="brand-logo" src="assets/art/prince-iris-logo.png" alt="" width="990" height="990" decoding="async">
+          <span class="brand-name">Prince Iris Studios</span>
+        </a>
+        <nav class="nav" aria-label="Main">
+          <a href="#volumes">Two Comics</a>
+          <a href="#volumes">Pirates</a>
+          <a href="#about">About</a>
+          <span class="nav-soon" tabindex="0">Story<span class="soon">soon</span></span>
+          <a href="#gallery">Gallery</a>
+        </nav>
+        <a class="back" href="#home">&larr; Home</a>
+      </header>
+
+      <div class="page-head">
+        <div>
+          <h1>About</h1>
+          <p>The artist, and the studio.</p>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <article class="about-card">
+          <h2>The artist</h2>
+          <div class="text-slot">
+            <b>Placeholder</b>
+            <i>Your text goes here &mdash; a few lines about you as an artist.</i>
+          </div>
+        </article>
+
+        <article class="about-card">
+          <h2>Prince Iris Studios</h2>
+          <div class="text-slot">
+            <b>Placeholder</b>
+            <i>Your text goes here &mdash; a few lines about the studio.</i>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== GALLERY (soon note only) ===================== -->
+  <section class="screen screen--paper" id="gallery">
+    <div class="wrap">
+      <header class="topbar">
+        <a class="brand" href="#home">
+          <img class="brand-logo" src="assets/art/prince-iris-logo.png" alt="" width="990" height="990" decoding="async">
+          <span class="brand-name">Prince Iris Studios</span>
+        </a>
+        <nav class="nav" aria-label="Main">
+          <a href="#volumes">Two Comics</a>
+          <a href="#volumes">Pirates</a>
+          <a href="#about">About</a>
+          <span class="nav-soon" tabindex="0">Story<span class="soon">soon</span></span>
+          <a href="#gallery">Gallery</a>
+        </nav>
+        <a class="back" href="#home">&larr; Home</a>
+      </header>
+
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Art</p>
+          <h1>Gallery</h1>
+          <p>Artwork and concept art from the studio. Tap a post to open it.</p>
+        </div>
+      </div>
+
+      <!-- filled by assets/js/site.js from the GALLERY list -->
+      <div class="gal-grid" id="gal-grid" hidden></div>
+
+      <div class="soon-note" id="gal-soon">
+        <p><span lang="ar" dir="rtl">قريبًا</span></p>
+        <a class="btn btn--ink" href="#home">Back home</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== LIGHTBOX (gallery) ===================== -->
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close" id="lb-close" type="button" aria-label="Close">&times;</button>
+  <div class="lb-stage" id="lb-stage">
+    <button class="lb-nav lb-prev" id="lb-prev" type="button" aria-label="Previous image" hidden>&lsaquo;</button>
+    <img id="lb-img" alt="">
+    <button class="lb-nav lb-next" id="lb-next" type="button" aria-label="Next image" hidden>&rsaquo;</button>
+  </div>
+  <div class="lb-foot">
+    <p class="lb-cap" id="lb-cap"></p>
+    <span class="lb-count" id="lb-count" hidden></span>
+  </div>
+</div>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>
