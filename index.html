@@ -87,27 +87,35 @@
 
   /* ---------- reader ---------- */
   .reader{margin-top:22px;padding:26px 30px 28px}
-  .reader-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-  .back{background:transparent;color:var(--gold);border:1.5px solid rgba(243,237,120,.6);
-    border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px}
-  .reader-bar .rt{line-height:1.2}
-  .reader-bar .rt b{font-family:Georgia,serif;font-size:19px;display:block;font-weight:500}
-  .reader-bar .rt span{color:var(--muted);font-size:12.5px}
-  .reader-bar .chip{margin-inline-start:auto;background:var(--gold);color:#000;font-weight:800;
-    font-size:12.5px;border-radius:999px;padding:7px 13px}
+  /* chapter head, same order as the live chapter route:
+     back link, chapter title, series line, page count, then the modes */
+  .back{display:block;background:transparent;border:0;color:var(--lav);padding:6px 0;
+    font-weight:700;font-size:13px;letter-spacing:.22em;text-align:start}
+  .back:hover{color:var(--gold)}
+  .reader h2{margin:14px 0 8px}
+  .reader .series{color:var(--muted);letter-spacing:.28em;font-size:12.5px;font-weight:600;margin:0}
+  .reader .chip{display:inline-block;margin-top:16px;border:1.5px solid rgba(201,167,235,.55);
+    color:var(--lav);font-weight:700;letter-spacing:.18em;font-size:12.5px;
+    border-radius:999px;padding:8px 16px}
 
-  /* mode switch: FLIP (default, as now) · SCROLL · BOOK (new) */
-  .modes{display:flex;gap:6px;margin:20px auto 4px;max-width:520px;
-    background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:999px;padding:6px}
-  .modes button{flex:1;border:0;background:transparent;color:var(--muted);border-radius:999px;
-    font-weight:800;letter-spacing:.14em;font-size:13px;padding:11px 6px;position:relative}
+  /* mode switch: FLIP (default, as now) · SCROLL · BOOK (new).
+     Sticky, directly above the page, so it is visible in the chapter
+     reader on mobile even after scrolling down to the cover. */
+  .modes{position:sticky;top:10px;z-index:60;display:flex;gap:6px;
+    margin:18px auto 0;max-width:520px;
+    background:rgba(28,11,51,.97);border:1.5px solid rgba(243,237,120,.55);
+    border-radius:999px;padding:6px;box-shadow:0 14px 34px rgba(0,0,0,.55)}
+  .modes button{flex:1;border:0;background:transparent;color:#e9defc;border-radius:999px;
+    font-weight:800;letter-spacing:.14em;font-size:14px;padding:13px 6px;position:relative}
   .modes button[aria-pressed="true"]{background:var(--lav);color:#24103f}
+  .modes button[data-mode-btn="book"]{box-shadow:inset 0 0 0 1.5px rgba(243,237,120,.8)}
+  .modes button[data-mode-btn="book"][aria-pressed="true"]{background:var(--gold);color:#000}
   .modes button .new{position:absolute;top:-9px;inset-inline-end:8px;background:var(--gold);color:#000;
     font-size:9.5px;letter-spacing:.08em;border-radius:999px;padding:2px 7px}
-  .mode-note{text-align:center;color:var(--muted);font-size:13.5px;margin:10px 0 0}
+  .mode-note{text-align:center;color:var(--muted);font-size:13.5px;margin:14px 0 0}
   .mode-note b{color:var(--gold)}
 
-  .stage{display:none;justify-content:center;margin-top:20px}
+  .stage{display:none;justify-content:center;margin-top:16px}
   body[data-mode="flip"] .stage-flip{display:flex}
   body[data-mode="scroll"] .stage-scroll{display:block}
   body[data-mode="book"] .stage-book{display:flex;flex-direction:column;align-items:center}
@@ -130,7 +138,7 @@
   .scroll-box figcaption{color:var(--muted);font-size:13px;text-align:center;margin-top:8px}
 
   /* BOOK: choosing BOOK reveals the full library shelf, above the open volume */
-  .book-shelf{width:min(860px,100%);margin:2px 0 30px;animation:shelf-in .45s ease both}
+  .book-shelf{width:min(860px,100%);margin:2px 0 30px;scroll-margin-top:92px;animation:shelf-in .45s ease both}
   @keyframes shelf-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
   .book-shelf-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin:0 2px 14px}
   .book-shelf-head b{font-family:Georgia,serif;font-weight:500;font-size:clamp(20px,3.4vw,26px);white-space:nowrap}
@@ -217,6 +225,9 @@
     .hero-cover{justify-content:center;padding:20px 24px 6px}
     .hero-side{border-inline-start:0;border-top:1px solid var(--line)}
     .library,.reader{padding:24px 18px 22px}
+    .reader{padding:20px 16px 22px}
+    .modes{top:8px;margin-top:16px}
+    .modes button{font-size:14.5px;padding:14px 4px}
     .binder{width:min(430px,78vw)}
     .book-shelf{margin-bottom:26px}
   }
@@ -293,20 +304,17 @@
 
   <!-- ============ READER: FLIP / SCROLL / BOOK ============ -->
   <section class="reader panel" id="reader" aria-label="Reader">
-    <div class="reader-bar">
-      <button class="back" id="backBtn" type="button">← Back to chapters</button>
-      <div class="rt"><b>Vol.1 · Before the mast</b><span>Chp.1 · A Noble and a Scoundrel</span></div>
-      <span class="chip">20 pages</span>
-    </div>
+    <button class="back" id="backBtn" type="button">← BACK TO CHAPTERS</button>
+    <h2>Chp.1 · A Noble and a Scoundrel</h2>
+    <p class="series">CAPTAIN ART · VOL.1</p>
+    <span class="chip">20 PAGES</span>
 
-    <div class="modes" role="group" aria-label="Reading mode">
+    <!-- reading modes, directly above the page: BOOK reveals the shelf -->
+    <div class="modes" id="modes" role="group" aria-label="Reading mode">
       <button type="button" data-mode-btn="flip" aria-pressed="true">FLIP</button>
       <button type="button" data-mode-btn="scroll" aria-pressed="false">SCROLL</button>
       <button type="button" data-mode-btn="book" aria-pressed="false">BOOK<span class="new">NEW</span></button>
     </div>
-    <p class="mode-note" id="modeNote" aria-live="polite">
-      <span lang="ar" dir="rtl">الافتراضي زي ما هو <b>FLIP</b>، والرف مش ظاهر خالص — هيظهر بس لما تدوس <b>BOOK</b>، ورقم الصفحة هيفضل زي ما هو.</span>
-    </p>
 
     <!-- FLIP (current default) -->
     <div class="stage stage-flip">
@@ -387,6 +395,9 @@
       <button class="nav" id="prevBtn" type="button" aria-label="Previous page">→</button>
     </div>
     <p class="drag-hint" id="dragHint" aria-live="polite"></p>
+    <p class="mode-note" id="modeNote" aria-live="polite">
+      <span lang="ar" dir="rtl">الافتراضي زي ما هو <b>FLIP</b>، والرف مش ظاهر خالص — هيظهر بس لما تدوس <b>BOOK</b>، ورقم الصفحة هيفضل زي ما هو.</span>
+    </p>
   </section>
 
   <footer>
