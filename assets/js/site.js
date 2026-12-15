@@ -22,7 +22,7 @@
         {
           n: 1, title: 'Before the mast', status: 'live', cover: 'volume-1-cover',
           chapters: [
-            { n: 1, title: 'A Noble and a Scoundrel', folder: 'volume-1', pages: 20 },
+            { n: 1, title: 'A Noble and a Scoundrel', folder: 'volume-1', pages: ['page-01','page-03','page-04','page-05','page-06','page-07','page-08','page-09','page-10','page-11','page-12','page-13','page-14','page-15','page-16','page-17','page-18','page-20'] },
             { n: 2, title: 'A memory by a dim lantern', status: 'soon' },
             { n: 3, title: 'Sebastian, A man of medicine', status: 'soon' },
             { n: 4, title: 'Battening down the hatches', status: 'soon' },
