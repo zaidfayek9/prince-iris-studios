@@ -194,15 +194,15 @@ main{position:relative;z-index:1}
 .pick.is-out{visibility:hidden}
 
 /* ---------------------------------------------------------------- stage */
-.stage{position:fixed;inset:0;z-index:20;display:none;background:rgba(14,6,24,0);transition:background .6s ease}
+#bookstage{position:fixed;inset:0;z-index:20;display:none;background:rgba(14,6,24,0);transition:background .6s ease}
 .stage.is-on{display:block;background:rgba(14,6,24,.86)}
-.stage .persp{position:absolute;inset:0;perspective:1800px;perspective-origin:50% 42%}
+#bookstage .persp{position:absolute;inset:0;perspective:1800px;perspective-origin:50% 42%}
 .move{position:absolute;left:50%;top:44%;width:var(--w);height:var(--h);margin:calc(var(--h) / -2) 0 0 calc(var(--w) / -2);transform-style:preserve-3d;
   transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .move.is-centred.is-open{transition:transform 1.15s cubic-bezier(.65,0,.25,1)}
 .move.is-open{transform:translateX(calc(var(--w) * -.5))}
-.stage .b-body{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-.stage .is-front .b-body{transform:rotateY(0deg)}
+#bookstage .b-body{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+#bookstage .is-front .b-body{transform:rotateY(0deg)}
 .stage-bar{position:absolute;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:10px;
   opacity:0;transition:opacity .4s .2s;pointer-events:none}
 .stage.is-ready .stage-bar{opacity:1;pointer-events:auto}
@@ -210,8 +210,8 @@ main{position:relative;z-index:1}
   background:rgba(255,255,255,.06);border:1px solid rgba(201,167,242,.45)}
 .btn:hover{background:rgba(201,167,242,.16)}
 .stage-bar p{margin:0;font-size:13px;color:var(--ink-faint);text-align:center;max-width:44ch;padding:0 20px}
-.stage .cshadow{display:none}
-.stage .floor{position:absolute;left:50%;top:calc(44% + var(--h) / 2 + 6px);width:calc(var(--w) * 2.2);height:30px;margin-left:calc(var(--w) * -1.1);
+#bookstage .cshadow{display:none}
+#bookstage .floor{position:absolute;left:50%;top:calc(44% + var(--h) / 2 + 6px);width:calc(var(--w) * 2.2);height:30px;margin-left:calc(var(--w) * -1.1);
   background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.55),transparent 72%);filter:blur(4px);opacity:0;transition:opacity .6s}
 .stage.is-on .floor{opacity:1}
 
@@ -222,8 +222,8 @@ main{position:relative;z-index:1}
   .rack,.labels{grid-template-columns:repeat(6,var(--bw));min-width:calc(6 * var(--bw) + 5 * 14px + 36px)}
 }
 @media (prefers-reduced-motion:reduce){
-  .b-body,.leaf,.move,.stage .b-body,.pick .book{transition:none !important}
-  .stage{transition:none}
+  .b-body,.leaf,.move,#bookstage .b-body,.pick .book{transition:none !important}
+  #bookstage{transition:none}
 }
 </style><style>/*shelffix*/.bookshelf{overflow-x:auto;max-width:100vw}.bookshelf .shelf{transform:scale(.72);transform-origin:top center;margin-bottom:-120px}.bookshelf .face.cover img{object-fit:cover;transform:scale(1.18)}@media(max-width:600px){.bookshelf .shelf{transform:scale(.55);margin-bottom:-190px}}</style></head>
 <body>
