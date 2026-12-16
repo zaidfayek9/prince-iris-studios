@@ -8,14 +8,231 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232b1842'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='13' fill='%23c9a7f2' text-anchor='middle'%3EPI%3C/text%3E%3C/svg%3E">
 <link rel="preload" as="image" href="assets/art/prince-iris-logo.png">
 <link rel="stylesheet" href="assets/css/styles.css">
-<style>#cgrid{display:none!important}.bookshelf{display:none;gap:10px;align-items:flex-end;justify-content:center;padding:18px 10px 8px;border-bottom:6px solid #2a1545;margin-bottom:14px}.bookshelf.on{display:flex}.bookshelf img{width:74px;border-radius:4px}.bookshelf .spine{writing-mode:vertical-rl;background:#532184;color:#fff;padding:14px 7px;border-radius:4px;font-size:12px;min-height:110px}.bookshelf .spine b{color:#F3ED78}.stage.is-book .sheet{transition:transform .6s;transform-origin:right center}</style><style>/*hardcover*/.bookshelf{background:linear-gradient(#24103f,#170a2b);border-bottom:14px solid #3b1d63;box-shadow:inset 0 -18px 24px rgba(0,0,0,.55);perspective:900px;padding-top:26px}.bookshelf img,.bookshelf .spine{transform:rotateY(-18deg);transform-origin:left center;box-shadow:6px 8px 14px rgba(0,0,0,.6),inset 4px 0 0 rgba(255,255,255,.25);border:2px solid rgba(243,237,120,.35);transition:transform .35s}.bookshelf img:hover,.bookshelf .spine:hover{transform:rotateY(-4deg) translateY(-12px) scale(1.05)}.bookshelf .spine{background:linear-gradient(90deg,#2a1545,#532184 35%,#7c49ae);min-height:150px;display:flex;align-items:center}</style><style>/*firstshelf*/.bookshelf{background:transparent;border-bottom:8px solid #532184}.bookshelf img{width:110px;background:#fff;padding:6px}.bookshelf .spine{width:64px;justify-content:center;text-align:center;font-size:11px;line-height:1.5}</style></head>
+<style>#cgrid{display:none!important}.bookshelf{display:none;gap:10px;align-items:flex-end;justify-content:center;padding:18px 10px 8px;border-bottom:6px solid #2a1545;margin-bottom:14px}.bookshelf.on{display:flex}.bookshelf img{width:74px;border-radius:4px}.bookshelf .spine{writing-mode:vertical-rl;background:#532184;color:#fff;padding:14px 7px;border-radius:4px;font-size:12px;min-height:110px}.bookshelf .spine b{color:#F3ED78}.stage.is-book .sheet{transition:transform .6s;transform-origin:right center}</style><style>/*hardcover*/.bookshelf{background:linear-gradient(#24103f,#170a2b);border-bottom:14px solid #3b1d63;box-shadow:inset 0 -18px 24px rgba(0,0,0,.55);perspective:900px;padding-top:26px}.bookshelf img,.bookshelf .spine{transform:rotateY(-18deg);transform-origin:left center;box-shadow:6px 8px 14px rgba(0,0,0,.6),inset 4px 0 0 rgba(255,255,255,.25);border:2px solid rgba(243,237,120,.35);transition:transform .35s}.bookshelf img:hover,.bookshelf .spine:hover{transform:rotateY(-4deg) translateY(-12px) scale(1.05)}.bookshelf .spine{background:linear-gradient(90deg,#2a1545,#532184 35%,#7c49ae);min-height:150px;display:flex;align-items:center}</style><style>/*firstshelf*/.bookshelf{background:transparent;border-bottom:8px solid #532184}.bookshelf img{width:110px;background:#fff;padding:6px}.bookshelf .spine{width:64px;justify-content:center;text-align:center;font-size:11px;line-height:1.5}</style><style>
+/* ==========================================================================
+   Shelf + hardcover books — design prototype for Prince Iris Studios
+   Tokens come from the live site (styles.css): same plum checkerboard, same
+   lilac accent, same serif stack. Nothing here is copied from another site.
+   ========================================================================== */
+:root{
+  --ink:#f5f0fb; --ink-dim:#c2aede; --ink-faint:#9382ac; --lilac:#c9a7f2;
+  --board-a:#2b1842; --board-b:#3b2455; --board-size:192px;
+  --serif:"P052","URW Palladio L","Century Schoolbook L",Palatino,Georgia,serif;
+  --sans:"Quicksand","Ubuntu",system-ui,-apple-system,"Segoe UI",sans-serif;
+
+  /* shelf wood: plum lacquer, same family as the board, one step darker */
+  --shelf-top:#53387a; --shelf-lip:#2e1b47; --shelf-under:#160b25;
+
+  --bw:160px;                /* book width on the shelf */
+  --bh:calc(var(--bw) * 1.416);  /* page ratio of the real files: 1600 x 2266 */
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{
+  font-family:var(--sans);color:var(--ink);background:var(--board-a);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh;
+}
+.board{
+  position:fixed;inset:0;z-index:0;background-color:var(--board-a);
+  background-image:conic-gradient(var(--board-b) 25%,var(--board-a) 0 50%,var(--board-b) 0 75%,var(--board-a) 0);
+  background-size:var(--board-size) var(--board-size);
+}
+.board::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(120% 90% at 50% 0%,rgba(20,9,32,.20),rgba(20,9,32,.04) 60%,rgba(20,9,32,.16))}
+main{position:relative;z-index:1}
+:focus-visible{outline:2px solid var(--lilac);outline-offset:4px;border-radius:4px}
+
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 28px}
+.head{padding:44px 0 8px}
+.crumb{font-size:13px;color:var(--ink-faint);margin-bottom:14px}
+.head h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.2vw,46px);line-height:1.05;margin:0 0 10px;letter-spacing:-.01em}
+.head p{margin:0;color:var(--ink-dim);font-size:15px;line-height:1.6;max-width:56ch}
+
+/* ---------------------------------------------------------------- shelf */
+.shelf{margin-top:34px;position:relative}
+.scroller{overflow-x:auto;overflow-y:visible;padding:0 0 4px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:rgba(201,167,242,.35) transparent}
+.rack{
+  position:relative;min-width:min(100%,1180px);
+  display:grid;grid-template-columns:repeat(6,minmax(var(--bw),1fr));
+  column-gap:14px;padding:0 18px;
+}
+/* the dark recess behind the books */
+.rack::before{
+  content:"";position:absolute;left:0;right:0;top:-26px;bottom:32px;border-radius:10px 10px 0 0;
+  background:
+    radial-gradient(60% 70% at 50% 0%,rgba(201,167,242,.16),transparent 70%),
+    linear-gradient(180deg,rgba(16,7,28,.78),rgba(12,5,22,.92));
+  box-shadow:inset 0 18px 40px -18px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.05);
+}
+.slot{
+  position:relative;z-index:1;display:flex;justify-content:center;align-items:flex-end;
+  height:calc(var(--bh) + 54px);padding-bottom:0;scroll-snap-align:center;
+  perspective:1100px;perspective-origin:50% 38%;
+}
+/* the plank: top surface, then the front edge */
+.plank{
+  position:relative;z-index:2;grid-column:1/-1;height:44px;margin:-12px -18px 0;
+  border-radius:0 0 8px 8px;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.16) 0 1px,transparent 1px),
+    linear-gradient(180deg,var(--shelf-top) 0 20px,var(--shelf-lip) 20px 100%);
+  box-shadow:0 22px 30px -14px rgba(0,0,0,.75),inset 0 -1px 0 rgba(255,255,255,.06);
+}
+.plank::before{ /* wood grain, very low contrast */
+  content:"";position:absolute;inset:0;border-radius:inherit;opacity:.5;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 9px,rgba(0,0,0,.08) 9px 11px,transparent 11px 23px);
+}
+.plank::after{content:"";position:absolute;left:0;right:0;top:20px;height:1px;background:rgba(0,0,0,.45)}
+
+/* labels under the plank, one per column */
+.labels{display:grid;grid-template-columns:repeat(6,minmax(var(--bw),1fr));column-gap:14px;padding:16px 18px 0;min-width:min(100%,1180px)}
+.lab{text-align:center;padding:0 4px}
+.lab b{display:block;font-family:var(--serif);font-weight:400;font-size:15px;line-height:1.25;color:var(--ink)}
+.lab span{display:block;margin-top:4px;font-size:12.5px;color:var(--ink-faint)}
+.lab.is-live span{color:var(--lilac)}
+.lab.is-soon b{color:var(--ink-dim)}
+
+/* ---------------------------------------------------------------- the book
+   A real cuboid: front board (a hinged leaf), back board, cloth spine, page block.
+   Spine is on the RIGHT, matching the manga order the site already uses.        */
+.book{
+  --w:var(--bw);--h:var(--bh);--d:36px;--cloth:#5a2c7a;--cloth-dark:#3a1a52;
+  position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;
+}
+.b-body{position:absolute;inset:0;transform-style:preserve-3d;
+  transform:rotateY(-30deg);transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.f{position:absolute;transform-style:flat}
+
+/* boards */
+.back{left:0;top:0;width:var(--w);height:var(--h);transform:rotateY(180deg) translateZ(calc(var(--d)/2));
+  background:var(--cloth);border-radius:2px 5px 5px 2px}
+.leaf{position:absolute;left:0;top:0;width:var(--w);height:var(--h);transform-style:preserve-3d;
+  transform-origin:100% 50%;transform:translateZ(calc(var(--d)/2));
+  transition:transform 1.15s cubic-bezier(.65,0,.25,1)}
+.is-open .leaf{transform:translateZ(calc(var(--d)/2)) rotateY(176deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:2px 5px 5px 2px;overflow:hidden}
+.cover{background-color:var(--cloth);background-size:cover;background-position:0 50%}
+/* printed finish: sheen, board edge, and the hinge groove next to the spine */
+.cover::before{content:"";position:absolute;inset:0;
+  background:linear-gradient(112deg,rgba(255,255,255,.26) 0,rgba(255,255,255,.04) 30%,transparent 55%,rgba(0,0,0,.22) 100%);
+  mix-blend-mode:soft-light}
+.cover::after{content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(270deg,transparent 0 3.5%,rgba(0,0,0,.42) 4.4%,rgba(255,255,255,.20) 5.6%,transparent 7.2%),
+    linear-gradient(180deg,rgba(255,255,255,.18),transparent 6%,transparent 94%,rgba(0,0,0,.28));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 0 18px rgba(0,0,0,.28)}
+/* cloth (for covers that have no art yet) */
+.cloth{background-color:var(--cloth);
+  background-image:
+    repeating-linear-gradient(45deg,rgba(255,255,255,.045) 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(-45deg,rgba(0,0,0,.07) 0 1px,transparent 1px 3px)}
+.plate{position:absolute;inset:11% 14% 11% 12%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  border:1px solid rgba(243,232,255,.5);outline:1px solid rgba(243,232,255,.22);outline-offset:4px;border-radius:2px;
+  color:#efe2ff;font-family:var(--serif);text-shadow:0 1px 0 rgba(0,0,0,.45),0 0 1px rgba(255,255,255,.4)}
+.plate small{font-size:calc(var(--w) * .075);letter-spacing:.04em;opacity:.85}
+.plate strong{font-weight:400;font-size:calc(var(--w) * .125);line-height:1.1;margin:.5em 0 .6em}
+.plate em{font-style:italic;font-size:calc(var(--w) * .082);line-height:1.25;opacity:.9;padding:0 6%}
+.plate .rule{width:34%;height:1px;background:rgba(243,232,255,.5)}
+/* inside of the front board: endpaper */
+.endpaper{transform:rotateY(180deg);background-color:var(--cloth-dark);
+  background-image:
+    repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 1px,transparent 1px 14px),
+    repeating-linear-gradient(-45deg,rgba(255,255,255,.05) 0 1px,transparent 1px 14px),
+    linear-gradient(270deg,rgba(0,0,0,.45),transparent 22%)}
+.endpaper .ep{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:rgba(243,232,255,.8);font-family:var(--serif);text-align:center}
+.endpaper img{width:34%;height:auto;opacity:.92;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+.endpaper .ep span{font-size:calc(var(--w) * .075);letter-spacing:.03em}
+
+/* page block: first page sits just behind the board */
+.pagein{left:0;top:4px;width:calc(var(--w) - 3px);height:calc(var(--h) - 8px);
+  transform:translateZ(calc(var(--d)/2 - 5px));background:#fbf9fd center/cover no-repeat;
+  box-shadow:inset -14px 0 18px -10px rgba(0,0,0,.35)}
+/* page block visible edges — boards at both ends, pages between */
+.fore{left:calc((var(--w) - var(--d))/2);top:0;width:var(--d);height:var(--h);
+  transform:rotateY(-90deg) translateZ(calc(var(--w)/2));
+  background:
+    linear-gradient(90deg,var(--cloth) 0 3px,transparent 3px calc(100% - 3px),var(--cloth) calc(100% - 3px)),
+    repeating-linear-gradient(90deg,#efe8dc 0 1px,#d8cfc0 1px 2px)}
+.top{left:0;top:calc((var(--h) - var(--d))/2);width:var(--w);height:var(--d);
+  transform:rotateX(90deg) translateZ(calc(var(--h)/2));
+  background:
+    linear-gradient(180deg,var(--cloth) 0 3px,transparent 3px calc(100% - 3px),var(--cloth) calc(100% - 3px)),
+    repeating-linear-gradient(180deg,rgba(255,255,255,.12) 0 1px,transparent 1px 2px),
+    linear-gradient(90deg,#3a1f58,#4b2a70)}  /* sprayed top edge, a real trade finish */
+.bottom{left:0;top:calc((var(--h) - var(--d))/2);width:var(--w);height:var(--d);
+  transform:rotateX(-90deg) translateZ(calc(var(--h)/2));
+  background:linear-gradient(180deg,var(--cloth) 0 3px,#d8cfc0 3px calc(100% - 3px),var(--cloth) calc(100% - 3px))}
+
+/* spine: cloth, two foil rules, volume number, title running down, emblem */
+.spine{left:calc((var(--w) - var(--d))/2);top:0;width:var(--d);height:var(--h);
+  transform:rotateY(90deg) translateZ(calc(var(--w)/2));
+  background-color:var(--cloth);
+  background-image:
+    linear-gradient(90deg,rgba(0,0,0,.42),rgba(255,255,255,.10) 22%,rgba(255,255,255,.04) 50%,rgba(0,0,0,.30)),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px);
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px 0 10px;
+  color:#f0e2ff;font-family:var(--serif);text-shadow:0 1px 0 rgba(0,0,0,.5);overflow:hidden}
+.spine .num{font-size:calc(var(--d) * .5);line-height:1;border-bottom:1px solid rgba(243,232,255,.55);padding-bottom:6px;width:62%;text-align:center}
+.spine .ttl{writing-mode:vertical-rl;font-size:calc(var(--d) * .36);letter-spacing:.06em;white-space:nowrap;flex:1;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:.9em;
+  border-top:1px solid rgba(243,232,255,.4);border-bottom:1px solid rgba(243,232,255,.4);margin:10px 0;padding:10px 0;width:62%}
+.spine .ttl i{font-style:italic;opacity:.8;font-size:.82em}
+.spine img{width:56%;height:auto;opacity:.95;flex:none}
+
+/* contact shadow on the plank */
+.cshadow{position:absolute;left:50%;bottom:-6px;width:calc(var(--bw) * 1.25);height:26px;transform:translateX(-46%);
+  background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.6),transparent 72%);filter:blur(3px);transition:opacity .4s,transform .4s;pointer-events:none}
+
+/* shelf behaviour: hover turns the book toward you */
+.pick{position:relative;display:flex;align-items:flex-end;justify-content:center;width:100%;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.pick .book{margin-bottom:0;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.pick:hover .b-body,.pick:focus-visible .b-body{transform:translateY(-12px) rotateY(-9deg)}
+.pick:hover .cshadow,.pick:focus-visible .cshadow{opacity:.55;transform:translateX(-46%) scale(.9)}
+.pick:focus-visible{outline:2px solid var(--lilac);outline-offset:6px;border-radius:6px}
+.pick.is-soon .book{filter:saturate(.55) brightness(.72)}
+.pick.is-soon{cursor:default}
+.pick.is-soon:hover .b-body{transform:translateY(-4px) rotateY(-24deg)}
+.pick.is-out{visibility:hidden}
+
+/* ---------------------------------------------------------------- stage */
+.stage{position:fixed;inset:0;z-index:20;display:none;background:rgba(14,6,24,0);transition:background .6s ease}
+.stage.is-on{display:block;background:rgba(14,6,24,.86)}
+.stage .persp{position:absolute;inset:0;perspective:1800px;perspective-origin:50% 42%}
+.move{position:absolute;left:50%;top:44%;width:var(--w);height:var(--h);margin:calc(var(--h) / -2) 0 0 calc(var(--w) / -2);transform-style:preserve-3d;
+  transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.move.is-centred.is-open{transition:transform 1.15s cubic-bezier(.65,0,.25,1)}
+.move.is-open{transform:translateX(calc(var(--w) * -.5))}
+.stage .b-body{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.stage .is-front .b-body{transform:rotateY(0deg)}
+.stage-bar{position:absolute;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:10px;
+  opacity:0;transition:opacity .4s .2s;pointer-events:none}
+.stage.is-ready .stage-bar{opacity:1;pointer-events:auto}
+.btn{font:600 14px/1 var(--sans);min-height:44px;padding:0 22px;border-radius:999px;color:var(--ink);cursor:pointer;
+  background:rgba(255,255,255,.06);border:1px solid rgba(201,167,242,.45)}
+.btn:hover{background:rgba(201,167,242,.16)}
+.stage-bar p{margin:0;font-size:13px;color:var(--ink-faint);text-align:center;max-width:44ch;padding:0 20px}
+.stage .cshadow{display:none}
+.stage .floor{position:absolute;left:50%;top:calc(44% + var(--h) / 2 + 6px);width:calc(var(--w) * 2.2);height:30px;margin-left:calc(var(--w) * -1.1);
+  background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.55),transparent 72%);filter:blur(4px);opacity:0;transition:opacity .6s}
+.stage.is-on .floor{opacity:1}
+
+@media (max-width:760px){
+  :root{--bw:118px}
+  .wrap{padding:0 16px}
+  .head{padding:30px 0 4px}
+  .rack,.labels{grid-template-columns:repeat(6,var(--bw));min-width:calc(6 * var(--bw) + 5 * 14px + 36px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .b-body,.leaf,.move,.stage .b-body,.pick .book{transition:none !important}
+  .stage{transition:none}
+}
+</style></head>
 <body>
 <div class="board" aria-hidden="true"></div>
 
 <!-- ===================== INTRO (home, first visit only) =====================
      A board settles, the player's king (the Prince Iris logo) steps one square
      and stands, the rival king tips over, the studio name lands.
-     Turned on by assets/js/site.js; skipped on any touch, click, scroll or Esc. -->
+     Turned on by assets/js/site.js?v=phase1; skipped on any touch, click, scroll or Esc. -->
 <div class="intro" id="intro" aria-hidden="true">
   <div class="intro-stage">
     <div class="intro-board">
@@ -117,7 +334,7 @@
         </div>
       </div>
 
-      <!-- comics and volumes are drawn by assets/js/site.js from COMICS -->
+      <!-- comics and volumes are drawn by assets/js/site.js?v=phase1 from COMICS -->
       <div class="cgrid" id="cgrid"></div>
 
       <div class="subhead">
@@ -155,7 +372,7 @@
         </div>
       </div>
 
-      <!-- chapters are drawn by assets/js/site.js from COMICS -->
+      <!-- chapters are drawn by assets/js/site.js?v=phase1 from COMICS -->
       <div class="chgrid" id="chgrid"></div>
     </div>
   </section>
@@ -172,9 +389,9 @@
         <span class="chip" id="reader-count">0 pages</span>
       </div>
 
-      <div class="reader"><div class="bookshelf" id="bookshelf"><img src="assets/art/volume-1-cover.webp" alt="Vol.1" onerror="this.src='assets/art/volume-1-cover.jpg'"><span class="spine">2 · New York to the Round <b>SOON</b></span><span class="spine">3 · Eastward past the cape <b>SOON</b></span><span class="spine">4 · Wrecked and Diseased <b>SOON</b></span><span class="spine">5 · Sails of the Red Sea <b>SOON</b></span><span class="spine">6 · Pardoned Passage <b>SOON</b></span></div>
+      <div class="reader"><div class="bookshelf" id="bookshelf"><section class="shelf" aria-label="Volumes of Captain Art"><div class="scroller"><div class="rack" id="rack"></div><div class="labels" id="labels"></div></div></section><div class="stage" id="bookstage" role="dialog" aria-modal="true" aria-label="Opened book" hidden><div class="floor"></div><div class="persp"><div class="move" id="bookmove"></div></div><div class="stage-bar"><button class="btn" id="closeBook" type="button">Close book</button></div></div></div>
         <div class="stage is-flip" id="stage" data-mode="flip">
-          <!-- pages are rendered by assets/js/site.js -->
+          <!-- pages are rendered by assets/js/site.js?v=phase1 -->
         </div>
 
         <div class="reader-controls">
@@ -259,7 +476,7 @@
         </div>
       </div>
 
-      <!-- filled by assets/js/site.js from the GALLERY list -->
+      <!-- filled by assets/js/site.js?v=phase1 from the GALLERY list -->
       <div class="gal-grid" id="gal-grid" hidden></div>
 
       <div class="soon-note" id="gal-soon">
@@ -285,6 +502,125 @@
   </div>
 </div>
 
-<script src="assets/js/site.js" defer></script>
-<script>document.getElementById('bookmode').addEventListener('click',function(){var sh=document.getElementById('bookshelf'),st=document.getElementById('stage'),on=!sh.classList.contains('on');sh.classList.toggle('on',on);st.classList.toggle('is-book',on);this.textContent=on?'Flip view':'Book view';this.setAttribute('aria-pressed',on);if(on)sh.scrollIntoView({block:'center'});});document.getElementById('mode').addEventListener('click',function(){document.getElementById('bookshelf').classList.remove('on');document.getElementById('stage').classList.remove('is-book');var b=document.getElementById('bookmode');b.textContent='Book view';b.setAttribute('aria-pressed','false');});</script><script>(function(){var st=document.getElementById('stage'),sh=document.getElementById('bookshelf');if(!st||!sh)return;sh.querySelectorAll('.spine').forEach(function(sp){sp.style.cursor='pointer';sp.title='Soon';sp.addEventListener('click',function(){sp.style.transform='translateY(-8px)';setTimeout(function(){sp.style.transform=''},350)});});var x0=null;st.addEventListener('pointerdown',function(e){if(sh.classList.contains('on'))x0=e.clientX});st.addEventListener('pointermove',function(e){if(x0===null)return;var d=e.clientX-x0;st.style.transform='perspective(900px) rotateY('+Math.max(-18,Math.min(18,d/8))+'deg)';});st.addEventListener('pointerup',function(e){if(x0===null)return;var d=e.clientX-x0;x0=null;st.style.transform='';if(d<-50)document.getElementById('next').click();else if(d>50)document.getElementById('prev').click();});})();</script></body>
+<script src="assets/js/site.js?v=phase1" defer></script>
+<script>document.getElementById('bookmode').addEventListener('click',function(){var sh=document.getElementById('bookshelf'),st=document.getElementById('stage'),on=!sh.classList.contains('on');sh.classList.toggle('on',on);st.classList.toggle('is-book',on);this.textContent=on?'Flip view':'Book view';this.setAttribute('aria-pressed',on);if(on)sh.scrollIntoView({block:'center'});});document.getElementById('mode').addEventListener('click',function(){document.getElementById('bookshelf').classList.remove('on');document.getElementById('stage').classList.remove('is-book');var b=document.getElementById('bookmode');b.textContent='Book view';b.setAttribute('aria-pressed','false');});</script><script>(function(){var st=document.getElementById('stage'),sh=document.getElementById('bookshelf');if(!st||!sh)return;sh.querySelectorAll('.spine').forEach(function(sp){sp.style.cursor='pointer';sp.title='Soon';sp.addEventListener('click',function(){sp.style.transform='translateY(-8px)';setTimeout(function(){sp.style.transform=''},350)});});var x0=null;st.addEventListener('pointerdown',function(e){if(sh.classList.contains('on'))x0=e.clientX});st.addEventListener('pointermove',function(e){if(x0===null)return;var d=e.clientX-x0;st.style.transform='perspective(900px) rotateY('+Math.max(-18,Math.min(18,d/8))+'deg)';});st.addEventListener('pointerup',function(e){if(x0===null)return;var d=e.clientX-x0;x0=null;st.style.transform='';if(d<-50)document.getElementById('next').click();else if(d>50)document.getElementById('prev').click();});})();</script><script>
+(function(){
+  var IMG={ v1:"assets/art/volume-1-cover.webp", v2:"assets/art/volume-2-cover.webp", p1:"assets/art/prince-iris-logo.png", p2:"assets/art/volume-1/page-01.webp", logo:"assets/art/volume-1-cover.webp" };
+
+  /* The six volumes, titles from the site's own data (site.js). Volumes 3 to 6 have
+     no cover art yet, so they get plain cloth with a foil title: honest placeholders. */
+  var VOL=[
+    {n:1,title:"Before the mast",live:true, art:IMG.v1,cloth:"#7a1115",dark:"#3d070b",d:38,page:IMG.p1},
+    {n:2,title:"New York to the Round",live:false,art:IMG.v2,cloth:"#8b1650",dark:"#47092a",d:44,page:IMG.p2},
+    {n:3,title:"Eastward past the cape",live:false,cloth:"#1f2d63",dark:"#0f1738",d:30},
+    {n:4,title:"Wrecked and Diseased",live:false,cloth:"#1f4a3f",dark:"#0e2a23",d:30},
+    {n:5,title:"Sails of the Red Sea",live:false,cloth:"#8a3d1d",dark:"#4a1f0c",d:30},
+    {n:6,title:"Pardoned Passage",live:false,cloth:"#4a2c6e",dark:"#26143d",d:30}
+  ];
+
+  function bookHTML(v){
+    var cover = v.art
+      ? '<div class="face cover" style="background-image:url('+v.art+')"></div>'
+      : '<div class="face cover cloth"><div class="plate"><small>Captain Art</small><span class="rule"></span><strong>Vol. '+v.n+'</strong><span class="rule"></span><em>'+v.title+'</em></div></div>';
+    var page = v.page ? 'background-image:url('+v.page+')' : '';
+    return ''+
+    '<div class="book" style="--cloth:'+v.cloth+';--cloth-dark:'+v.dark+';--d:'+v.d+'px">'+
+      '<div class="b-body">'+
+        '<div class="f back"></div>'+
+        '<div class="f pagein" style="'+page+'"></div>'+
+        '<div class="f fore"></div><div class="f top"></div><div class="f bottom"></div>'+
+        '<div class="f spine"><span class="num">'+v.n+'</span><span class="ttl">Captain Art</span><img alt="" src="'+IMG.logo+'"></div>'+
+        '<div class="leaf">'+cover+
+          '<div class="face endpaper"><div class="ep"><img alt="" src="'+IMG.logo+'"><span>Prince Iris Studios</span></div></div>'+
+        '</div>'+
+      '</div>'+
+    '</div>';
+  }
+
+  var rack=document.getElementById('rack'), labels=document.getElementById('labels');
+  VOL.forEach(function(v,i){
+    var slot=document.createElement('div'); slot.className='slot';
+    var p=document.createElement('div'); p.className='pick'+(v.live?'':' is-soon');
+    p.setAttribute('role','button'); p.tabIndex=0;
+    p.setAttribute('aria-label','Volume '+v.n+': '+v.title+(v.live?'. Open this book.':'. Coming soon.'));
+    if(!v.live) p.setAttribute('aria-disabled','true');
+    p.innerHTML=bookHTML(v)+'<span class="cshadow"></span>';
+    slot.appendChild(p); rack.appendChild(slot);
+    var l=document.createElement('div'); l.className='lab '+(v.live?'is-live':'is-soon');
+    l.innerHTML='<b>Vol. '+v.n+' · '+v.title+'</b><span>'+(v.live?'Read now':'Coming soon')+'</span>';
+    labels.appendChild(l);
+    if(v.live){
+      p.addEventListener('click',function(){openBook(v,p)});
+      p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openBook(v,p)}});
+    }
+  });
+  var plank=document.createElement('div'); plank.className='plank'; plank.setAttribute('aria-hidden','true');
+  rack.appendChild(plank);
+
+  /* ---- pull the book off the shelf and open it ---- */
+  var stage=document.getElementById('bookstage'), move=document.getElementById('bookmove'), closeBtn=document.getElementById('closeBook');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cur=null;
+
+  function stageSize(){
+    var vw=window.innerWidth, vh=window.innerHeight;
+    var w=Math.min(300,(vw-36)/2,(vh-190)/1.416);
+    return Math.max(120,Math.floor(w));
+  }
+  function openBook(v,pick){
+    if(cur) return;
+    var S=stageSize();
+    var r=pick.querySelector('.book').getBoundingClientRect();
+    cur={pick:pick,v:v};
+    stage.hidden=false; stage.classList.add('is-on');
+    move.innerHTML=bookHTML(v);
+    var b=move.querySelector('.book');
+    move.style.setProperty('--w',S+'px'); move.style.setProperty('--h',(S*1.416)+'px');
+    b.style.setProperty('--w',S+'px'); b.style.setProperty('--h',(S*1.416)+'px');
+    move.className='move';
+    /* start exactly where the book sits on the shelf */
+    var cx=r.left+r.width/2, cy=r.top+r.height/2;
+    var tx=cx-window.innerWidth/2, ty=cy-window.innerHeight*0.44, k=r.width/S;
+    move.style.transition='none';
+    move.style.transform='translate('+tx+'px,'+ty+'px) scale('+k+')';
+    move.querySelector('.b-body').style.transition='none';
+    move.querySelector('.b-body').style.transform='rotateY(-30deg)';
+    pick.classList.add('is-out');
+    void move.offsetWidth;
+    move.style.transition=''; move.style.transform='';
+    var body=move.querySelector('.b-body'); body.style.transition=''; body.style.transform='rotateY(0deg)';
+    move.classList.add('is-centred');
+    var t1=reduce?0:900;
+    setTimeout(function(){
+      move.classList.add('is-open');
+      stage.classList.add('is-ready');
+      setTimeout(function(){closeBtn.focus()},reduce?0:600);
+    },t1);
+  }
+  function closeBook(){
+    if(!cur) return;
+    var c=cur, pick=c.pick;
+    stage.classList.remove('is-ready');
+    move.classList.remove('is-open');
+    var t1=reduce?0:1150;
+    setTimeout(function(){
+      var r=pick.querySelector('.book').getBoundingClientRect();
+      var S=stageSize();
+      var cx=r.left+r.width/2, cy=r.top+r.height/2;
+      move.style.transform='translate('+(cx-window.innerWidth/2)+'px,'+(cy-window.innerHeight*0.44)+'px) scale('+(r.width/S)+')';
+      move.querySelector('.b-body').style.transform='rotateY(-30deg)';
+      stage.classList.remove('is-on');
+      setTimeout(function(){
+        pick.classList.remove('is-out'); stage.hidden=true; move.innerHTML=''; move.removeAttribute('style'); cur=null;
+        pick.focus({preventScroll:true});
+      },reduce?0:900);
+    },t1);
+  }
+  closeBtn.addEventListener('click',closeBook);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeBook(); });
+  stage.addEventListener('click',function(e){ if(e.target===stage||e.target.classList.contains('persp')) closeBook(); });
+  /* the stage book is a different size from the shelf book, so reflow its vars when the window changes */
+  window.addEventListener('resize',function(){ if(!cur) return; var S=stageSize(); move.style.setProperty('--w',S+'px'); move.style.setProperty('--h',(S*1.416)+'px'); var b=move.querySelector('.book'); b.style.setProperty('--w',S+'px'); b.style.setProperty('--h',(S*1.416)+'px'); });
+})();
+</script></body>
 </html>
