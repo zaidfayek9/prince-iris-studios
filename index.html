@@ -5,9 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <title>Prince Iris Studios — Captain Art</title>
-<meta name="description" content="Captain Art — a sea story by Prince Iris Studios. Two volumes, pages one after another.">
-<link rel="icon" href="assets/art/volume-1-cover.webp'http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232b1842'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='13' fill='%23c9a7f2' text-anchor='middle'%3EPI%3C/text%3E%3C/svg%3E">
-<link rel="preload" as="image" href="assets/art/volume-1-cover.webp">
+<meta name="description" content="Captain Art — a sea story by Prince Iris Studios. Six volumes, one chapter at a time.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Prince Iris Studios">
+<meta property="og:title" content="Prince Iris Studios — Captain Art">
+<meta property="og:description" content="A young noble joins the crew of Captain John Art, and finds himself as noble, surgeon and sailor on the open sea.">
+<meta property="og:url" content="https://zaidfayek9.github.io/prince-iris-studios/">
+<meta property="og:image" content="https://zaidfayek9.github.io/prince-iris-studios/assets/art/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Captain Art — cover artwork">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Prince Iris Studios — Captain Art">
+<meta name="twitter:description" content="A young noble joins the crew of Captain John Art, and finds himself as noble, surgeon and sailor on the open sea.">
+<meta name="twitter:image" content="https://zaidfayek9.github.io/prince-iris-studios/assets/art/og-cover.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232b1842'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='13' fill='%23c9a7f2' text-anchor='middle'%3EPI%3C/text%3E%3C/svg%3E">
+<link rel="preload" as="image" href="assets/art/prince-iris-logo.webp">
 <style>
 /* ==========================================================================
    Prince Iris Studios — site styles
@@ -390,10 +403,19 @@ main{position:relative;z-index:1}
 .chcard.is-soon .chtitle{color:var(--ink-faint)}
 .chcard.is-soon .chmeta,.chcard.is-soon .chnum{color:var(--ink-faint)}
 
+.ch-empty{
+  border:1.5px dashed rgba(255,255,255,.18);border-radius:12px;
+  padding:26px 22px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;
+  background:rgba(255,255,255,.02);
+}
+.ch-empty b{font-family:var(--serif);font-weight:400;font-size:20px;color:var(--ink-dim)}
+.ch-empty span{font-size:13.5px;line-height:1.6;color:var(--ink-faint)}
+.ch-empty a{color:var(--lilac);text-decoration:underline;text-underline-offset:3px}
+
 /* ---------- reader ---------- */
 .reader{
   --sheet-h:min(calc(100vh - 200px),calc((100vw - 48px) * 1.4),900px);
-  padding:14px 0 34px;
+  padding:14px 0 18px;
   display:flex;flex-direction:column;align-items:center;gap:16px;
 }
 .reader-bar{
@@ -408,7 +430,11 @@ main{position:relative;z-index:1}
   padding:7px 11px;border-radius:999px;border:1px solid var(--purple-line);color:#5d4880;
 }
 
-.stage{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;gap:54px}
+/* the reader owns horizontal drags: without this a fast swipe is read as the
+   browser's own back gesture and leaves the site on mobile */
+html{overscroll-behavior-x:none}
+.stage{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;gap:54px;
+  touch-action:pan-y;overscroll-behavior-x:contain}
 .stage.is-flip{
   display:block;
   height:calc(var(--sheet-h) + 6px);
@@ -822,6 +848,7 @@ html.is-locked,html.is-locked body{overflow:hidden}
 }
 @media (max-width:560px){
   .vgrid{grid-template-columns:1fr}
+  .gal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .lb-close{top:10px;right:10px}
   .lightbox{padding:14px}
   .lb-nav{width:36px;height:36px;font-size:20px}
@@ -1120,7 +1147,8 @@ html.is-locked,html.is-locked body{overflow:hidden}
   }
   .bk-plank{margin:-12px -6px 58px}
   .bk-plank--mid{display:block}
-  .bk-lab{top:calc(100% + 40px);width:100%}
+  .bk-lab{top:calc(100% + 40px);width:100%;left:0;transform:none}
+  .bk-cshadow{width:calc(var(--bw) * 1.02)}
   .bk-lab b{font-size:12.5px}
   .bk-lab span{font-size:11.5px}
 }
@@ -1150,7 +1178,7 @@ html.is-locked,html.is-locked body{overflow:hidden}
     <div class="intro-board">
       <span class="intro-ground" aria-hidden="true"></span>
       <span class="intro-piece intro-hero">
-        <img src="assets/art/volume-1-cover.webp" alt="Prince Iris" width="990" height="990" decoding="async">
+        <img src="assets/art/prince-iris-logo.webp" alt="Prince Iris" width="512" height="512" decoding="async">
       </span>
       <span class="intro-piece intro-rival" aria-hidden="true">
         <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
@@ -1175,12 +1203,11 @@ html.is-locked,html.is-locked body{overflow:hidden}
     <div class="wrap">
       <header class="topbar">
         <a class="brand" href="#home">
-          <img class="brand-logo" src="assets/art/volume-1-cover.webp" alt="" width="990" height="990" decoding="async">
+          <img class="brand-logo" src="assets/art/prince-iris-logo.webp" alt="" width="512" height="512" decoding="async">
           <span class="brand-name">Prince Iris Studios</span>
         </a>
         <nav class="nav" aria-label="Main">
           <a href="#volumes">Two Comics</a>
-          <a href="#volumes">Pirates</a>
           <a href="#about">About</a>
           <span class="nav-soon" tabindex="0">Story<span class="soon">soon</span></span>
           <a href="#gallery">Gallery</a>
@@ -1230,12 +1257,11 @@ html.is-locked,html.is-locked body{overflow:hidden}
     <div class="wrap">
       <header class="topbar">
         <a class="brand" href="#home">
-          <img class="brand-logo" src="assets/art/volume-1-cover.webp" alt="" width="990" height="990" decoding="async">
+          <img class="brand-logo" src="assets/art/prince-iris-logo.webp" alt="" width="512" height="512" decoding="async">
           <span class="brand-name">Prince Iris Studios</span>
         </a>
         <nav class="nav" aria-label="Main">
           <a href="#volumes">Two Comics</a>
-          <a href="#volumes">Pirates</a>
           <a href="#about">About</a>
           <span class="nav-soon" tabindex="0">Story<span class="soon">soon</span></span>
           <a href="#gallery">Gallery</a>
@@ -1268,12 +1294,11 @@ html.is-locked,html.is-locked body{overflow:hidden}
     <div class="wrap">
       <header class="topbar">
         <a class="brand" href="#home">
-          <img class="brand-logo" src="assets/art/volume-1-cover.webp" alt="" width="990" height="990" decoding="async">
+          <img class="brand-logo" src="assets/art/prince-iris-logo.webp" alt="" width="512" height="512" decoding="async">
           <span class="brand-name">Prince Iris Studios</span>
         </a>
         <nav class="nav" aria-label="Main">
           <a href="#volumes">Two Comics</a>
-          <a href="#volumes">Pirates</a>
           <a href="#about">About</a>
           <span class="nav-soon" tabindex="0">Story<span class="soon">soon</span></span>
           <a href="#gallery">Gallery</a>
@@ -1353,12 +1378,11 @@ html.is-locked,html.is-locked body{overflow:hidden}
     <div class="wrap">
       <header class="topbar">
         <a class="brand" href="#home">
-          <img class="brand-logo" src="assets/art/volume-1-cover.webp" alt="" width="990" height="990" decoding="async">
+          <img class="brand-logo" src="assets/art/prince-iris-logo.webp" alt="" width="512" height="512" decoding="async">
           <span class="brand-name">Prince Iris Studios</span>
         </a>
         <nav class="nav" aria-label="Main">
           <a href="#volumes">Two Comics</a>
-          <a href="#volumes">Pirates</a>
           <a href="#about">About</a>
           <span class="nav-soon" tabindex="0">Story<span class="soon">soon</span></span>
           <a href="#gallery">Gallery</a>
@@ -1398,12 +1422,11 @@ html.is-locked,html.is-locked body{overflow:hidden}
     <div class="wrap">
       <header class="topbar">
         <a class="brand" href="#home">
-          <img class="brand-logo" src="assets/art/volume-1-cover.webp" alt="" width="990" height="990" decoding="async">
+          <img class="brand-logo" src="assets/art/prince-iris-logo.webp" alt="" width="512" height="512" decoding="async">
           <span class="brand-name">Prince Iris Studios</span>
         </a>
         <nav class="nav" aria-label="Main">
           <a href="#volumes">Two Comics</a>
-          <a href="#volumes">Pirates</a>
           <a href="#about">About</a>
           <span class="nav-soon" tabindex="0">Story<span class="soon">soon</span></span>
           <a href="#gallery">Gallery</a>
@@ -1432,7 +1455,7 @@ html.is-locked,html.is-locked body{overflow:hidden}
 </main>
 
 <!-- ===================== LIGHTBOX (gallery) ===================== -->
-<div class="lightbox" id="lightbox" hidden>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Artwork viewer" hidden>
   <button class="lb-close" id="lb-close" type="button" aria-label="Close">&times;</button>
   <div class="lb-stage" id="lb-stage">
     <button class="lb-nav lb-prev" id="lb-prev" type="button" aria-label="Previous image" hidden>&lsaquo;</button>
@@ -1710,8 +1733,12 @@ html.is-locked,html.is-locked body{overflow:hidden}
 
     var seriesEl2 = document.getElementById('ch-series');
     var titleEl = document.getElementById('ch-title');
+    var subEl = document.getElementById('ch-sub');
     if (seriesEl2) seriesEl2.textContent = comic.title;
     if (titleEl) titleEl.textContent = 'Vol.' + vol.n + ' \u00b7 ' + vol.title;
+    if (subEl) subEl.textContent = vol.chapters.length
+      ? 'Pick a chapter. Its pages open in the reader, right to left.'
+      : 'This volume is still being drawn. Vol. 1 is open now.';
 
     vol.chapters.forEach(function (ch) {
       var open = chapterOpen(ch);
@@ -1728,6 +1755,18 @@ html.is-locked,html.is-locked body{overflow:hidden}
       row.appendChild(node('span', 'char', open ? '\u2192' : ''));
       host.appendChild(row);
     });
+
+    /* a volume with nothing in it still gets an answer, not a blank page */
+    if (!vol.chapters.length) {
+      var empty = node('div', 'ch-empty');
+      empty.appendChild(node('b', null, 'Vol.' + vol.n + ' \u00b7 ' + vol.title));
+      var line = node('span', null, 'Coming soon. ');
+      var jump = node('a', null, 'Read Vol. 1');
+      jump.href = '#volume/1';
+      line.appendChild(jump);
+      empty.appendChild(line);
+      host.appendChild(empty);
+    }
   }
 
   /* ---------------------------------------------------------------------
@@ -1911,6 +1950,8 @@ html.is-locked,html.is-locked body{overflow:hidden}
       window.requestAnimationFrame(function () {
         bookshelf.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
+    } else {
+      window.requestAnimationFrame(fitReader);
     }
   }
 
@@ -1959,6 +2000,52 @@ html.is-locked,html.is-locked body{overflow:hidden}
     }
   }, { passive: true });
 
+  /* scroll mode: the counter follows the page nearest the middle of the screen,
+     so it keeps moving while the reader scrolls the chapter */
+  var scrollTimer = null;
+  window.addEventListener('scroll', function () {
+    if (state.mode !== 'scroll' || !state.sheets.length) return;
+    if (scrollTimer) return;
+    scrollTimer = setTimeout(function () {
+      scrollTimer = null;
+      var mid = window.innerHeight / 2, best = -1, bestD = Infinity;
+      for (var i = 0; i < state.sheets.length; i++) {
+        var r = state.sheets[i].getBoundingClientRect();
+        var d = Math.abs((r.top + r.bottom) / 2 - mid);
+        if (d < bestD) { bestD = d; best = i; }
+      }
+      if (best < 0 || best === state.index) return;
+      state.index = best;
+      countEl.textContent = 'Page ' + pad(best + 1) + ' / ' + pad(state.sheets.length);
+      prevBtn.disabled = best === 0;
+      nextBtn.disabled = best === state.sheets.length - 1;
+      prefetch();
+    }, 60);
+  }, { passive: true });
+
+  /* ---------------------------------------------------------------------
+     3a. The reader fits the window: the sheet is sized from what is actually
+         left under the top bar, the mode bar and the page controls, so the
+         arrows and the page counter are on screen without scrolling at any
+         window height.
+     --------------------------------------------------------------------- */
+  var readerEl = document.querySelector('.reader');
+  function fitReader() {
+    if (!readerEl || !stage || !readerControls) return;
+    if (state.mode === 'book') return;
+    if (document.documentElement.getAttribute('data-screen') !== 'volume') return;
+    readerEl.style.removeProperty('--sheet-h');
+    var cs = window.getComputedStyle(readerEl);
+    var gap = parseFloat(cs.rowGap) || parseFloat(cs.gap) || 16;
+    var padBottom = parseFloat(cs.paddingBottom) || 34;
+    var stageTop = stage.getBoundingClientRect().top + (window.pageYOffset || 0);
+    var controlsH = readerControls.getBoundingClientRect().height || 48;
+    var room = window.innerHeight - stageTop - controlsH - (gap * 2) - padBottom - 6;
+    var byWidth = (window.innerWidth - 48) * 1.4;
+    var h = Math.max(240, Math.min(room, byWidth, 900));
+    readerEl.style.setProperty('--sheet-h', Math.round(h) + 'px');
+  }
+
   /* ---------------------------------------------------------------------
      3b. Book mode — the hardcover shelf. Built only while BOOK is chosen
          and emptied when it is left. Six hardcover volumes stand on a
@@ -1968,9 +2055,9 @@ html.is-locked,html.is-locked body{overflow:hidden}
      --------------------------------------------------------------------- */
   var SHELF_IMG = {
     v1: 'assets/art/volume-1-cover.webp',
-    v2: 'assets/art/volume-1-cover.webp',
-    p1: 'assets/art/volume-1-cover.webp',
-    logo: 'assets/art/volume-1-cover.webp'
+    v2: 'assets/art/volume-2-cover.webp',
+    p1: 'assets/art/prince-iris-logo.webp',
+    logo: 'assets/art/prince-iris-logo.webp'
   };
   var SHELF_VOL = [
     { n: 1, title: 'Before the mast', live: true, art: SHELF_IMG.v1, cloth: '#7a1115', dark: '#3d070b', d: 38, page: SHELF_IMG.p1 },
@@ -2226,7 +2313,11 @@ html.is-locked,html.is-locked body{overflow:hidden}
     var id = bits[0] || 'home';
     /* #volume/1 is the chapter list; the pages live at #volume/1/chapter/1 */
     if (id === 'volume' && bits[2] !== 'chapter') id = 'chapters';
-    if (SCREENS.indexOf(id) === -1) id = 'home';
+    if (SCREENS.indexOf(id) === -1) {
+      id = 'home';
+      /* an unknown hash still lands on home, so tidy the address bar with it */
+      if (raw) { try { history.replaceState(null, '', '#home'); } catch (err) {} }
+    }
 
     SCREENS.forEach(function (name) {
       var el = document.getElementById(name);
@@ -2257,6 +2348,7 @@ html.is-locked,html.is-locked body{overflow:hidden}
 
     lastScreen = id;
     window.scrollTo(0, 0);
+    if (id === 'volume') fitReader();
   }
 
   /* ---------------------------------------------------------------------
@@ -2389,15 +2481,29 @@ html.is-locked,html.is-locked body{overflow:hidden}
     boxClose.addEventListener('click', function (e) { e.stopPropagation(); closeBox(); });
     boxPrev.addEventListener('click', function (e) { e.stopPropagation(); step(-1); });
     boxNext.addEventListener('click', function (e) { e.stopPropagation(); step(1); });
-    box.addEventListener('click', closeBox);
+    /* the backdrop closes; a tap on the artwork itself must not */
+    box.addEventListener('click', function (e) {
+      if (e.target === box || e.target === stage) closeBox();
+    });
     boxCap.addEventListener('click', function (e) { e.stopPropagation(); });
     boxCount.addEventListener('click', function (e) { e.stopPropagation(); });
 
     document.addEventListener('keydown', function (e) {
       if (box.hidden) return;
-      if (e.key === 'Escape' || e.key === 'Esc') closeBox();
-      else if (e.key === 'ArrowLeft') step(-1);
-      else if (e.key === 'ArrowRight') step(1);
+      if (e.key === 'Escape' || e.key === 'Esc') { closeBox(); return; }
+      if (e.key === 'ArrowLeft') { step(-1); return; }
+      if (e.key === 'ArrowRight') { step(1); return; }
+      if (e.key !== 'Tab') return;
+      /* keep Tab inside the dialog */
+      var f = [], all = box.querySelectorAll('button, a[href]');
+      for (var i = 0; i < all.length; i++) {
+        if (!all[i].hidden && all[i].getClientRects().length) f.push(all[i]);
+      }
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (!box.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+      else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     });
 
     var touchX = null;
@@ -2465,6 +2571,9 @@ html.is-locked,html.is-locked body{overflow:hidden}
   })();
 
   window.addEventListener('hashchange', route);
+  window.addEventListener('resize', function () {
+    if (document.documentElement.getAttribute('data-screen') === 'volume') fitReader();
+  });
   setMode('flip');
   route();
 })();
