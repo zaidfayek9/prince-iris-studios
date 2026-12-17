@@ -2,75 +2,968 @@
 <html lang="en" data-screen="home">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
 <title>Prince Iris Studios — Captain Art</title>
 <meta name="description" content="Captain Art — a sea story by Prince Iris Studios. Two volumes, pages one after another.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232b1842'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='13' fill='%23c9a7f2' text-anchor='middle'%3EPI%3C/text%3E%3C/svg%3E">
-<link rel="preload" as="image" href="assets/art/prince-iris-logo.png">
-<link rel="stylesheet" href="assets/css/styles.css">
-<style>#cgrid{display:none!important}.bookshelf{display:none;gap:10px;align-items:flex-end;justify-content:center;padding:18px 10px 8px;border-bottom:6px solid #2a1545;margin-bottom:14px}.bookshelf.on{display:flex}.bookshelf img{width:74px;border-radius:4px}.bookshelf .spine{writing-mode:vertical-rl;background:#532184;color:#fff;padding:14px 7px;border-radius:4px;font-size:12px;min-height:110px}.bookshelf .spine b{color:#F3ED78}.stage.is-book .sheet{transition:transform .6s;transform-origin:right center}</style><style>/*hardcover*/.bookshelf{background:linear-gradient(#24103f,#170a2b);border-bottom:14px solid #3b1d63;box-shadow:inset 0 -18px 24px rgba(0,0,0,.55);perspective:900px;padding-top:26px}.bookshelf img,.bookshelf .spine{transform:rotateY(-18deg);transform-origin:left center;box-shadow:6px 8px 14px rgba(0,0,0,.6),inset 4px 0 0 rgba(255,255,255,.25);border:2px solid rgba(243,237,120,.35);transition:transform .35s}.bookshelf img:hover,.bookshelf .spine:hover{transform:rotateY(-4deg) translateY(-12px) scale(1.05)}.bookshelf .spine{background:linear-gradient(90deg,#2a1545,#532184 35%,#7c49ae);min-height:150px;display:flex;align-items:center}</style><style>/*firstshelf*/.bookshelf{background:transparent;border-bottom:8px solid #532184}.bookshelf img{width:110px;background:#fff;padding:6px}.bookshelf .spine{width:64px;justify-content:center;text-align:center;font-size:11px;line-height:1.5}</style><style>
+<link rel="icon" href="assets/art/volume-1-cover.webp'http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232b1842'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='13' fill='%23c9a7f2' text-anchor='middle'%3EPI%3C/text%3E%3C/svg%3E">
+<link rel="preload" as="image" href="assets/art/volume-1-cover.webp">
+<style>
 /* ==========================================================================
-   Shelf + hardcover books — design prototype for Prince Iris Studios
-   Tokens come from the live site (styles.css): same plum checkerboard, same
-   lilac accent, same serif stack. Nothing here is copied from another site.
+   Prince Iris Studios — site styles
+   Sections: tokens · base · board · top bar · home · pale screens · volumes
+             reader · about · gallery note · responsive · motion
    ========================================================================== */
+
+/* ---------- tokens ---------- */
 :root{
-  --ink:#f5f0fb; --ink-dim:#c2aede; --ink-faint:#9382ac; --lilac:#c9a7f2;
-  --board-a:#2b1842; --board-b:#3b2455; --board-size:192px;
-  --serif:"P052","URW Palladio L","Century Schoolbook L",Palatino,Georgia,serif;
+  --ink:#f5f0fb;
+  --ink-dim:#c2aede;
+  --ink-faint:#9382ac;
+  --lilac:#c9a7f2;
+  --paper:#f8f5fc;
+  --deep:#2a1640;
+
+  /* checkerboard: the strength Zaid approved */
+  --board-a:#2b1842;   /* dark square  */
+  --board-b:#3b2455;   /* light square */
+  --board-size:192px;  /* two squares  */
+
   --sans:"Quicksand","Ubuntu",system-ui,-apple-system,"Segoe UI",sans-serif;
-
-  /* shelf wood: plum lacquer, same family as the board, one step darker */
-  --shelf-top:#53387a; --shelf-lip:#2e1b47; --shelf-under:#160b25;
-
-  --bw:160px;                /* book width on the shelf */
-  --bh:calc(var(--bw) * 1.416);  /* page ratio of the real files: 1600 x 2266 */
+  --serif:"P052","URW Palladio L","Century Schoolbook L",Georgia,serif;
+  --hair:rgba(255,255,255,.10);
+  --hair-ink:rgba(42,22,64,.14);
+  --purple-line:rgba(124,95,168,.34);
 }
+
+/* ---------- base ---------- */
 *,*::before,*::after{box-sizing:border-box}
-html,body{margin:0}
+html,body{margin:0;padding:0}
 body{
-  font-family:var(--sans);color:var(--ink);background:var(--board-a);
-  -webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh;
+  font-family:var(--sans);
+  color:var(--ink);
+  background:var(--board-a);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
 }
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--lilac);outline-offset:3px;border-radius:4px}
+
+/* ---------- purple checkerboard ---------- */
 .board{
-  position:fixed;inset:0;z-index:0;background-color:var(--board-a);
+  position:fixed;inset:0;z-index:0;
+  background-color:var(--board-a);
   background-image:conic-gradient(var(--board-b) 25%,var(--board-a) 0 50%,var(--board-b) 0 75%,var(--board-a) 0);
   background-size:var(--board-size) var(--board-size);
 }
-.board::after{content:"";position:absolute;inset:0;
-  background:radial-gradient(120% 90% at 50% 0%,rgba(20,9,32,.20),rgba(20,9,32,.04) 60%,rgba(20,9,32,.16))}
-main{position:relative;z-index:1}
-:focus-visible{outline:2px solid var(--lilac);outline-offset:4px;border-radius:4px}
+/* light wash: keeps the panel and the copy in front without flattening the board */
+.board::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(120% 90% at 50% 0%,rgba(20,9,32,.20),rgba(20,9,32,.04) 60%,rgba(20,9,32,.16));
+}
 
-.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 28px}
-.head{padding:44px 0 8px}
-.crumb{font-size:13px;color:var(--ink-faint);margin-bottom:14px}
-.head h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.2vw,46px);line-height:1.05;margin:0 0 10px;letter-spacing:-.01em}
-.head p{margin:0;color:var(--ink-dim);font-size:15px;line-height:1.6;max-width:56ch}
+main{position:relative;z-index:1}
+.screen{display:none}
+.screen.is-active{display:block}
+.wrap{width:100%;max-width:1360px;margin:0 auto;padding:0 32px}
+
+/* ---------- artwork slots ----------
+   Every slot carries a dashed placeholder underneath. The <img> sits on top and
+   loads assets/art/<name>.(jpg|png|webp). When the file exists the host gets
+   .has-art and the placeholder text/border goes away. */
+.art{
+  position:absolute;inset:0;z-index:2;
+  width:100%;height:100%;
+  object-fit:cover;object-position:center;
+  border-radius:inherit;
+}
+.art.is-missing{display:none}
+
+/* ---------- top bar ---------- */
+.topbar{
+  display:flex;align-items:center;gap:36px;
+  padding:26px 0 22px;
+  border-bottom:1px solid var(--hair);
+}
+.brand{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+/* the studio's own logo, unmodified, in the header next to the name */
+.brand-logo{display:block;width:46px;height:46px;object-fit:contain}
+.brand-name{font-size:15px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.nav{display:flex;align-items:center;gap:28px;flex:1 1 auto;flex-wrap:wrap}
+.nav a,.nav-soon{
+  font-size:13px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-dim);position:relative;padding:6px 0;white-space:nowrap;
+  transition:color .18s ease;
+}
+.nav a::after,.nav-soon::after{
+  content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;
+  background:var(--lilac);transition:right .22s ease;
+}
+.nav a:hover,.nav a:focus-visible,.nav-soon:hover,.nav-soon:focus-visible{color:var(--ink)}
+.nav a:hover::after,.nav a:focus-visible::after,.nav-soon:hover::after,.nav-soon:focus-visible::after{right:0}
+.nav-soon{cursor:default;color:var(--ink-faint)}
+/* the chip is collapsed until hover so it never leaves a gap in the menu */
+.nav-soon .soon{
+  font-size:8.5px;letter-spacing:.16em;margin-left:0;padding:0;
+  border:0 solid rgba(201,167,242,.28);border-radius:999px;
+  color:var(--lilac);opacity:0;transform:translateY(-1px);
+  display:inline-block;max-width:0;overflow:hidden;vertical-align:middle;
+  transition:opacity .18s ease,max-width .22s ease,margin-left .22s ease,padding .22s ease;
+}
+.nav-soon:hover .soon,.nav-soon:focus-visible .soon{
+  opacity:1;max-width:64px;margin-left:6px;padding:2px 5px;border-width:1px;
+}
+.stamp{
+  flex:0 0 auto;width:44px;height:44px;border-radius:50%;
+  display:grid;place-items:center;
+  border:1px solid rgba(201,167,242,.34);
+  font-size:11px;letter-spacing:.1em;font-weight:600;color:var(--lilac);
+}
+
+/* ---------- home ---------- */
+#home .wrap{padding-bottom:40px}
+.home-panel{
+  margin-top:26px;
+  min-height:min(calc(100vh - 210px),700px);
+  display:grid;grid-template-columns:minmax(0,1fr) 372px;
+  background:linear-gradient(180deg,rgba(24,12,37,.90),rgba(20,10,32,.94));
+  border:1px solid var(--hair);
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:0 30px 60px -40px rgba(0,0,0,.9);
+}
+.hero{
+  padding:34px 36px 30px;min-width:0;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;
+  column-gap:38px;align-items:stretch;
+}
+.hero-copy{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.eyebrow{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:14px}
+.hero h1{
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(34px,3.6vw,54px);line-height:1.02;letter-spacing:-.01em;
+  margin-bottom:14px;
+}
+.lede{font-size:15px;line-height:1.62;color:var(--ink-dim);max-width:56ch;margin-bottom:22px}
+.ph-cover{
+  position:relative;width:100%;flex:1 1 auto;min-height:230px;
+  border:1px dashed rgba(201,167,242,.34);
+  border-radius:14px;
+  background:
+    repeating-linear-gradient(45deg,rgba(201,167,242,.055) 0 1px,transparent 1px 16px),
+    linear-gradient(180deg,rgba(201,167,242,.05),rgba(201,167,242,.015));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:18px;
+}
+.ph-cover .ph-kicker{
+  font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--lilac);
+  display:block;margin-bottom:8px;
+}
+.ph-cover .ph-title{font-family:var(--serif);font-size:19px;color:rgba(245,240,251,.72)}
+.ph-cover.has-art{
+  border:0;background:transparent;padding:0;overflow:visible;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  align-self:start;width:auto;max-width:100%;
+  height:clamp(300px,calc(100vh - 300px),700px);
+  aspect-ratio:1600/2266;min-height:0;
+}
+/* the placeholder box keeps a sane width in the second column */
+.hero > .ph-cover:not(.has-art){width:320px;max-width:100%;min-height:300px}
+.ph-cover.has-art .ph-kicker,.ph-cover.has-art .ph-title{display:none}
+/* the cover keeps its own proportions, so it is never cropped */
+.ph-cover .art-fit{
+  position:relative;inset:auto;width:auto;height:auto;
+  max-width:100%;max-height:100%;object-fit:contain;
+  z-index:1;border-radius:8px;
+  box-shadow:0 18px 40px -26px rgba(28,14,46,.55);
+  display:none;
+}
+.ph-cover.has-art .art-fit{display:block}
+.hero-foot{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:26px;flex-wrap:wrap}
+.note{font-size:12px;color:var(--ink-faint);letter-spacing:.02em}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:14px 22px;border-radius:999px;
+  background:var(--lilac);color:#1d0f2d;
+  font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  transition:transform .16s ease,box-shadow .16s ease;
+  white-space:nowrap;border:0;cursor:pointer;min-height:48px;
+}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px);box-shadow:0 14px 26px -14px rgba(201,167,242,.95)}
+.btn:active{transform:translateY(1px);box-shadow:0 6px 16px -14px rgba(201,167,242,.8)}
+.btn--ink{background:var(--deep);color:var(--paper)}
+
+.links{
+  padding:30px 30px 26px;
+  border-left:1px solid var(--hair);
+  background:rgba(255,255,255,.014);
+  display:flex;flex-direction:column;
+}
+.links h2{
+  font-size:11px;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--ink-faint);font-weight:500;margin-bottom:16px;
+}
+.links ul{display:flex;flex-direction:column;gap:10px}
+.links a{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  min-height:52px;padding:0 16px;
+  border:1px solid rgba(255,255,255,.13);border-radius:12px;
+  background:rgba(255,255,255,.028);
+  font-size:14px;font-weight:500;letter-spacing:.06em;
+  transition:background .16s ease,border-color .16s ease,transform .16s ease;
+}
+.links a .ar{color:var(--ink-faint);font-size:15px;transition:transform .16s ease,color .16s ease}
+.links a:hover,.links a:focus-visible{
+  background:rgba(201,167,242,.12);border-color:rgba(201,167,242,.45);
+  transform:translateX(4px);
+}
+.links a:hover .ar,.links a:focus-visible .ar{transform:translate(3px,-3px);color:var(--lilac)}
+.links a:active{transform:translateX(1px);background:rgba(201,167,242,.16)}
+.links .link-soon{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  min-height:52px;padding:0 16px;
+  border:1px solid rgba(255,255,255,.08);border-radius:12px;
+  font-size:14px;font-weight:500;letter-spacing:.06em;color:var(--ink-faint);
+}
+.links .link-soon .ar{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--lilac)}
+
+/* ---------- pale screens ---------- */
+.screen--paper{background:var(--paper);color:var(--deep);min-height:100vh}
+.screen--paper .topbar{border-bottom:1px solid var(--hair-ink)}
+.screen--paper .nav a,.screen--paper .nav-soon{color:#6b5586}
+.screen--paper .nav a:hover,.screen--paper .nav-soon:hover{color:var(--deep)}
+.screen--paper .nav a::after{background:#7c5fa8}
+.screen--paper .stamp{border-color:rgba(42,22,64,.28);color:#6b5586}
+.back{
+  display:inline-flex;align-items:center;gap:9px;min-height:44px;
+  font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#5d4880;
+}
+.back:hover{color:var(--deep)}
+.page-head{padding:28px 0 22px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.page-head h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3vw,44px);line-height:1.05;letter-spacing:-.01em}
+.page-head p{margin-top:10px;font-size:14px;line-height:1.6;color:#6b5586;max-width:60ch}
+
+/* ---------- volumes ---------- */
+.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-bottom:34px;max-width:1080px;margin:0 auto}
+.vcard{
+  display:flex;flex-direction:column;
+  background:#fff;border:1px solid var(--hair-ink);border-radius:16px;
+  padding:14px;box-shadow:0 18px 40px -34px rgba(42,22,64,.55);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.vcard:hover,.vcard:focus-visible{
+  transform:translateY(-5px);border-color:rgba(124,95,168,.55);
+  box-shadow:0 30px 56px -28px rgba(42,22,64,.58);
+}
+.vcard:active{transform:translateY(-1px) scale(.994);box-shadow:0 14px 30px -26px rgba(42,22,64,.55)}
+.vframe{position:relative;aspect-ratio:1600/2266;border-radius:11px;overflow:hidden;border:1px solid rgba(42,22,64,.12)}
+.slot{
+  position:absolute;inset:14px;z-index:1;
+  border:1.5px dashed rgba(20,10,35,.32);border-radius:8px;
+  background:rgba(255,255,255,.34);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+  text-align:center;padding:12px;
+}
+.slot b{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(20,10,35,.72);font-weight:700}
+.slot i{display:block;font-style:normal;font-family:var(--serif);font-size:13px;color:rgba(20,10,35,.62)}
+.vframe.has-art .slot{display:none}
+
+/* sea inside the frame, one mood per volume */
+.v1 .vframe{background:linear-gradient(180deg,#eaf2fb 0%,#d5e3f4 50%,#a9c7e3 68%,#7aa6ce 86%,#5e8bb6 100%)}
+.v2 .vframe{background:linear-gradient(180deg,#f8ded0 0%,#eec0a9 44%,#c2b0b8 58%,#7d8dab 82%,#5d7597 100%)}
+.v3 .vframe{background:linear-gradient(180deg,#241f45 0%,#3c3469 42%,#252c55 58%,#141d38 100%)}
+.v3 .vframe::before{
+  content:"";position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(1.4px 1.4px at 18% 14%,rgba(255,255,255,.8),transparent 60%),
+    radial-gradient(1.2px 1.2px at 62% 9%,rgba(255,255,255,.65),transparent 60%),
+    radial-gradient(1.6px 1.6px at 82% 22%,rgba(255,255,255,.7),transparent 60%),
+    radial-gradient(1.2px 1.2px at 38% 26%,rgba(255,255,255,.55),transparent 60%),
+    radial-gradient(1.2px 1.2px at 74% 36%,rgba(255,255,255,.5),transparent 60%);
+}
+.v3 .slot{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.45)}
+.v3 .slot b{color:rgba(255,255,255,.9)}
+.v3 .slot i{color:rgba(255,255,255,.76)}
+.vbody{padding:16px 6px 4px;display:flex;flex-direction:column;gap:5px;flex:1 1 auto}
+.vbody h2{font-family:var(--serif);font-weight:400;font-size:21px;letter-spacing:-.005em}
+.vbody .meta{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#7a6698}
+.vhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.vcount{
+  flex:0 0 auto;white-space:nowrap;
+  font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;
+  padding:4px 9px;border-radius:999px;border:1px solid rgba(124,95,168,.34);color:#4b356f;
+}
+.vline{font-size:13px;line-height:1.55;color:#6b5586;margin:4px 0 8px;max-width:46ch}
+.vopen{
+  margin-top:auto;display:flex;align-items:center;justify-content:space-between;
+  padding:12px 14px;border-radius:10px;border:1px solid rgba(124,95,168,.3);
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#4b356f;
+  background:rgba(124,95,168,.06);
+}
+.vcard:hover .vopen{background:rgba(124,95,168,.13);color:#3a2759}
+.vcard.is-soon{
+  border-style:dashed;border-color:rgba(42,22,64,.22);
+  background:rgba(255,255,255,.55);box-shadow:none;cursor:default;
+}
+.vcard.is-soon:hover{transform:none;border-color:rgba(42,22,64,.22);box-shadow:none}
+.vopen--soon{
+  justify-content:center;border-style:dashed;background:transparent;
+  color:#8a79a6;letter-spacing:.18em;
+}
+
+/* ---------- comics row (two cards, the second one closed) ---------- */
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:1080px;margin:0 auto;padding-bottom:28px}
+.ccard{
+  display:flex;flex-direction:column;gap:10px;
+  background:#fff;border:1px solid var(--hair-ink);border-radius:16px;padding:18px 20px;
+  box-shadow:0 18px 40px -34px rgba(42,22,64,.55);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.ccard:hover,.ccard:focus-visible{
+  transform:translateY(-4px);border-color:rgba(124,95,168,.55);
+  box-shadow:0 26px 50px -30px rgba(42,22,64,.58);
+}
+.chead{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.ccard h2{font-family:var(--serif);font-weight:400;font-size:24px;letter-spacing:-.005em}
+.ccount{
+  flex:0 0 auto;white-space:nowrap;
+  font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;
+  padding:4px 9px;border-radius:999px;border:1px solid rgba(124,95,168,.34);color:#4b356f;
+}
+.cline{font-size:13.5px;line-height:1.6;color:#6b5586;max-width:52ch}
+.copen{
+  margin-top:auto;display:flex;align-items:center;justify-content:space-between;
+  padding:11px 14px;border-radius:10px;border:1px solid rgba(124,95,168,.3);
+  background:rgba(124,95,168,.06);
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#4b356f;
+}
+.ccard:hover .copen{background:rgba(124,95,168,.13);color:#3a2759}
+.ccard.is-soon{
+  border-style:dashed;border-color:rgba(42,22,64,.22);
+  background:rgba(255,255,255,.55);box-shadow:none;cursor:default;
+}
+.ccard.is-soon:hover{transform:none;border-color:rgba(42,22,64,.22);box-shadow:none}
+.copen--soon{
+  justify-content:center;border-style:dashed;background:transparent;
+  color:#8a79a6;letter-spacing:.18em;
+}
+
+/* ---------- the shelf: Captain Art, six volumes ---------- */
+.subhead{
+  display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  max-width:1080px;margin:0 auto 18px;padding-top:20px;
+  border-top:1px solid rgba(124,95,168,.22);
+}
+.subhead h2{font-family:var(--serif);font-weight:400;font-size:22px;letter-spacing:-.005em}
+.subhead p{font-size:12.5px;line-height:1.5;color:#7a6698}
+
+.vnum{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#7a6698}
+.vlock{
+  position:absolute;top:10px;right:10px;z-index:3;
+  font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;
+  padding:4px 9px;border-radius:999px;
+  background:rgba(12,5,20,.74);color:#eadfff;border:1px solid rgba(201,167,242,.5);
+}
+
+/* ---------- chapter list ---------- */
+.chgrid{display:grid;gap:12px;max-width:1080px;margin:0 auto;padding-bottom:56px}
+.chcard{
+  display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:16px;
+  padding:16px 18px;border-radius:12px;
+  border:1px solid rgba(201,167,242,.24);background:rgba(255,255,255,.045);
+  transition:transform .16s ease,border-color .16s ease,background .16s ease;
+}
+.chcard:hover,.chcard:focus-visible{
+  transform:translateY(-2px);border-color:rgba(201,167,242,.6);background:rgba(255,255,255,.08);
+}
+.chnum{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--ink-faint);min-width:52px}
+.chtitle{font-family:var(--serif);font-size:19px;line-height:1.25;color:var(--ink)}
+.chmeta{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);white-space:nowrap}
+.char{color:var(--ink-dim)}
+.chcard.is-soon{
+  border-style:dashed;border-color:rgba(255,255,255,.14);background:transparent;cursor:default;
+}
+.chcard.is-soon:hover{transform:none;border-color:rgba(255,255,255,.14);background:transparent}
+.chcard.is-soon .chtitle{color:var(--ink-faint)}
+.chcard.is-soon .chmeta,.chcard.is-soon .chnum{color:var(--ink-faint)}
+
+/* ---------- reader ---------- */
+.reader{
+  --sheet-h:min(calc(100vh - 200px),calc((100vw - 48px) * 1.4),900px);
+  padding:14px 0 34px;
+  display:flex;flex-direction:column;align-items:center;gap:16px;
+}
+.reader-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:14px 0 12px;border-bottom:1px solid var(--hair-ink);flex-wrap:wrap;
+}
+.reader-title{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.reader-title h1{font-family:var(--serif);font-weight:400;font-size:24px}
+.reader-title span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#7a6698}
+.chip{
+  font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;
+  padding:7px 11px;border-radius:999px;border:1px solid var(--purple-line);color:#5d4880;
+}
+
+.stage{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;gap:54px}
+.stage.is-flip{
+  display:block;
+  height:calc(var(--sheet-h) + 6px);
+  perspective:1100px;
+}
+.sheet{
+  position:relative;
+  height:var(--sheet-h);
+  aspect-ratio:1600/2266;
+  max-width:100%;
+  background:#fff;border:1px solid var(--hair-ink);border-radius:6px;
+  box-shadow:0 26px 50px -38px rgba(42,22,64,.75);
+  padding:0;overflow:hidden;
+}
+.sheet .art{object-fit:contain;border-radius:0}
+/* a page that has not loaded yet shows plain paper, not a placeholder flash */
+.sheet.is-pending .slot{display:none}
+.sheet .slot{position:absolute;inset:12px;border-radius:4px;background:rgba(124,95,168,.035);border-color:rgba(42,22,64,.28)}
+.sheet .slot b{font-size:11px;letter-spacing:.22em;color:rgba(20,10,35,.6)}
+.sheet .slot i{font-size:13px;margin-top:8px}
+.sheet.has-art .slot{display:none}
+.sheet .pnum{
+  position:absolute;top:100%;left:50%;transform:translateX(-50%);
+  margin-top:12px;white-space:nowrap;
+  font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#7a6698;
+}
+
+/* one page at a time, turning like a page.
+   Manga order, right to left: the spine is on the right edge, so the page you
+   leave swings out to the right and the next one comes in from the left. */
+.stage.is-flip .sheet{
+  position:absolute;top:0;left:50%;
+  transform:translateX(-50%) rotateY(-19deg) scale(.955);
+  transform-origin:100% 50%;
+  opacity:0;pointer-events:none;
+  transition:opacity .28s ease,transform .34s cubic-bezier(.22,.61,.36,1);
+}
+.stage.is-flip .sheet.is-current{opacity:1;transform:translateX(-50%) rotateY(0) scale(1);pointer-events:auto}
+.stage.is-flip .sheet .pnum{display:none}
+.stage.is-flip .sheet.is-out{opacity:0;transform:translateX(-50%) rotateY(26deg) scale(.955)}
+.stage.is-flip.is-back .sheet{transform:translateX(-50%) rotateY(15deg) scale(.955)}
+.stage.is-flip.is-back .sheet.is-out{transform:translateX(-50%) rotateY(-25deg) scale(.955)}
+
+/* manga order: the next page is to the left, so the buttons swap sides */
+.reader-controls{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.reader-controls #next{order:1}
+.reader-controls #pgcount{order:2}
+.reader-controls #prev{order:3}
+.reader-controls .modebtn{order:4}
+.pgbtn{
+  width:48px;height:48px;border-radius:50%;
+  border:1px solid var(--purple-line);background:#fff;color:#4b356f;
+  font-size:16px;line-height:1;display:grid;place-items:center;cursor:pointer;
+  transition:background .16s ease,border-color .16s ease,color .16s ease;
+}
+.pgbtn:hover:not([disabled]){background:rgba(124,95,168,.12);border-color:rgba(124,95,168,.55);color:#3a2759}
+.pgbtn:active:not([disabled]){background:rgba(124,95,168,.2)}
+.pgbtn[disabled]{opacity:.32;cursor:default}
+.pgcount{
+  min-width:132px;text-align:center;
+  font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#6b5586;font-weight:600;
+}
+.modebtn{
+  min-height:48px;padding:0 16px;border-radius:999px;
+  border:1px solid rgba(124,95,168,.3);background:rgba(124,95,168,.06);
+  font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;
+  color:#4b356f;cursor:pointer;transition:background .16s ease,border-color .16s ease;
+}
+.modebtn:hover{background:rgba(124,95,168,.14);border-color:rgba(124,95,168,.5)}
+.reader-end{font-size:12.5px;color:#7a6698;text-align:center;max-width:46ch;line-height:1.6}
+.stage.is-flip + .reader-controls{margin-top:6px}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding-bottom:56px}
+.about-card{
+  background:#fff;border:1px solid var(--hair-ink);border-radius:16px;padding:22px;
+  box-shadow:0 18px 40px -34px rgba(42,22,64,.45);
+}
+.about-card h2{font-family:var(--serif);font-weight:400;font-size:22px;margin-bottom:14px}
+.text-slot{
+  border:1.5px dashed rgba(42,22,64,.3);border-radius:10px;
+  background:rgba(124,95,168,.045);
+  min-height:170px;padding:18px;
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;
+}
+.text-slot b{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(20,10,35,.62)}
+.text-slot i{font-style:normal;font-family:var(--serif);font-size:14.5px;line-height:1.55;color:rgba(20,10,35,.6);max-width:44ch}
+
+/* ---------- gallery: square tiles, Instagram style ---------- */
+.gal-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;padding:6px 0 60px;max-width:1080px;margin:0 auto;
+}
+.gal-grid[hidden]{display:none}
+.gal-item{
+  margin:0;padding:0;display:block;width:100%;aspect-ratio:1;
+  overflow:hidden;cursor:zoom-in;
+  background:#efe9f8;border:1px solid var(--hair-ink);border-radius:10px;
+  transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;
+}
+.gal-item:hover,.gal-item:focus-visible{
+  transform:translateY(-3px);border-color:rgba(124,95,168,.6);
+  box-shadow:0 20px 40px -26px rgba(42,22,64,.6);
+}
+.gal-item{position:relative}
+.gal-item img{display:block;width:100%;height:100%;object-fit:cover}
+.gal-count{
+  position:absolute;top:8px;right:8px;min-width:22px;height:22px;padding:0 6px;
+  display:inline-flex;align-items:center;justify-content:center;
+  border-radius:999px;background:rgba(20,10,35,.72);color:#fff;
+  font-size:11px;font-weight:700;letter-spacing:.02em;line-height:1;
+  border:1px solid rgba(255,255,255,.28);
+}
+
+/* the lightbox: one post, tap anywhere or Esc to close; more than one image
+   adds a small slider (arrows, arrow keys, swipe) */
+.lightbox{
+  position:fixed;inset:0;z-index:90;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  padding:24px;background:rgba(10,4,18,.94);
+}
+.lightbox[hidden]{display:none}
+.lb-stage{position:relative;display:inline-flex;align-items:center;justify-content:center;max-width:100%}
+.lightbox img{
+  max-width:min(94vw,1100px);max-height:78vh;width:auto;height:auto;
+  object-fit:contain;border-radius:8px;
+  box-shadow:0 40px 90px -40px rgba(0,0,0,.95);
+}
+.lb-nav{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:42px;height:42px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(201,167,242,.45);background:rgba(20,10,35,.72);
+  color:#fff;font-size:24px;line-height:1;cursor:pointer;
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+}
+.lb-nav[hidden]{display:none}
+.lb-nav:hover,.lb-nav:focus-visible{background:rgba(201,167,242,.28)}
+.lb-prev{left:8px}
+.lb-next{right:8px}
+.lb-foot{display:flex;flex-direction:column;align-items:center;gap:6px}
+.lb-count{font-size:11px;letter-spacing:.18em;color:#a08fc0}
+.lb-count[hidden]{display:none}
+.lb-close{
+  position:absolute;top:16px;right:16px;width:44px;height:44px;
+  border-radius:50%;border:1px solid rgba(201,167,242,.45);
+  background:rgba(20,10,35,.65);color:var(--ink);
+  font-size:22px;line-height:1;cursor:pointer;
+}
+.lb-close:hover,.lb-close:focus-visible{background:rgba(201,167,242,.22)}
+.lb-cap{margin:0;font-size:13px;line-height:1.5;color:var(--ink-dim);text-align:center;max-width:60ch}
+html.is-locked,html.is-locked body{overflow:hidden}
+#gallery .soon-note{min-height:0;padding:34px 0 70px}
+.soon-note[hidden]{display:none}
+
+/* ---------- gallery note ---------- */
+.soon-note{
+  min-height:calc(100vh - 120px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  text-align:center;padding:40px 0 70px;
+}
+.soon-note h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3vw,44px)}
+.soon-note p{font-size:18px;color:#5d4880}
+.soon-note .btn{margin-top:8px}
+
+/* ---------- intro: board, one move, checkmate ----------
+   Home, once per session. Fixed overlay, so the page layout never moves.
+   The player's king is the studio's own logo file, untouched; the rival king
+   is inline SVG; the board is the same purple checkerboard. */
+.intro{
+  display:none;pointer-events:none;
+  position:fixed;inset:0;z-index:60;
+  place-items:center;
+  background-color:var(--board-a);
+  background-image:conic-gradient(var(--board-b) 25%,var(--board-a) 0 50%,var(--board-b) 0 75%,var(--board-a) 0);
+  background-size:var(--board-size) var(--board-size);
+  box-shadow:inset 0 0 220px 60px rgba(10,4,18,.78);
+}
+.intro.is-live{display:grid}
+.intro.is-out{transform:translateY(-100%);transition:transform .5s cubic-bezier(.6,.02,.3,1)}
+.intro.is-out.is-fast{transition-duration:.28s}
+.intro-stage{position:relative;display:grid;place-items:center;padding:16px}
+
+/* the board is the stage: ~80% of the screen height, capped by the width */
+.intro-board{
+  position:relative;
+  width:min(80vh, calc(100vw - 32px), 900px);aspect-ratio:1;
+  border:1px solid rgba(201,167,242,.3);border-radius:6px;
+  box-shadow:0 50px 120px -40px rgba(0,0,0,.95),0 0 0 12px rgba(12,5,20,.26);
+  background-color:#301d47;
+  background-image:conic-gradient(#402859 25%,#301d47 0 50%,#402859 0 75%,#301d47 0);
+  background-size:25% 25%;
+  opacity:0;transform:scale(1.05);
+  animation:introSettle .42s cubic-bezier(.22,.7,.28,1) .02s both;
+}
+
+.intro-piece{position:absolute;z-index:3;display:block}
+.intro-piece img{display:block;width:100%;height:100%;object-fit:contain}
+
+/* the player's king: the studio's own logo file, untouched, standing in the
+   last row with its base inside the border. A board square is 12.5% wide, so
+   the one-square step below is 12.5 / 20. */
+.intro-hero{
+  width:20%;height:20%;left:15%;top:76%;--step:62.5%;
+  animation:introMove .54s cubic-bezier(.36,.05,.2,1) .44s both;
+}
+
+/* one small soft shadow on the square under the king */
+.intro-ground{
+  position:absolute;z-index:1;left:19%;top:93.4%;width:12%;height:3.4%;
+  border-radius:50%;opacity:0;
+  background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.55),rgba(0,0,0,0) 70%);
+  filter:blur(2px);
+  --step:104.17%;
+  animation:introGround .4s linear .12s both,introMove .54s cubic-bezier(.36,.05,.2,1) .44s both;
+}
+
+/* the rival king: plain dark SVG, a faint rim so it reads on the purple.
+   It tips, then goes over flat on its side, pivoting on its base. */
+.intro-rival{
+  width:20%;height:20%;left:46.25%;top:17.5%;
+  color:#0d0516;transform-origin:50% 100%;
+  filter:drop-shadow(0 3px 7px rgba(0,0,0,.55));
+  animation:introRival .62s cubic-bezier(.4,.05,.6,.95) 1s both;
+}
+.intro-rival svg{display:block;width:100%;height:100%;fill:currentColor;stroke:rgba(226,206,255,.55);stroke-width:3;stroke-linejoin:round}
+.intro-veil{position:absolute;inset:0;z-index:2;background:rgba(14,6,23,.62);opacity:0;animation:introVeil .34s linear 1.57s both}
+
+/* the word lands last, centred on the board: the studio name in place of the
+   old CHECKMATE, same size, same beat. Two lines so the whole name fits the
+   board at 390px without shrinking the type. */
+.intro-word{
+  position:absolute;inset:0;z-index:4;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding-top:6%;
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(28px,7.6vmin,64px);line-height:1.06;
+  letter-spacing:.22em;text-indent:.22em;text-transform:uppercase;
+  color:var(--ink);opacity:0;
+  animation:introWord .35s cubic-bezier(.2,.7,.3,1) 1.6s both;
+  text-shadow:0 2px 20px rgba(0,0,0,.7);
+  text-align:center;
+}
+.intro-word span{display:block}
+.intro-tap{
+  position:absolute;left:0;right:0;bottom:max(26px,env(safe-area-inset-bottom,0px));
+  text-align:center;font-size:11px;font-weight:600;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--ink-dim);opacity:0;
+  animation:introWord .35s cubic-bezier(.2,.7,.3,1) .9s both;
+}
+
+@keyframes introSettle{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:none}}
+@keyframes introMove{from{transform:translateX(0)}to{transform:translateX(var(--step,62.5%))}}
+@keyframes introGround{from{opacity:0}to{opacity:1}}
+@keyframes introRival{
+  0%{transform:rotate(0) translateY(0)}
+  30%{transform:rotate(-11deg) translateY(0)}
+  48%{transform:rotate(-6deg) translateY(0)}
+  100%{transform:rotate(90deg) translateY(2%)}
+}
+@keyframes introVeil{from{opacity:0}to{opacity:1}}
+@keyframes introWord{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* calm version: no piece moves, the card just fades to the last state */
+@media (prefers-reduced-motion: reduce){
+  .intro-board,.intro-hero,.intro-ground,.intro-rival,.intro-veil,.intro-word{animation:none}
+  .intro-board{opacity:1;transform:none}
+  .intro-hero{transform:translateX(var(--step,62.5%))}
+  .intro-ground{opacity:1;transform:translateX(var(--step,104.17%))}
+  .intro-rival{transform:rotate(90deg) translateY(2%)}
+  .intro-veil{opacity:1}
+  .intro-word{opacity:1;transform:none}
+  .intro-tap{animation:none;opacity:1}
+  .intro{transition:opacity .4s linear}
+  .intro.is-out{transform:none;opacity:0}
+  .intro.is-out.is-fast{transition-duration:.4s}
+}
+
+/* ---------- dark screens: volumes + reader ----------
+   Same purple checkerboard as home; the comic pages themselves stay plain white. */
+.screen--dark.theme-dark{min-height:100vh;color:var(--ink)}
+.theme-dark .back{color:var(--ink-dim)}
+.theme-dark .back:hover,.theme-dark .back:focus-visible{color:var(--ink)}
+.theme-dark .page-head h1{color:var(--ink)}
+.theme-dark .page-head p{color:var(--ink-dim)}
+
+/* volume cards */
+.theme-dark .vcard{
+  background:linear-gradient(180deg,rgba(24,12,37,.90),rgba(20,10,32,.94));
+  border-color:var(--hair);
+  box-shadow:0 28px 56px -40px rgba(0,0,0,.95);
+}
+.theme-dark .vcard:hover,.theme-dark .vcard:focus-visible{
+  border-color:rgba(201,167,242,.5);
+  box-shadow:0 34px 64px -34px rgba(0,0,0,.95);
+}
+.theme-dark .vcard:active{border-color:rgba(201,167,242,.6)}
+.theme-dark .vframe{border-color:rgba(255,255,255,.14)}
+.theme-dark .vbody h2{color:var(--ink)}
+.theme-dark .vbody .meta{color:var(--ink-faint)}
+.theme-dark .vcount{border-color:rgba(201,167,242,.34);color:var(--ink-dim)}
+.theme-dark .vline{color:var(--ink-dim)}
+.theme-dark .vopen{
+  border-color:rgba(201,167,242,.3);
+  background:rgba(255,255,255,.035);
+  color:var(--ink-dim);
+}
+.theme-dark .vcard:hover .vopen,.theme-dark .vcard:focus-visible .vopen{
+  background:rgba(201,167,242,.14);border-color:rgba(201,167,242,.5);color:var(--ink);
+}
+.theme-dark .vcard.is-soon{border-color:rgba(255,255,255,.16);background:rgba(255,255,255,.022)}
+.theme-dark .vcard.is-soon:hover{border-color:rgba(255,255,255,.16)}
+.theme-dark .vopen--soon{color:var(--ink-faint)}
+.theme-dark .vnum{color:var(--ink-faint)}
+.theme-dark .subhead{border-top-color:rgba(201,167,242,.18)}
+.theme-dark .subhead h2{color:var(--ink)}
+.theme-dark .subhead p{color:var(--ink-faint)}
+.theme-dark .ccard{
+  background:linear-gradient(180deg,rgba(24,12,37,.90),rgba(20,10,32,.94));
+  border-color:var(--hair);box-shadow:0 28px 56px -40px rgba(0,0,0,.95);
+}
+.theme-dark .ccard:hover,.theme-dark .ccard:focus-visible{
+  border-color:rgba(201,167,242,.5);box-shadow:0 34px 64px -34px rgba(0,0,0,.95);
+}
+.theme-dark .ccard h2{color:var(--ink)}
+.theme-dark .ccount{border-color:rgba(201,167,242,.34);color:var(--ink-dim)}
+.theme-dark .cline{color:var(--ink-dim)}
+.theme-dark .copen{
+  border-color:rgba(201,167,242,.3);background:rgba(255,255,255,.035);color:var(--ink-dim);
+}
+.theme-dark .ccard:hover .copen,.theme-dark .ccard:focus-visible .copen{
+  background:rgba(201,167,242,.14);border-color:rgba(201,167,242,.5);color:var(--ink);
+}
+.theme-dark .ccard.is-soon{border-color:rgba(255,255,255,.16);background:rgba(255,255,255,.022)}
+.theme-dark .ccard.is-soon:hover{border-color:rgba(255,255,255,.16)}
+.theme-dark .copen--soon{color:var(--ink-faint)}
+.theme-dark .slot{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.24)}
+.theme-dark .slot b{color:rgba(245,240,251,.85)}
+.theme-dark .slot i{color:rgba(245,240,251,.7)}
+
+/* reader: dark chrome only, the scans are not tinted */
+.theme-dark .reader-bar{border-bottom:1px solid var(--hair)}
+.theme-dark .reader-title h1{color:var(--ink)}
+.theme-dark .reader-title span{color:var(--ink-faint)}
+.theme-dark .chip{border-color:var(--purple-line);color:var(--ink-dim)}
+.theme-dark .sheet{background:#fff;border-color:rgba(255,255,255,.16);box-shadow:0 34px 64px -34px rgba(0,0,0,.95)}
+.theme-dark .sheet .pnum{color:var(--ink-faint)}
+.theme-dark .pgbtn{border-color:var(--purple-line);background:rgba(255,255,255,.05);color:var(--ink)}
+.theme-dark .pgbtn:hover:not([disabled]){background:rgba(201,167,242,.16);border-color:rgba(201,167,242,.55);color:#fff}
+.theme-dark .pgbtn:active:not([disabled]){background:rgba(201,167,242,.24)}
+.theme-dark .pgcount{color:var(--ink-dim)}
+.theme-dark .modebtn{border-color:rgba(201,167,242,.3);background:rgba(255,255,255,.04);color:var(--ink-dim)}
+.theme-dark .modebtn:hover{border-color:rgba(201,167,242,.5);background:rgba(201,167,242,.14);color:var(--ink)}
+.theme-dark .reader-end{color:var(--ink-faint)}
+
+/* ---------- responsive ---------- */
+/* desktop-mode phones and small laptops: the cover gives height back to the text */
+@media (max-width:1180px){
+  .ph-cover.has-art{height:clamp(280px,calc(100vh - 380px),440px)}
+}
+@media (max-width:1080px){
+  .home-panel{grid-template-columns:minmax(0,1fr) 300px}
+  .hero{padding:26px 24px 24px;column-gap:24px}
+  .hero h1{font-size:clamp(28px,3.4vw,40px)}
+  .ph-cover.has-art{height:clamp(250px,calc(100vh - 400px),370px)}
+}
+@media (max-width:860px){
+  .wrap{padding:0 20px}
+  .topbar{gap:16px;padding:16px 0 12px;flex-wrap:wrap}
+  .brand-name{font-size:13px;letter-spacing:.16em}
+  .brand-logo{width:38px;height:38px}
+  .stamp{display:none}
+  .nav{gap:2px 10px;flex:1 0 100%;order:3;padding-top:2px}
+  .nav a,.nav-soon{font-size:10.5px;letter-spacing:.07em;padding:12px 0}
+  .nav-soon .soon{
+    opacity:1;max-width:none;margin-left:4px;padding:2px 4px;border-width:1px;font-size:8px;
+  }
+  .home-panel{grid-template-columns:1fr;margin-top:18px;min-height:0}
+  .hero{padding:22px 20px 20px;grid-template-columns:1fr;column-gap:0}
+  .hero-foot{margin-top:18px;padding-top:0}
+  .hero h1{font-size:32px}
+  .lede{font-size:14px;margin-bottom:18px}
+  .ph-cover{flex:0 0 auto;min-height:0;aspect-ratio:5/3}
+  .ph-cover.has-art{aspect-ratio:auto;min-height:0;height:auto;width:100%}
+  .ph-cover .art-fit{width:100%;height:auto;max-height:none}
+  .ph-cover .ph-title{font-size:16px}
+  .hero-foot{margin-top:18px}
+  .note{font-size:11.5px}
+  .links{border-left:0;border-top:1px solid var(--hair);padding:22px 20px 24px}
+  .vgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .cgrid{grid-template-columns:1fr;gap:14px}
+  .chcard{grid-template-columns:auto 1fr;gap:6px 12px;padding:14px 15px}
+  .chmeta{grid-column:2;grid-row:2;font-size:10.5px}
+  .char{display:none}
+  .chtitle{font-size:17px}
+  .subhead{flex-direction:column;gap:4px;margin-bottom:14px}
+  .page-head{padding:24px 0 18px}
+  .reader-bar{padding:12px 0 12px}
+  .reader-title h1{font-size:19px}
+  .reader{--sheet-h:min(calc(100vh - 320px),calc((100vw - 40px) * 1.4));padding:12px 0 30px;gap:12px}
+  .stage{gap:48px}
+  .stage.is-flip{height:calc(var(--sheet-h) + 6px)}
+  .sheet .slot{inset:9px}
+  .reader-controls{gap:10px}
+  .reader-controls .modebtn{flex-basis:100%}
+  .gal-grid{gap:6px;padding-bottom:40px}
+  .pgcount{min-width:112px;font-size:11px}
+  .about-grid{grid-template-columns:1fr;gap:16px;padding-bottom:44px}
+  .text-slot{min-height:150px}
+  .soon-note{min-height:calc(100vh - 190px)}
+}
+@media (max-width:560px){
+  .vgrid{grid-template-columns:1fr}
+  .lb-close{top:10px;right:10px}
+  .lightbox{padding:14px}
+  .lb-nav{width:36px;height:36px;font-size:20px}
+  .lb-prev{left:4px}
+  .lb-next{right:4px}
+  .gal-count{top:6px;right:6px;min-width:20px;height:20px;font-size:10px}
+}
+@media (max-width:420px){
+  .nav{gap:2px 8px}
+}
+
+/* ---------- motion ---------- */
+@keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* a screen settles in when it opens: a short rise, lightly staggered */
+.screen.is-in .topbar,
+.screen.is-in .page-head,
+.screen.is-in .hero-copy > *,
+.screen.is-in .ph-cover,
+.screen.is-in .links,
+.screen.is-in .vcard,
+.screen.is-in .about-card,
+.screen.is-in .soon-note,
+.screen.is-in .reader-controls{
+  animation:riseIn .34s cubic-bezier(.22,.7,.28,1) both;
+}
+/* the reader pages fade only: a transform here would fight the page turn */
+.screen.is-in .stage{animation:fadeIn .3s ease both}
+
+.screen.is-in .topbar{animation-delay:.01s}
+.screen.is-in .page-head{animation-delay:.03s}
+.screen.is-in .hero-copy > :nth-child(1){animation-delay:.03s}
+.screen.is-in .hero-copy > :nth-child(2){animation-delay:.06s}
+.screen.is-in .hero-copy > :nth-child(3){animation-delay:.09s}
+.screen.is-in .hero-copy > :nth-child(4){animation-delay:.12s}
+.screen.is-in .ph-cover{animation-delay:.07s}
+.screen.is-in .links{animation-delay:.11s}
+.screen.is-in .vcard:nth-child(1){animation-delay:.04s}
+.screen.is-in .vcard:nth-child(2){animation-delay:.09s}
+.screen.is-in .vcard:nth-child(3){animation-delay:.14s}
+.screen.is-in .about-card:nth-child(1){animation-delay:.04s}
+.screen.is-in .about-card:nth-child(2){animation-delay:.09s}
+.screen.is-in .stage{animation-delay:.04s}
+.screen.is-in .reader-controls{animation-delay:.09s}
+
+/* reduced motion keeps the feedback, only quieter:
+   short fades instead of the swing and the rise */
+@media (prefers-reduced-motion:reduce){
+  *{animation-iteration-count:1 !important}
+  a,button,.vcard,.links a,.nav a,.nav-soon,.btn,.pgbtn,.modebtn{transition-duration:.1s !important}
+  .stage.is-flip .sheet{transform:translateX(-50%) !important;transition:opacity .12s linear !important}
+  .screen.is-in .topbar,
+  .screen.is-in .page-head,
+  .screen.is-in .hero-copy > *,
+  .screen.is-in .ph-cover,
+  .screen.is-in .links,
+  .screen.is-in .vcard,
+  .screen.is-in .about-card,
+  .screen.is-in .soon-note,
+  .screen.is-in .stage,
+  .screen.is-in .reader-controls{
+    animation-name:fadeIn !important;
+    animation-duration:.16s !important;
+  }
+}
+
+/* used while switching between flip and scroll view */
+.stage.no-anim .sheet{transition:none !important}
+
+/* ---------- BOOK mode: hardcover shelf (preview of the local fixed version) ----------
+   The shelf exists only while BOOK is chosen: the script builds it on
+   entering BOOK and empties it on leaving, and the reader stage + page
+   controls are hidden while it is on. The shelf itself is never scaled:
+   books are --bw wide (160px, 118px on small screens) and the rack
+   scrolls sideways inside its own scroller instead. */
+.stage[hidden]{display:none}
+.modes{
+  position:sticky;top:10px;z-index:40;
+  display:flex;gap:5px;width:min(520px,100%);margin:2px auto 0;
+  padding:5px;border-radius:999px;
+  background:rgba(24,12,37,.94);
+  border:1px solid rgba(201,167,242,.4);
+  box-shadow:0 14px 34px rgba(0,0,0,.5);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+.modes button{
+  flex:1 1 0;min-height:48px;border:0;border-radius:999px;cursor:pointer;
+  background:transparent;color:var(--ink-dim);
+  font-family:var(--sans);font-size:12.5px;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;
+  transition:background .16s ease,color .16s ease;
+}
+.modes button:hover{color:var(--ink)}
+.modes button[aria-pressed="true"]{background:var(--lilac);color:#1d0f2d}
+.mode-new{
+  display:inline-block;vertical-align:2px;margin-left:6px;
+  padding:2px 6px;border-radius:999px;
+  background:var(--lilac);color:#1d0f2d;
+  font-size:8.5px;font-weight:800;letter-spacing:.12em;
+}
+.modes button[aria-pressed="true"] .mode-new{background:#1d0f2d;color:var(--lilac)}
+
+.bk-bookshelf,#bookstage{
+  --ink:#f5f0fb; --ink-dim:#c2aede; --ink-faint:#9382ac; --lilac:#c9a7f2;
+  --serif:"P052","URW Palladio L","Century Schoolbook L",Palatino,Georgia,serif;
+  --sans:"Quicksand","Ubuntu",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --shelf-top:#53387a; --shelf-lip:#2e1b47;
+  --bw:160px;                    /* book width on the shelf, never scaled */
+  --bh:calc(var(--bw) * 1.416);  /* page ratio of the real files: 1600 x 2266 */
+}
+.bk-bookshelf *,#bookstage *{box-sizing:border-box}
+.bk-bookshelf{display:none;width:100%;min-width:0}
+.bk-bookshelf.on{display:block}
+/* in BOOK the shelf replaces the reader */
+.reader:has(.bk-bookshelf.on) #stage,
+.reader:has(.bk-bookshelf.on) .reader-controls{display:none}
+.bk-hint{margin:14px auto 0;text-align:center;font-size:13px;color:var(--ink-faint)}
+.bk-hint b{color:var(--lilac);font-weight:600}
 
 /* ---------------------------------------------------------------- shelf */
-.shelf{margin-top:34px;position:relative}
-.scroller{overflow-x:auto;overflow-y:visible;padding:0 0 4px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:rgba(201,167,242,.35) transparent}
-.rack{
-  position:relative;min-width:min(100%,1180px);
+.bk-shelf{margin-top:8px;position:relative}
+.bk-scroller{overflow-x:auto;overflow-y:hidden;padding:30px 2px 6px;scroll-snap-type:x proximity;
+  scrollbar-width:thin;scrollbar-color:rgba(201,167,242,.35) transparent;overscroll-behavior-x:contain}
+.bk-rack{
+  position:relative;min-width:min(100%,1180px);margin-bottom:72px;
   display:grid;grid-template-columns:repeat(6,minmax(var(--bw),1fr));
   column-gap:14px;padding:0 18px;
 }
-/* the dark recess behind the books */
-.rack::before{
+.bk-rack::before{ /* the dark recess behind the books */
   content:"";position:absolute;left:0;right:0;top:-26px;bottom:32px;border-radius:10px 10px 0 0;
   background:
     radial-gradient(60% 70% at 50% 0%,rgba(201,167,242,.16),transparent 70%),
     linear-gradient(180deg,rgba(16,7,28,.78),rgba(12,5,22,.92));
   box-shadow:inset 0 18px 40px -18px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.05);
 }
-.slot{
+.bk-slot{
   position:relative;z-index:1;display:flex;justify-content:center;align-items:flex-end;
-  height:calc(var(--bh) + 54px);padding-bottom:0;scroll-snap-align:center;
+  height:calc(var(--bh) + 54px);scroll-snap-align:center;
   perspective:1100px;perspective-origin:50% 38%;
 }
-/* the plank: top surface, then the front edge */
-.plank{
+.bk-plank{ /* the plank: top surface, then the front edge */
   position:relative;z-index:2;grid-column:1/-1;height:44px;margin:-12px -18px 0;
   border-radius:0 0 8px 8px;
   background:
@@ -78,167 +971,186 @@ main{position:relative;z-index:1}
     linear-gradient(180deg,var(--shelf-top) 0 20px,var(--shelf-lip) 20px 100%);
   box-shadow:0 22px 30px -14px rgba(0,0,0,.75),inset 0 -1px 0 rgba(255,255,255,.06);
 }
-.plank::before{ /* wood grain, very low contrast */
+.bk-plank::before{
   content:"";position:absolute;inset:0;border-radius:inherit;opacity:.5;
   background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 9px,rgba(0,0,0,.08) 9px 11px,transparent 11px 23px);
 }
-.plank::after{content:"";position:absolute;left:0;right:0;top:20px;height:1px;background:rgba(0,0,0,.45)}
-
-/* labels under the plank, one per column */
-.labels{display:grid;grid-template-columns:repeat(6,minmax(var(--bw),1fr));column-gap:14px;padding:16px 18px 0;min-width:min(100%,1180px)}
-.lab{text-align:center;padding:0 4px}
-.lab b{display:block;font-family:var(--serif);font-weight:400;font-size:15px;line-height:1.25;color:var(--ink)}
-.lab span{display:block;margin-top:4px;font-size:12.5px;color:var(--ink-faint)}
-.lab.is-live span{color:var(--lilac)}
-.lab.is-soon b{color:var(--ink-dim)}
+.bk-plank::after{content:"";position:absolute;left:0;right:0;top:20px;height:1px;background:rgba(0,0,0,.45)}
+.bk-plank--mid{display:none}
+.bk-lab{
+  position:absolute;left:50%;top:calc(100% + 42px);transform:translateX(-50%);
+  width:min(168px,132%);text-align:center;padding:0 4px;pointer-events:none;
+}
+.bk-lab b{display:block;font-family:var(--serif);font-weight:400;font-size:15px;line-height:1.25;color:var(--ink)}
+.bk-lab span{display:block;margin-top:4px;font-size:12.5px;color:var(--ink-faint)}
+.bk-lab.is-live span{color:var(--lilac)}
+.bk-lab.is-soon b{color:var(--ink-dim)}
 
 /* ---------------------------------------------------------------- the book
    A real cuboid: front board (a hinged leaf), back board, cloth spine, page block.
    Spine is on the RIGHT, matching the manga order the site already uses.        */
-.book{
+.bk-book{
   --w:var(--bw);--h:var(--bh);--d:36px;--cloth:#5a2c7a;--cloth-dark:#3a1a52;
-  position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;
+  position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;flex:none;
 }
-.b-body{position:absolute;inset:0;transform-style:preserve-3d;
+.bk-b-body{position:absolute;inset:0;transform-style:preserve-3d;
   transform:rotateY(-30deg);transition:transform .55s cubic-bezier(.2,.8,.2,1)}
-.f{position:absolute;transform-style:flat}
-
-/* boards */
-.back{left:0;top:0;width:var(--w);height:var(--h);transform:rotateY(180deg) translateZ(calc(var(--d)/2));
+.bk-f{position:absolute;transform-style:flat}
+.bk-back{left:0;top:0;width:var(--w);height:var(--h);transform:rotateY(180deg) translateZ(calc(var(--d)/2));
   background:var(--cloth);border-radius:2px 5px 5px 2px}
-.leaf{position:absolute;left:0;top:0;width:var(--w);height:var(--h);transform-style:preserve-3d;
+.bk-leaf{position:absolute;left:0;top:0;width:var(--w);height:var(--h);transform-style:preserve-3d;
   transform-origin:100% 50%;transform:translateZ(calc(var(--d)/2));
   transition:transform 1.15s cubic-bezier(.65,0,.25,1)}
-.is-open .leaf{transform:translateZ(calc(var(--d)/2)) rotateY(176deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:2px 5px 5px 2px;overflow:hidden}
-.cover{background-color:var(--cloth);background-size:cover;background-position:0 50%}
-/* printed finish: sheen, board edge, and the hinge groove next to the spine */
-.cover::before{content:"";position:absolute;inset:0;
+.is-open .bk-leaf{transform:translateZ(calc(var(--d)/2)) rotateY(176deg)}
+.bk-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:2px 5px 5px 2px;overflow:hidden}
+.bk-cover{background-color:var(--cloth);background-size:cover;background-position:0 50%}
+.bk-cover::before{content:"";position:absolute;inset:0;
   background:linear-gradient(112deg,rgba(255,255,255,.26) 0,rgba(255,255,255,.04) 30%,transparent 55%,rgba(0,0,0,.22) 100%);
   mix-blend-mode:soft-light}
-.cover::after{content:"";position:absolute;inset:0;
+.bk-cover::after{content:"";position:absolute;inset:0;
   background:
     linear-gradient(270deg,transparent 0 3.5%,rgba(0,0,0,.42) 4.4%,rgba(255,255,255,.20) 5.6%,transparent 7.2%),
     linear-gradient(180deg,rgba(255,255,255,.18),transparent 6%,transparent 94%,rgba(0,0,0,.28));
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 0 18px rgba(0,0,0,.28)}
-/* cloth (for covers that have no art yet) */
-.cloth{background-color:var(--cloth);
+.bk-cloth{background-color:var(--cloth);
   background-image:
     repeating-linear-gradient(45deg,rgba(255,255,255,.045) 0 1px,transparent 1px 3px),
     repeating-linear-gradient(-45deg,rgba(0,0,0,.07) 0 1px,transparent 1px 3px)}
-.plate{position:absolute;inset:11% 14% 11% 12%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+.bk-plate{position:absolute;inset:11% 14% 11% 12%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
   border:1px solid rgba(243,232,255,.5);outline:1px solid rgba(243,232,255,.22);outline-offset:4px;border-radius:2px;
   color:#efe2ff;font-family:var(--serif);text-shadow:0 1px 0 rgba(0,0,0,.45),0 0 1px rgba(255,255,255,.4)}
-.plate small{font-size:calc(var(--w) * .075);letter-spacing:.04em;opacity:.85}
-.plate strong{font-weight:400;font-size:calc(var(--w) * .125);line-height:1.1;margin:.5em 0 .6em}
-.plate em{font-style:italic;font-size:calc(var(--w) * .082);line-height:1.25;opacity:.9;padding:0 6%}
-.plate .rule{width:34%;height:1px;background:rgba(243,232,255,.5)}
-/* inside of the front board: endpaper */
-.endpaper{transform:rotateY(180deg);background-color:var(--cloth-dark);
+.bk-plate small{font-size:calc(var(--w) * .075);letter-spacing:.04em;opacity:.85}
+.bk-plate strong{font-weight:400;font-size:calc(var(--w) * .125);line-height:1.1;margin:.5em 0 .6em}
+.bk-plate em{font-style:italic;font-size:calc(var(--w) * .082);line-height:1.25;opacity:.9;padding:0 6%}
+.bk-plate .bk-rule{width:34%;height:1px;background:rgba(243,232,255,.5)}
+.bk-endpaper{transform:rotateY(180deg);background-color:var(--cloth-dark);
   background-image:
     repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 1px,transparent 1px 14px),
     repeating-linear-gradient(-45deg,rgba(255,255,255,.05) 0 1px,transparent 1px 14px),
     linear-gradient(270deg,rgba(0,0,0,.45),transparent 22%)}
-.endpaper .ep{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:rgba(243,232,255,.8);font-family:var(--serif);text-align:center}
-.endpaper img{width:34%;height:auto;opacity:.92;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
-.endpaper .ep span{font-size:calc(var(--w) * .075);letter-spacing:.03em}
-
-/* page block: first page sits just behind the board */
-.pagein{left:0;top:4px;width:calc(var(--w) - 3px);height:calc(var(--h) - 8px);
+.bk-endpaper .bk-ep{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:rgba(243,232,255,.8);font-family:var(--serif);text-align:center}
+.bk-endpaper img{width:34%;height:auto;opacity:.92;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+.bk-endpaper .bk-ep span{font-size:calc(var(--w) * .075);letter-spacing:.03em}
+.bk-pagein{left:0;top:4px;width:calc(var(--w) - 3px);height:calc(var(--h) - 8px);
   transform:translateZ(calc(var(--d)/2 - 5px));background:#fbf9fd center/cover no-repeat;
   box-shadow:inset -14px 0 18px -10px rgba(0,0,0,.35)}
-/* page block visible edges — boards at both ends, pages between */
-.fore{left:calc((var(--w) - var(--d))/2);top:0;width:var(--d);height:var(--h);
+.bk-fore{left:calc((var(--w) - var(--d))/2);top:0;width:var(--d);height:var(--h);
   transform:rotateY(-90deg) translateZ(calc(var(--w)/2));
   background:
     linear-gradient(90deg,var(--cloth) 0 3px,transparent 3px calc(100% - 3px),var(--cloth) calc(100% - 3px)),
     repeating-linear-gradient(90deg,#efe8dc 0 1px,#d8cfc0 1px 2px)}
-.top{left:0;top:calc((var(--h) - var(--d))/2);width:var(--w);height:var(--d);
+.bk-top{left:0;top:calc((var(--h) - var(--d))/2);width:var(--w);height:var(--d);
   transform:rotateX(90deg) translateZ(calc(var(--h)/2));
   background:
     linear-gradient(180deg,var(--cloth) 0 3px,transparent 3px calc(100% - 3px),var(--cloth) calc(100% - 3px)),
     repeating-linear-gradient(180deg,rgba(255,255,255,.12) 0 1px,transparent 1px 2px),
-    linear-gradient(90deg,#3a1f58,#4b2a70)}  /* sprayed top edge, a real trade finish */
-.bottom{left:0;top:calc((var(--h) - var(--d))/2);width:var(--w);height:var(--d);
+    linear-gradient(90deg,#3a1f58,#4b2a70)}
+.bk-bottom{left:0;top:calc((var(--h) - var(--d))/2);width:var(--w);height:var(--d);
   transform:rotateX(-90deg) translateZ(calc(var(--h)/2));
   background:linear-gradient(180deg,var(--cloth) 0 3px,#d8cfc0 3px calc(100% - 3px),var(--cloth) calc(100% - 3px))}
-
-/* spine: cloth, two foil rules, volume number, title running down, emblem */
-.spine{left:calc((var(--w) - var(--d))/2);top:0;width:var(--d);height:var(--h);
+/* spine: cloth, foil rules, volume number, title running down, emblem.
+   Its width is the book's thickness, --d. */
+.bk-spine{left:calc((var(--w) - var(--d))/2);top:0;width:var(--d);height:var(--h);
   transform:rotateY(90deg) translateZ(calc(var(--w)/2));
   background-color:var(--cloth);
   background-image:
     linear-gradient(90deg,rgba(0,0,0,.42),rgba(255,255,255,.10) 22%,rgba(255,255,255,.04) 50%,rgba(0,0,0,.30)),
     repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px);
-  display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px 0 10px;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px 0;
   color:#f0e2ff;font-family:var(--serif);text-shadow:0 1px 0 rgba(0,0,0,.5);overflow:hidden}
-.spine .num{font-size:calc(var(--d) * .5);line-height:1;border-bottom:1px solid rgba(243,232,255,.55);padding-bottom:6px;width:62%;text-align:center}
-.spine .ttl{writing-mode:vertical-rl;font-size:calc(var(--d) * .36);letter-spacing:.06em;white-space:nowrap;flex:1;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:.9em;
+.bk-spine .bk-num{font-size:calc(var(--d) * .5);line-height:1;border-bottom:1px solid rgba(243,232,255,.55);padding-bottom:6px;width:62%;text-align:center}
+.bk-spine .bk-ttl{writing-mode:vertical-rl;font-size:calc(var(--d) * .36);letter-spacing:.06em;white-space:nowrap;flex:1;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:.9em;
   border-top:1px solid rgba(243,232,255,.4);border-bottom:1px solid rgba(243,232,255,.4);margin:10px 0;padding:10px 0;width:62%}
-.spine .ttl i{font-style:italic;opacity:.8;font-size:.82em}
-.spine img{width:56%;height:auto;opacity:.95;flex:none}
+.bk-spine .bk-ttl i{font-style:italic;opacity:.8;font-size:.82em}
+.bk-spine img{width:56%;height:auto;opacity:.95;flex:none}
+.bk-cshadow{position:absolute;left:50%;bottom:-6px;width:calc(var(--bw) * 1.25);height:26px;transform:translateX(-46%);
+  background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.6),transparent 72%);filter:blur(3px);transition:opacity .4s;pointer-events:none}
 
-/* contact shadow on the plank */
-.cshadow{position:absolute;left:50%;bottom:-6px;width:calc(var(--bw) * 1.25);height:26px;transform:translateX(-46%);
-  background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.6),transparent 72%);filter:blur(3px);transition:opacity .4s,transform .4s;pointer-events:none}
+/* shelf behaviour: hover / focus turns the book toward you */
+.bk-pick{position:relative;display:flex;align-items:flex-end;justify-content:center;width:100%;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;touch-action:pan-y}
+.bk-pick.is-dragging .bk-book{transition:none}
+.bk-pick.is-live{touch-action:none} /* the live book takes the whole pull, any direction */
+.bk-pick.is-lifted .bk-b-body{transform:translateY(-12px) rotateY(-9deg)}
+.bk-pick .bk-book{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.bk-pick:hover .bk-b-body,.bk-pick:focus-visible .bk-b-body{transform:translateY(-12px) rotateY(-9deg)}
+.bk-pick:hover .bk-cshadow,.bk-pick:focus-visible .bk-cshadow{opacity:.55}
+.bk-pick:focus-visible{outline:2px solid var(--lilac);outline-offset:6px;border-radius:6px}
+.bk-pick.is-soon .bk-book{filter:saturate(.55) brightness(.72)}
+.bk-pick.is-soon{cursor:default}
+.bk-pick.is-soon:hover .bk-b-body{transform:translateY(-4px) rotateY(-24deg)}
+.bk-pick.is-out{visibility:hidden}
+.bk-pick.is-nudge .bk-b-body{animation:bkNudge .4s ease}
+@keyframes bkNudge{20%{transform:translateY(-4px) rotateY(-24deg) rotate(-1.2deg)}55%{transform:translateY(-4px) rotateY(-24deg) rotate(1deg)}80%{transform:translateY(-4px) rotateY(-24deg) rotate(-.6deg)}}
 
-/* shelf behaviour: hover turns the book toward you */
-.pick{position:relative;display:flex;align-items:flex-end;justify-content:center;width:100%;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
-.pick .book{margin-bottom:0;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.pick:hover .b-body,.pick:focus-visible .b-body{transform:translateY(-12px) rotateY(-9deg)}
-.pick:hover .cshadow,.pick:focus-visible .cshadow{opacity:.55;transform:translateX(-46%) scale(.9)}
-.pick:focus-visible{outline:2px solid var(--lilac);outline-offset:6px;border-radius:6px}
-.pick.is-soon .book{filter:saturate(.55) brightness(.72)}
-.pick.is-soon{cursor:default}
-.pick.is-soon:hover .b-body{transform:translateY(-4px) rotateY(-24deg)}
-.pick.is-out{visibility:hidden}
-
-/* ---------------------------------------------------------------- stage */
-#bookstage{position:fixed;inset:0;z-index:20;display:none;background:rgba(14,6,24,0);transition:background .6s ease}
-.stage.is-on{display:block;background:rgba(14,6,24,.86)}
-#bookstage .persp{position:absolute;inset:0;perspective:1800px;perspective-origin:50% 42%}
-.move{position:absolute;left:50%;top:44%;width:var(--w);height:var(--h);margin:calc(var(--h) / -2) 0 0 calc(var(--w) / -2);transform-style:preserve-3d;
+/* ---------------------------------------------------------------- opened book */
+#bookstage{position:fixed;inset:0;z-index:70;display:none;background:rgba(14,6,24,0);transition:background .6s ease}
+#bookstage.is-on{display:block;background:rgba(14,6,24,.88)}
+#bookstage .bk-persp{position:absolute;inset:0;perspective:1800px;perspective-origin:50% 42%}
+.bk-move{position:absolute;left:50%;top:44%;width:var(--w);height:var(--h);margin:calc(var(--h) / -2) 0 0 calc(var(--w) / -2);transform-style:preserve-3d;
   transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-.move.is-centred.is-open{transition:transform 1.15s cubic-bezier(.65,0,.25,1)}
-.move.is-open{transform:translateX(calc(var(--w) * -.5))}
-#bookstage .b-body{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-#bookstage .is-front .b-body{transform:rotateY(0deg)}
-.stage-bar{position:absolute;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:10px;
+.bk-move.is-centred.is-open{transition:transform 1.15s cubic-bezier(.65,0,.25,1)}
+.bk-move.is-open{transform:translateX(calc(var(--w) * -.5))}
+#bookstage .bk-b-body{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+#bookstage .is-front .bk-b-body{transform:rotateY(0deg)}
+.bk-stage-bar{position:absolute;left:0;right:0;
+  bottom:max(22px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:0 16px;
   opacity:0;transition:opacity .4s .2s;pointer-events:none}
-.stage.is-ready .stage-bar{opacity:1;pointer-events:auto}
-.btn{font:600 14px/1 var(--sans);min-height:44px;padding:0 22px;border-radius:999px;color:var(--ink);cursor:pointer;
+#bookstage.is-ready .bk-stage-bar{opacity:1;pointer-events:auto}
+.bk-btn{font:600 14px/1 var(--sans);min-height:48px;padding:0 22px;border-radius:999px;color:var(--ink);cursor:pointer;
   background:rgba(255,255,255,.06);border:1px solid rgba(201,167,242,.45)}
-.btn:hover{background:rgba(201,167,242,.16)}
-.stage-bar p{margin:0;font-size:13px;color:var(--ink-faint);text-align:center;max-width:44ch;padding:0 20px}
-#bookstage .cshadow{display:none}
-#bookstage .floor{position:absolute;left:50%;top:calc(44% + var(--h) / 2 + 6px);width:calc(var(--w) * 2.2);height:30px;margin-left:calc(var(--w) * -1.1);
+.bk-btn:hover{background:rgba(201,167,242,.16)}
+.bk-btn--read{background:var(--lilac);border-color:var(--lilac);color:#1d0f2d}
+.bk-btn--read:hover{background:#dcbfff}
+#bookstage .bk-cshadow{display:none}
+#bookstage .bk-floor{position:absolute;left:50%;top:calc(44% + var(--h) / 2 + 6px);width:calc(var(--w) * 2.2);height:30px;margin-left:calc(var(--w) * -1.1);
   background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.55),transparent 72%);filter:blur(4px);opacity:0;transition:opacity .6s}
-.stage.is-on .floor{opacity:1}
+#bookstage.is-on .bk-floor{opacity:1}
 
-@media (max-width:760px){
-  :root{--bw:118px}
-  .wrap{padding:0 16px}
-  .head{padding:30px 0 4px}
-  .rack,.labels{grid-template-columns:repeat(6,var(--bw));min-width:calc(6 * var(--bw) + 5 * 14px + 36px)}
+@media (max-width:860px){
+  .modes{top:8px}
+  .modes button{font-size:12px;padding:0 2px}
+}
+@media (max-width:900px){
+  .bk-bookshelf,#bookstage{--bw:clamp(96px,26vw,160px)}
+  .bk-scroller{overflow:visible;padding:30px 0 6px}
+  .bk-rack{
+    min-width:0;grid-template-columns:repeat(3,minmax(0,1fr));
+    column-gap:6px;padding:0 6px;margin-bottom:16px;
+  }
+  .bk-plank{margin:-12px -6px 58px}
+  .bk-plank--mid{display:block}
+  .bk-lab{top:calc(100% + 40px);width:100%}
+  .bk-lab b{font-size:12.5px}
+  .bk-lab span{font-size:11.5px}
 }
 @media (prefers-reduced-motion:reduce){
-  .b-body,.leaf,.move,#bookstage .b-body,.pick .book{transition:none !important}
+  .bk-b-body,.bk-leaf,.bk-move,#bookstage .bk-b-body,.bk-pick .bk-book{transition:none}
   #bookstage{transition:none}
+  .bk-pick.is-nudge .bk-b-body{animation:none}
 }
-</style><style>/*shelffix*/.bookshelf{overflow-x:auto;max-width:100vw}.bookshelf .shelf{transform:scale(.72);transform-origin:top center;margin-bottom:-120px}.bookshelf .face.cover img{object-fit:cover;transform:scale(1.18)}@media(max-width:600px){.bookshelf .shelf{transform:scale(.55);margin-bottom:-190px}}</style><style>/*readerfix*/#stage{position:relative!important;max-height:72vh;overflow:hidden}#stage img{max-height:72vh;width:auto;max-width:92vw;object-fit:contain}.reader-controls{position:relative;z-index:5}</style></head>
+
+/* ---------- footer (home) ---------- */
+.site-footer{
+  text-align:center;color:var(--ink-faint);font-size:13px;line-height:1.7;
+  padding:26px 12px max(30px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+.site-footer b{color:var(--ink-dim)}
+</style>
+</head>
 <body>
 <div class="board" aria-hidden="true"></div>
 
 <!-- ===================== INTRO (home, first visit only) =====================
      A board settles, the player's king (the Prince Iris logo) steps one square
      and stands, the rival king tips over, the studio name lands.
-     Turned on by assets/js/site.js?v=phase1; skipped on any touch, click, scroll or Esc. -->
+     Turned on by the site script; skipped on any touch, click, scroll or Esc. -->
 <div class="intro" id="intro" aria-hidden="true">
   <div class="intro-stage">
     <div class="intro-board">
       <span class="intro-ground" aria-hidden="true"></span>
       <span class="intro-piece intro-hero">
-        <img src="assets/art/prince-iris-logo.png" alt="Prince Iris" width="990" height="990" decoding="async">
+        <img src="assets/art/volume-1-cover.webp" alt="Prince Iris" width="990" height="990" decoding="async">
       </span>
       <span class="intro-piece intro-rival" aria-hidden="true">
         <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
@@ -253,6 +1165,7 @@ main{position:relative;z-index:1}
       <p class="intro-word"><span>Prince Iris</span><span>Studios</span></p>
     </div>
   </div>
+  <p class="intro-tap">Tap to enter</p>
 </div>
 
 <main>
@@ -262,7 +1175,7 @@ main{position:relative;z-index:1}
     <div class="wrap">
       <header class="topbar">
         <a class="brand" href="#home">
-          <img class="brand-logo" src="assets/art/prince-iris-logo.png" alt="" width="990" height="990" decoding="async">
+          <img class="brand-logo" src="assets/art/volume-1-cover.webp" alt="" width="990" height="990" decoding="async">
           <span class="brand-name">Prince Iris Studios</span>
         </a>
         <nav class="nav" aria-label="Main">
@@ -301,10 +1214,14 @@ main{position:relative;z-index:1}
             <li><a href="https://m.youtube.com/@Prince-Iris-Studios" target="_blank" rel="noopener"><span>YouTube</span><span class="ar" aria-hidden="true">&#8599;</span></a></li>
             <li><a href="https://www.instagram.com/prince_iris_studios" target="_blank" rel="noopener"><span>Instagram</span><span class="ar" aria-hidden="true">&#8599;</span></a></li>
             <li><a href="https://www.tiktok.com/@princeirisstudios" target="_blank" rel="noopener"><span>TikTok</span><span class="ar" aria-hidden="true">&#8599;</span></a></li>
-            <li><a href="#" data-link="discord"><span>Discord</span><span class="ar" aria-hidden="true">&#8599;</span></a></li>
+            <li><span class="link-soon"><span>Discord</span><span class="ar" aria-hidden="true">soon</span></span></li>
           </ul>
         </aside>
       </div>
+
+      <footer class="site-footer">
+        <b>Prince Iris Studios</b> &middot; Captain Art &mdash; Vol.1 &middot; Before the mast
+      </footer>
     </div>
   </section>
 
@@ -313,7 +1230,7 @@ main{position:relative;z-index:1}
     <div class="wrap">
       <header class="topbar">
         <a class="brand" href="#home">
-          <img class="brand-logo" src="assets/art/prince-iris-logo.png" alt="" width="990" height="990" decoding="async">
+          <img class="brand-logo" src="assets/art/volume-1-cover.webp" alt="" width="990" height="990" decoding="async">
           <span class="brand-name">Prince Iris Studios</span>
         </a>
         <nav class="nav" aria-label="Main">
@@ -334,7 +1251,7 @@ main{position:relative;z-index:1}
         </div>
       </div>
 
-      <!-- comics and volumes are drawn by assets/js/site.js?v=phase1 from COMICS -->
+      <!-- comics and volumes are drawn by the site script from COMICS -->
       <div class="cgrid" id="cgrid"></div>
 
       <div class="subhead">
@@ -351,7 +1268,7 @@ main{position:relative;z-index:1}
     <div class="wrap">
       <header class="topbar">
         <a class="brand" href="#home">
-          <img class="brand-logo" src="assets/art/prince-iris-logo.png" alt="" width="990" height="990" decoding="async">
+          <img class="brand-logo" src="assets/art/volume-1-cover.webp" alt="" width="990" height="990" decoding="async">
           <span class="brand-name">Prince Iris Studios</span>
         </a>
         <nav class="nav" aria-label="Main">
@@ -372,7 +1289,7 @@ main{position:relative;z-index:1}
         </div>
       </div>
 
-      <!-- chapters are drawn by assets/js/site.js?v=phase1 from COMICS -->
+      <!-- chapters are drawn by the site script from COMICS -->
       <div class="chgrid" id="chgrid"></div>
     </div>
   </section>
@@ -383,22 +1300,48 @@ main{position:relative;z-index:1}
       <div class="reader-bar">
         <a class="back" href="#volume/1" id="reader-back">&larr; Back to chapters</a>
         <div class="reader-title">
-          <h1 id="reader-name">Volume 1</h1>
-          <span id="reader-series">Captain Art</span>
+          <h1 id="reader-name">Chp.1 &middot; A Noble and a Scoundrel</h1>
+          <span id="reader-series">Captain Art &middot; Vol.1</span>
         </div>
-        <span class="chip" id="reader-count">0 pages</span>
+        <span class="chip" id="reader-count">18 pages</span>
       </div>
 
-      <div class="reader"><div class="bookshelf" id="bookshelf"><section class="shelf" aria-label="Volumes of Captain Art"><div class="scroller"><div class="rack" id="rack"></div><div class="labels" id="labels"></div></div></section><div class="stage" id="bookstage" role="dialog" aria-modal="true" aria-label="Opened book" hidden><div class="floor"></div><div class="persp"><div class="move" id="bookmove"></div></div><div class="stage-bar"><button class="btn" id="closeBook" type="button">Close book</button></div></div></div>
-        <div class="stage is-flip" id="stage" data-mode="flip">
-          <!-- pages are rendered by assets/js/site.js?v=phase1 -->
+      <div class="reader">
+        <div class="modes" role="group" aria-label="Reading mode">
+          <button type="button" data-mode-btn="flip" aria-pressed="true">Flip</button>
+          <button type="button" data-mode-btn="scroll" aria-pressed="false">Scroll</button>
+          <button type="button" data-mode-btn="book" aria-pressed="false">Book<span class="mode-new">New</span></button>
         </div>
 
-        <div class="reader-controls">
+        <!-- BOOK mode only: the hardcover shelf. The script builds it when
+             Book is chosen and empties it when Book is left, so it never
+             shows in Flip or Scroll. While it is on, the reader stage and
+             page controls below are hidden. -->
+        <div class="bk-bookshelf" id="bookshelf">
+          <section class="bk-shelf" aria-label="Volumes of Captain Art">
+            <div class="bk-scroller">
+              <div class="bk-rack" id="rack"></div>
+            </div>
+          </section>
+          <p class="bk-hint" id="bk-hint" aria-live="polite">Tap <b>Vol. 1</b>, or pull it off the shelf, to open it. The rest are still being drawn.</p>
+          <div id="bookstage" role="dialog" aria-modal="true" aria-label="Opened book" hidden>
+            <div class="bk-floor"></div>
+            <div class="bk-persp"><div class="bk-move" id="bookmove"></div></div>
+            <div class="bk-stage-bar">
+              <button class="bk-btn bk-btn--read" id="readBook" type="button">Read chapter 1</button>
+              <button class="bk-btn" id="closeBook" type="button">Close book</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage is-flip" id="stage" data-mode="flip">
+          <!-- pages are rendered by the site script -->
+        </div>
+
+        <div class="reader-controls" id="reader-controls">
           <button class="pgbtn" id="prev" type="button" aria-label="Previous page">&rarr;</button>
-          <span class="pgcount" id="pgcount" aria-live="polite">Page 01 / 01</span>
+          <span class="pgcount" id="pgcount" aria-live="polite">Page 01 / 18</span>
           <button class="pgbtn" id="next" type="button" aria-label="Next page">&larr;</button>
-          <button class="modebtn" id="bookmode" type="button" aria-pressed="false">Book view</button><button class="modebtn" id="mode" type="button" aria-pressed="false">Scroll view</button>
         </div>
 
       </div>
@@ -410,7 +1353,7 @@ main{position:relative;z-index:1}
     <div class="wrap">
       <header class="topbar">
         <a class="brand" href="#home">
-          <img class="brand-logo" src="assets/art/prince-iris-logo.png" alt="" width="990" height="990" decoding="async">
+          <img class="brand-logo" src="assets/art/volume-1-cover.webp" alt="" width="990" height="990" decoding="async">
           <span class="brand-name">Prince Iris Studios</span>
         </a>
         <nav class="nav" aria-label="Main">
@@ -455,7 +1398,7 @@ main{position:relative;z-index:1}
     <div class="wrap">
       <header class="topbar">
         <a class="brand" href="#home">
-          <img class="brand-logo" src="assets/art/prince-iris-logo.png" alt="" width="990" height="990" decoding="async">
+          <img class="brand-logo" src="assets/art/volume-1-cover.webp" alt="" width="990" height="990" decoding="async">
           <span class="brand-name">Prince Iris Studios</span>
         </a>
         <nav class="nav" aria-label="Main">
@@ -476,7 +1419,7 @@ main{position:relative;z-index:1}
         </div>
       </div>
 
-      <!-- filled by assets/js/site.js?v=phase1 from the GALLERY list -->
+      <!-- filled by the site script from the POSTS list -->
       <div class="gal-grid" id="gal-grid" hidden></div>
 
       <div class="soon-note" id="gal-soon">
@@ -502,125 +1445,1029 @@ main{position:relative;z-index:1}
   </div>
 </div>
 
-<script src="assets/js/site.js?v=phase1" defer></script>
-<script>document.getElementById('bookmode').addEventListener('click',function(){var sh=document.getElementById('bookshelf'),st=document.getElementById('stage'),on=!sh.classList.contains('on');sh.classList.toggle('on',on);st.classList.toggle('is-book',on);this.textContent=on?'Flip view':'Book view';this.setAttribute('aria-pressed',on);if(on)sh.scrollIntoView({block:'center'});});document.getElementById('mode').addEventListener('click',function(){document.getElementById('bookshelf').classList.remove('on');document.getElementById('stage').classList.remove('is-book');var b=document.getElementById('bookmode');b.textContent='Book view';b.setAttribute('aria-pressed','false');});</script><script>(function(){var st=document.getElementById('stage'),sh=document.getElementById('bookshelf');if(!st||!sh)return;sh.querySelectorAll('.spine').forEach(function(sp){sp.style.cursor='pointer';sp.title='Soon';sp.addEventListener('click',function(){sp.style.transform='translateY(-8px)';setTimeout(function(){sp.style.transform=''},350)});});var x0=null;st.addEventListener('pointerdown',function(e){if(sh.classList.contains('on'))x0=e.clientX});st.addEventListener('pointermove',function(e){if(x0===null)return;var d=e.clientX-x0;st.style.transform='perspective(900px) rotateY('+Math.max(-18,Math.min(18,d/8))+'deg)';});st.addEventListener('pointerup',function(e){if(x0===null)return;var d=e.clientX-x0;x0=null;st.style.transform='';if(d<-50)document.getElementById('next').click();else if(d>50)document.getElementById('prev').click();});})();</script><script>
-(function(){
-  var IMG={ v1:"assets/art/volume-1-cover.webp", v2:"assets/art/volume-2-cover.webp", p1:"assets/art/prince-iris-logo.png", p2:"assets/art/volume-1/page-01.webp", logo:"assets/art/volume-1-cover.webp" };
+<script>
+/* ==========================================================================
+   Prince Iris Studios — site script
+   1) comics + chapters  2) artwork slots  3) reader  4) screens
+   ========================================================================== */
+(function () {
+  'use strict';
 
-  /* The six volumes, titles from the site's own data (site.js). Volumes 3 to 6 have
-     no cover art yet, so they get plain cloth with a foil title: honest placeholders. */
-  var VOL=[
-    {n:1,title:"Before the mast",live:true, art:IMG.v1,cloth:"#7a1115",dark:"#3d070b",d:38,page:IMG.p1},
-    {n:2,title:"New York to the Round",live:false,art:IMG.v2,cloth:"#8b1650",dark:"#47092a",d:44,page:IMG.p2},
-    {n:3,title:"Eastward past the cape",live:false,cloth:"#1f2d63",dark:"#0f1738",d:30},
-    {n:4,title:"Wrecked and Diseased",live:false,cloth:"#1f4a3f",dark:"#0e2a23",d:30},
-    {n:5,title:"Sails of the Red Sea",live:false,cloth:"#8a3d1d",dark:"#4a1f0c",d:30},
-    {n:6,title:"Pardoned Passage",live:false,cloth:"#4a2c6e",dark:"#26143d",d:30}
+  /* ---------------------------------------------------------------------
+     1. COMICS — the only block you normally edit.
+        A comic or a volume with status 'soon' is drawn closed and does not
+        open. A chapter with `pages` (a number, or a list of file names) opens
+        in the reader; a chapter with status 'soon' does not.
+        folder: the folder under assets/art/ that holds that chapter's pages.
+     --------------------------------------------------------------------- */
+  var COMICS = [
+    {
+      id: 'captain-art',
+      title: 'Captain Art',
+      status: 'live',
+      note: 'A young noble joins the crew of Captain John Art, and finds himself as noble, surgeon and sailor on the open sea.',
+      volumes: [
+        {
+          n: 1, title: 'Before the mast', status: 'live', cover: 'volume-1-cover',
+          chapters: [
+            { n: 1, title: 'A Noble and a Scoundrel', folder: 'volume-1', pages: ['page-01','page-03','page-04','page-05','page-06','page-07','page-08','page-09','page-10','page-11','page-12','page-13','page-14','page-15','page-16','page-17','page-18','page-20'] },
+            { n: 2, title: 'A memory by a dim lantern', status: 'soon' },
+            { n: 3, title: 'Sebastian, A man of medicine', status: 'soon' },
+            { n: 4, title: 'Battening down the hatches', status: 'soon' },
+            { n: 5, title: 'Mutiny aboard the Mermaid', status: 'soon' },
+            { n: 6, title: 'Nassau, New Providence', status: 'soon' }
+          ]
+        },
+        { n: 2, title: 'New York to the Round', status: 'soon', cover: 'volume-2-cover', chapters: [] },
+        { n: 3, title: 'Eastward past the cape', status: 'soon', chapters: [] },
+        { n: 4, title: 'Wrecked and Diseased', status: 'soon', chapters: [] },
+        { n: 5, title: 'Sails of the Red Sea', status: 'soon', chapters: [] },
+        { n: 6, title: 'Pardoned Passage', status: 'soon', chapters: [] }
+      ]
+    },
+    {
+      id: 'circulatory',
+      title: 'Circulatory',
+      status: 'soon',
+      volumes: []
+    }
   ];
 
-  function bookHTML(v){
+  function findComic(id) {
+    for (var i = 0; i < COMICS.length; i++) if (COMICS[i].id === id) return COMICS[i];
+    return null;
+  }
+
+  function findVolume(comic, n) {
+    if (!comic) return null;
+    for (var i = 0; i < comic.volumes.length; i++) if (comic.volumes[i].n === n) return comic.volumes[i];
+    return null;
+  }
+
+  function findChapter(vol, n) {
+    if (!vol) return null;
+    for (var i = 0; i < vol.chapters.length; i++) if (vol.chapters[i].n === n) return vol.chapters[i];
+    return null;
+  }
+
+  /* a chapter's page files: page-01, page-02 ... or a list of names */
+  function chapterPages(ch) {
+    if (!ch || typeof ch.pages === 'undefined') return [];
+    if (typeof ch.pages === 'number') {
+      var list = [];
+      for (var i = 1; i <= ch.pages; i++) list.push('page-' + (i < 10 ? '0' : '') + i);
+      return list;
+    }
+    return ch.pages || [];
+  }
+
+  function isLive(node) { return !!node && node.status !== 'soon'; }
+  function chapterOpen(ch) { return isLive(ch) && chapterPages(ch).length > 0; }
+
+  /* ---------------------------------------------------------------------
+     POSTS — the gallery. One entry is one card in the grid.
+        { id: 'sebastian', title: 'Sebastian', images: [{ file: 'sebastian' }] }
+     file is the name under assets/art/gallery/ without the extension
+     (.webp, .jpg or .png all work). A post with more than one image opens a
+     small slider inside the lightbox. caption is optional and falls back to
+     the post title. With nothing listed the page shows the «قريبًا» note.
+     --------------------------------------------------------------------- */
+  var POSTS = [
+    { id: 'comic-pages', title: 'Comic pages', images: [
+      { file: 'comic-01' }, { file: 'comic-02' }, { file: 'comic-03' }
+    ] },
+    { id: 'sebastian', title: 'Sebastian', images: [
+      { file: 'sebastian' }
+    ] },
+    { id: 'samuel', title: 'Samuel', images: [
+      { file: 'samuel-01' }, { file: 'samuel-02' }, { file: 'samuel-03' }, { file: 'samuel-04' }
+    ] },
+    { id: 'captain-kidd', title: 'Captain Kidd', images: [
+      { file: 'captain-kidd-01' }, { file: 'captain-kidd-02' }, { file: 'captain-kidd-03' }
+    ] },
+    { id: 'iris', title: 'Iris', images: [
+      { file: 'iris' }
+    ] }
+  ];
+
+  var EXTS = ['.webp', '.jpg', '.png'];
+  var SCREENS = ['home', 'volumes', 'chapters', 'volume', 'about', 'gallery'];
+
+  /* ---------------------------------------------------------------------
+     2. Artwork slots.
+        An <img data-art="assets/art/name"> tries name.webp, .jpg, .png.
+        Nothing is requested until loadArt() is called on it.
+        If no file exists, its [data-slot] parent drops .has-art for good and
+        the dashed placeholder underneath stays visible.
+     --------------------------------------------------------------------- */
+  function slotOf(img) {
+    var host = img.parentNode;
+    while (host && !(host.hasAttribute && host.hasAttribute('data-slot'))) host = host.parentNode;
+    return host;
+  }
+
+  function bindArt(img) {
+    img.addEventListener('load', function () {
+      var host = slotOf(img);
+      if (host) {
+        host.classList.add('has-art');
+        host.classList.remove('is-pending');
+      }
+    });
+
+    img.addEventListener('error', function () {
+      var tries = Number(img.getAttribute('data-try') || 0) + 1;
+      if (tries < EXTS.length) {
+        img.setAttribute('data-try', tries);
+        img.src = img.getAttribute('data-art') + EXTS[tries];
+      } else {
+        img.classList.add('is-missing');
+        var host = slotOf(img);
+        if (host) host.classList.remove('is-pending');
+      }
+    });
+  }
+
+  function loadArt(img) {
+    if (!img || img.getAttribute('src')) return;
+    img.src = img.getAttribute('data-art') + EXTS[0];
+  }
+
+  /* slots that are on the page from the start (covers) load straight away */
+  var staticArt = document.querySelectorAll('img[data-art]');
+  for (var a = 0; a < staticArt.length; a++) {
+    bindArt(staticArt[a]);
+    loadArt(staticArt[a]);
+  }
+
+  /* ---------------------------------------------------------------------
+     3. Reader
+     --------------------------------------------------------------------- */
+  var stage = document.getElementById('stage');
+  var prevBtn = document.getElementById('prev');
+  var nextBtn = document.getElementById('next');
+  var countEl = document.getElementById('pgcount');
+  var chipEl = document.getElementById('reader-count');
+  var nameEl = document.getElementById('reader-name');
+  var seriesEl = document.getElementById('reader-series');
+  var modeBtns = document.querySelectorAll('[data-mode-btn]');
+  var readerControls = document.getElementById('reader-controls');
+  var bookshelf = document.getElementById('bookshelf');
+
+  var state = { key: null, index: 0, sheets: [], images: [], mode: 'flip',
+                folder: 'volume-1', pages: [], vol: null, ch: null, comic: null };
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  /* ---------------------------------------------------------------------
+     2b. Comics, volumes and chapters — drawn from COMICS, so the cards, the
+         chapter list and the reader can never disagree.
+     --------------------------------------------------------------------- */
+  function node(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  }
+
+  function placeholderSlot() {
+    var slot = node('div', 'slot');
+    slot.appendChild(node('b', null, 'Placeholder'));
+    slot.appendChild(node('i', null, 'cover artwork'));
+    return slot;
+  }
+
+  function coverInto(frame, base, alt) {
+    var img = node('img', 'art');
+    img.setAttribute('data-art', 'assets/art/' + base);
+    img.alt = alt;
+    frame.appendChild(img);
+    bindArt(img);
+    loadArt(img);
+  }
+
+  function renderComics() {
+    var host = document.getElementById('cgrid');
+    if (!host) return;
+    host.innerHTML = '';
+
+    COMICS.forEach(function (comic) {
+      var live = isLive(comic);
+      var card = node(live ? 'a' : 'div', 'ccard' + (live ? '' : ' is-soon'));
+      if (live) card.href = '#volume/1';
+
+      var head = node('div', 'chead');
+      head.appendChild(node('h2', null, comic.title));
+      head.appendChild(node('span', 'ccount', live ? comic.volumes.length + ' volumes' : 'soon'));
+      card.appendChild(head);
+
+      if (comic.note) card.appendChild(node('p', 'cline', comic.note));
+
+      card.appendChild(node('span', 'copen' + (live ? '' : ' copen--soon'),
+        live ? 'Start reading' : 'Coming soon'));
+      host.appendChild(card);
+    });
+  }
+
+  function renderVolumes(comic) {
+    var host = document.getElementById('vgrid');
+    if (!host || !comic) return;
+    host.innerHTML = '';
+
+    comic.volumes.forEach(function (vol) {
+      var live = isLive(vol);
+      var card = node(live ? 'a' : 'div', 'vcard' + (live ? '' : ' is-soon'));
+      if (live) card.href = '#volume/' + vol.n;
+
+      var frame = node('div', 'vframe');
+      frame.setAttribute('data-slot', '');
+      frame.appendChild(placeholderSlot());
+      if (vol.cover) coverInto(frame, vol.cover, 'Vol.' + vol.n + ' cover artwork');
+      if (!live) frame.appendChild(node('span', 'vlock', 'soon'));
+      card.appendChild(frame);
+
+      var body = node('div', 'vbody');
+      var head = node('div', 'vhead');
+      head.appendChild(node('span', 'vnum', 'Vol.' + vol.n));
+      if (live) {
+        var chapters = vol.chapters.length;
+        head.appendChild(node('span', 'vcount', chapters + (chapters === 1 ? ' chapter' : ' chapters')));
+      }
+      body.appendChild(head);
+      body.appendChild(node('h2', null, vol.title));
+      body.appendChild(node('span', 'vopen' + (live ? '' : ' vopen--soon'),
+        live ? 'Open volume' : 'Coming soon'));
+      card.appendChild(body);
+
+      host.appendChild(card);
+    });
+  }
+
+  function renderChapters(comic, vol) {
+    var host = document.getElementById('chgrid');
+    if (!host || !comic || !vol) return;
+    host.innerHTML = '';
+
+    var seriesEl2 = document.getElementById('ch-series');
+    var titleEl = document.getElementById('ch-title');
+    if (seriesEl2) seriesEl2.textContent = comic.title;
+    if (titleEl) titleEl.textContent = 'Vol.' + vol.n + ' \u00b7 ' + vol.title;
+
+    vol.chapters.forEach(function (ch) {
+      var open = chapterOpen(ch);
+      var row = node(open ? 'a' : 'div', 'chcard' + (open ? '' : ' is-soon'));
+      if (open) row.href = '#volume/' + vol.n + '/chapter/' + ch.n;
+
+      row.appendChild(node('span', 'chnum', 'Chp.' + ch.n));
+      row.appendChild(node('span', 'chtitle', ch.title));
+
+      var pages = chapterPages(ch);
+      row.appendChild(node('span', 'chmeta', open
+        ? pages.length + (pages.length === 1 ? ' page' : ' pages')
+        : 'soon'));
+      row.appendChild(node('span', 'char', open ? '\u2192' : ''));
+      host.appendChild(row);
+    });
+  }
+
+  /* ---------------------------------------------------------------------
+     3. Reader — one chapter's pages
+     --------------------------------------------------------------------- */
+  function renderChapter(comic, vol, ch) {
+    var pages = chapterPages(ch);
+    var folder = ch.folder || ('volume-' + vol.n);
+
+    state.key = comic.id + ':' + vol.n + ':' + ch.n;
+    state.index = 0;
+    state.folder = folder;
+    state.pages = pages;
+    state.vol = vol;
+    state.ch = ch;
+    state.comic = comic;
+    state.sheets = [];
+    state.images = [];
+    stage.innerHTML = '';
+
+    pages.forEach(function (page, i) {
+      var sheet = document.createElement('article');
+      sheet.className = 'sheet is-pending';
+      sheet.setAttribute('data-slot', '');
+
+      var slot = document.createElement('div');
+      slot.className = 'slot';
+      var b = document.createElement('b');
+      b.textContent = 'Placeholder';
+      var it = document.createElement('i');
+      it.textContent = 'page ' + pad(i + 1) + ' \u2014 your artwork';
+      slot.appendChild(b);
+      slot.appendChild(it);
+      sheet.appendChild(slot);
+
+      var img = document.createElement('img');
+      img.className = 'art';
+      img.alt = 'Chp.' + ch.n + ' page ' + pad(i + 1);
+      img.width = 1600;
+      img.height = 2266;
+      img.setAttribute('data-art', 'assets/art/' + folder + '/' + page);
+      sheet.appendChild(img);
+      bindArt(img);
+
+      var pnum = document.createElement('span');
+      pnum.className = 'pnum';
+      pnum.textContent = 'Page ' + pad(i + 1);
+      sheet.appendChild(pnum);
+
+      stage.appendChild(sheet);
+      state.sheets.push(sheet);
+      state.images.push(img);
+    });
+
+    if (!pages.length) {
+      var empty = document.createElement('p');
+      empty.className = 'reader-end';
+      empty.textContent = 'No pages in this chapter yet.';
+      stage.appendChild(empty);
+    }
+
+    nameEl.textContent = 'Chp.' + ch.n + ' \u00b7 ' + ch.title;
+    seriesEl.textContent = comic.title + ' \u00b7 Vol.' + vol.n;
+    chipEl.textContent = pages.length
+      ? pages.length + (pages.length === 1 ? ' page' : ' pages')
+      : 'no pages yet';
+
+    var back = document.getElementById('reader-back');
+    if (back) back.href = '#volume/' + vol.n;
+
+    if (state.mode === 'book') buildShelf();
+    paint(null);
+    prefetch();
+  }
+
+  /* only the pages near you are downloaded:
+     one page each way in flip mode, anything close to the screen in scroll mode */
+  var watcher = null;
+
+  function prefetch() {
+    var n = state.images.length;
+    if (!n) return;
+    if (state.mode !== 'flip') return; /* the scroll watcher does this */
+    loadArt(state.images[state.index - 1]);
+    loadArt(state.images[state.index]);
+    loadArt(state.images[state.index + 1]);
+  }
+
+  function watchScroll() {
+    if (watcher || !state.sheets.length) return;
+    if (!('IntersectionObserver' in window)) {
+      for (var j = 0; j < state.images.length; j++) loadArt(state.images[j]);
+      return;
+    }
+    watcher = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) loadArt(entries[i].target.querySelector('img'));
+      }
+    }, { rootMargin: '1200px 0px' });
+    for (var k = 0; k < state.sheets.length; k++) watcher.observe(state.sheets[k]);
+  }
+
+  function unwatchScroll() {
+    if (!watcher) return;
+    watcher.disconnect();
+    watcher = null;
+  }
+
+  function paint(dir) {
+    var n = state.sheets.length;
+    for (var i = 0; i < n; i++) {
+      var sheet = state.sheets[i];
+      sheet.classList.toggle('is-current', i === state.index);
+      if (dir === null) sheet.classList.remove('is-out');
+    }
+    countEl.textContent = n
+      ? 'Page ' + pad(state.index + 1) + ' / ' + pad(n)
+      : 'No pages yet';
+    prevBtn.disabled = !n || state.index === 0;
+    nextBtn.disabled = !n || state.index === n - 1;
+  }
+
+  function goTo(target, dir) {
+    var n = state.sheets.length;
+    if (!n) return;
+    var next = Math.max(0, Math.min(n - 1, target));
+    if (next === state.index) return;
+
+    if (state.mode === 'book') return; /* the shelf is not a page turner */
+
+    var from = state.sheets[state.index];
+    state.index = next;
+    stage.classList.toggle('is-back', dir < 0);
+
+    for (var i = 0; i < n; i++) {
+      var sheet = state.sheets[i];
+      sheet.classList.remove('is-out');
+      sheet.classList.toggle('is-current', i === next);
+    }
+    if (from) from.classList.add('is-out');
+
+    paint(undefined);
+    prefetch();
+    if (state.mode === 'scroll') {
+      state.sheets[next].scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+  }
+
+  /* three reading modes: flip (the default), scroll, and book.
+     The shelf is built when BOOK is chosen and emptied when it is left,
+     so it never appears anywhere else on the page. The page you are on
+     is kept across every switch. */
+  function setMode(mode) {
+    state.mode = mode;
+    /* no transition on the switch itself: the pages would fly in from the left */
+    stage.classList.add('no-anim');
+    stage.classList.toggle('is-flip', mode === 'flip');
+    stage.setAttribute('data-mode', mode);
+    stage.hidden = mode === 'book';
+    readerControls.hidden = mode === 'book';
+    bookshelf.classList.toggle('on', mode === 'book');
+    for (var b = 0; b < modeBtns.length; b++) {
+      modeBtns[b].setAttribute('aria-pressed',
+        modeBtns[b].getAttribute('data-mode-btn') === mode ? 'true' : 'false');
+    }
+    if (mode === 'book') {
+      buildShelf();
+    } else {
+      clearShelf();
+    }
+    void stage.offsetWidth;
+    window.requestAnimationFrame(function () { stage.classList.remove('no-anim'); });
+    if (mode === 'scroll') { watchScroll(); }
+    else { unwatchScroll(); }
+    paint(null);
+    prefetch();
+    if (mode === 'scroll' && state.sheets[state.index]) {
+      state.sheets[state.index].scrollIntoView({ block: 'center' });
+    }
+    if (mode === 'book') {
+      window.requestAnimationFrame(function () {
+        bookshelf.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+  }
+
+  stage.addEventListener('click', function (e) {
+    if (state.mode !== 'flip' || !state.sheets.length) return;
+    var sheet = state.sheets[state.index];
+    if (!sheet || !sheet.contains(e.target)) return;
+    var r = sheet.getBoundingClientRect();
+    if (e.clientX < r.left + r.width / 2) goTo(state.index + 1, 1);
+    else goTo(state.index - 1, -1);
+  });
+  prevBtn.addEventListener('click', function () { goTo(state.index - 1, -1); });
+  nextBtn.addEventListener('click', function () { goTo(state.index + 1, 1); });
+  for (var m = 0; m < modeBtns.length; m++) {
+    modeBtns[m].addEventListener('click', function () {
+      setMode(this.getAttribute('data-mode-btn'));
+    });
+  }
+
+  /* keyboard: arrow keys turn pages in flip mode.
+     Manga order: the next page is to the left. */
+  document.addEventListener('keydown', function (e) {
+    if (document.documentElement.getAttribute('data-screen') !== 'volume') return;
+    if (state.mode === 'scroll') return;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); goTo(state.index + 1, 1); }
+    else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); goTo(state.index - 1, -1); }
+  });
+
+  /* touch: manga order — swipe right = next page, swipe left = previous */
+  var touchX = 0, touchY = 0, tracking = false;
+  stage.addEventListener('touchstart', function (e) {
+    if (state.mode !== 'flip' || e.touches.length !== 1) return;
+    tracking = true;
+    touchX = e.touches[0].clientX;
+    touchY = e.touches[0].clientY;
+  }, { passive: true });
+
+  stage.addEventListener('touchend', function (e) {
+    if (!tracking) return;
+    tracking = false;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - touchX;
+    var dy = t.clientY - touchY;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      goTo(state.index + (dx > 0 ? 1 : -1), dx > 0 ? 1 : -1);
+    }
+  }, { passive: true });
+
+  /* ---------------------------------------------------------------------
+     3b. Book mode — the hardcover shelf. Built only while BOOK is chosen
+         and emptied when it is left. Six hardcover volumes stand on a
+         plank, spine on the right (manga order); Vol. 1 is live and pulls
+         off the shelf and opens, the rest are faded cloth / cover
+         placeholders marked coming soon — no invented covers, no 404s.
+     --------------------------------------------------------------------- */
+  var SHELF_IMG = {
+    v1: 'assets/art/volume-1-cover.webp',
+    v2: 'assets/art/volume-1-cover.webp',
+    p1: 'assets/art/volume-1-cover.webp',
+    logo: 'assets/art/volume-1-cover.webp'
+  };
+  var SHELF_VOL = [
+    { n: 1, title: 'Before the mast', live: true, art: SHELF_IMG.v1, cloth: '#7a1115', dark: '#3d070b', d: 38, page: SHELF_IMG.p1 },
+    { n: 2, title: 'New York to the Round', live: false, art: SHELF_IMG.v2, cloth: '#8b1650', dark: '#47092a', d: 44 },
+    { n: 3, title: 'Eastward past the cape', live: false, cloth: '#1f2d63', dark: '#0f1738', d: 30 },
+    { n: 4, title: 'Wrecked and Diseased', live: false, cloth: '#1f4a3f', dark: '#0e2a23', d: 30 },
+    { n: 5, title: 'Sails of the Red Sea', live: false, cloth: '#8a3d1d', dark: '#4a1f0c', d: 30 },
+    { n: 6, title: 'Pardoned Passage', live: false, cloth: '#4a2c6e', dark: '#26143d', d: 30 }
+  ];
+
+  function bookHTML(v) {
     var cover = v.art
-      ? '<div class="face cover" style="background-image:url('+v.art+')"></div>'
-      : '<div class="face cover cloth"><div class="plate"><small>Captain Art</small><span class="rule"></span><strong>Vol. '+v.n+'</strong><span class="rule"></span><em>'+v.title+'</em></div></div>';
-    var page = v.page ? 'background-image:url('+v.page+')' : '';
-    return ''+
-    '<div class="book" style="--cloth:'+v.cloth+';--cloth-dark:'+v.dark+';--d:'+v.d+'px">'+
-      '<div class="b-body">'+
-        '<div class="f back"></div>'+
-        '<div class="f pagein" style="'+page+'"></div>'+
-        '<div class="f fore"></div><div class="f top"></div><div class="f bottom"></div>'+
-        '<div class="f spine"><span class="num">'+v.n+'</span><span class="ttl">Captain Art</span><img alt="" src="'+IMG.logo+'"></div>'+
-        '<div class="leaf">'+cover+
-          '<div class="face endpaper"><div class="ep"><img alt="" src="'+IMG.logo+'"><span>Prince Iris Studios</span></div></div>'+
-        '</div>'+
-      '</div>'+
+      ? '<div class="bk-face bk-cover" style="background-image:url(' + v.art + ')"></div>'
+      : '<div class="bk-face bk-cover bk-cloth"><div class="bk-plate"><small>Captain Art</small><span class="bk-rule"></span><strong>Vol. ' + v.n + '</strong><span class="bk-rule"></span><em>' + v.title + '</em></div></div>';
+    var page = v.page ? 'background-image:url(' + v.page + ')' : '';
+    return '<div class="bk-book" style="--cloth:' + v.cloth + ';--cloth-dark:' + v.dark + ';--d:' + v.d + 'px">' +
+      '<div class="bk-b-body">' +
+        '<div class="bk-f bk-back"></div>' +
+        '<div class="bk-f bk-pagein" style="' + page + '"></div>' +
+        '<div class="bk-f bk-fore"></div><div class="bk-f bk-top"></div><div class="bk-f bk-bottom"></div>' +
+        '<div class="bk-f bk-spine"><span class="bk-num">' + v.n + '</span><span class="bk-ttl">Captain Art</span><img alt="" src="' + SHELF_IMG.logo + '"></div>' +
+        '<div class="bk-leaf">' + cover +
+          '<div class="bk-face bk-endpaper"><div class="bk-ep"><img alt="" src="' + SHELF_IMG.logo + '"><span>Prince Iris Studios</span></div></div>' +
+        '</div>' +
+      '</div>' +
     '</div>';
   }
 
-  var rack=document.getElementById('rack'), labels=document.getElementById('labels');
-  VOL.forEach(function(v,i){
-    var slot=document.createElement('div'); slot.className='slot';
-    var p=document.createElement('div'); p.className='pick'+(v.live?'':' is-soon');
-    p.setAttribute('role','button'); p.tabIndex=0;
-    p.setAttribute('aria-label','Volume '+v.n+': '+v.title+(v.live?'. Open this book.':'. Coming soon.'));
-    if(!v.live) p.setAttribute('aria-disabled','true');
-    p.innerHTML=bookHTML(v)+'<span class="cshadow"></span>';
-    slot.appendChild(p); rack.appendChild(slot);
-    var l=document.createElement('div'); l.className='lab '+(v.live?'is-live':'is-soon');
-    l.innerHTML='<b>Vol. '+v.n+' · '+v.title+'</b><span>'+(v.live?'Read now':'Coming soon')+'</span>';
-    labels.appendChild(l);
-    if(v.live){
-      p.addEventListener('click',function(){openBook(v,p)});
-      p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openBook(v,p)}});
+  var rack = document.getElementById('rack');
+  var shelfHint = document.getElementById('bk-hint');
+  var HINT_DEFAULT = shelfHint ? shelfHint.innerHTML : '';
+  var bookStageEl = document.getElementById('bookstage');
+  var bookMove = document.getElementById('bookmove');
+  var closeBookBtn = document.getElementById('closeBook');
+  var readBookBtn = document.getElementById('readBook');
+  var shelfReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var openVolume = null; /* { pick, v } while a book is off the shelf */
+
+  function buildShelf() {
+    if (!rack || rack.children.length) return;
+    if (shelfHint) shelfHint.innerHTML = HINT_DEFAULT;
+    SHELF_VOL.forEach(function (v, i) {
+      var slot = document.createElement('div');
+      slot.className = 'bk-slot';
+      var pick = document.createElement('div');
+      pick.className = 'bk-pick' + (v.live ? ' is-live' : ' is-soon');
+      pick.setAttribute('role', 'button');
+      pick.tabIndex = 0;
+      pick.setAttribute('aria-label', 'Volume ' + v.n + ': ' + v.title +
+        (v.live ? '. Open this book.' : '. Coming soon.'));
+      if (!v.live) pick.setAttribute('aria-disabled', 'true');
+      pick.innerHTML = bookHTML(v) + '<span class="bk-cshadow"></span>';
+      slot.appendChild(pick);
+
+      var lab = document.createElement('div');
+      lab.className = 'bk-lab ' + (v.live ? 'is-live' : 'is-soon');
+      lab.innerHTML = '<b>Vol. ' + v.n + ' &middot; ' + v.title + '</b><span>' +
+        (v.live ? 'Read now' : 'Coming soon') + '</span>';
+      slot.appendChild(lab);
+      rack.appendChild(slot);
+
+      /* the middle plank only shows when the shelf wraps to two rows */
+      if (i === 2) {
+        var mid = document.createElement('div');
+        mid.className = 'bk-plank bk-plank--mid';
+        mid.setAttribute('aria-hidden', 'true');
+        rack.appendChild(mid);
+      }
+
+      if (v.live) {
+        var pulledAt = 0;
+        pick.addEventListener('click', function () {
+          if (Date.now() - pulledAt < 350) return; /* the pull already opened it */
+          openBook(v, pick);
+        });
+        /* pull it off the shelf: the book follows the finger, and letting
+           go after a real pull opens it; a short touch just lifts it */
+        var drag = null;
+        pick.addEventListener('pointerdown', function (e) {
+          if (openVolume || e.button > 0) return;
+          drag = { x: e.clientX, y: e.clientY, moved: false, id: e.pointerId };
+          pick.classList.add('is-lifted');
+          try { pick.setPointerCapture(e.pointerId); } catch (err) {}
+        });
+        pick.addEventListener('pointermove', function (e) {
+          if (!drag || e.pointerId !== drag.id) return;
+          var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+          if (Math.abs(dx) + Math.abs(dy) > 8) drag.moved = true;
+          if (!drag.moved) return;
+          pick.classList.add('is-dragging');
+          var book = pick.querySelector('.bk-book');
+          if (book) book.style.transform =
+            'translate(' + Math.max(-70, Math.min(70, dx * .45)) + 'px,' +
+            Math.max(-30, Math.min(90, dy * .45)) + 'px) scale(1.04)';
+        });
+        function endPull(e, cancelled) {
+          if (!drag || e.pointerId !== drag.id) return;
+          var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+          var wasMoved = drag.moved;
+          drag = null;
+          pick.classList.remove('is-lifted', 'is-dragging');
+          var book = pick.querySelector('.bk-book');
+          if (book) book.style.transform = '';
+          if (!cancelled && wasMoved && Math.sqrt(dx * dx + dy * dy) > 42) {
+            pulledAt = Date.now();
+            openBook(v, pick);
+          }
+        }
+        pick.addEventListener('pointerup', function (e) { endPull(e, false); });
+        pick.addEventListener('pointercancel', function (e) { endPull(e, true); });
+        pick.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openBook(v, pick); }
+        });
+      } else {
+        var nudge = function () {
+          pick.classList.remove('is-nudge');
+          void pick.offsetWidth;
+          pick.classList.add('is-nudge');
+          if (shelfHint) shelfHint.innerHTML =
+            '<b>Vol. ' + v.n + ' &middot; ' + v.title + '</b> is still being drawn. Vol. 1 is open.';
+        };
+        pick.addEventListener('click', nudge);
+        pick.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); nudge(); }
+        });
+      }
+    });
+    var plank = document.createElement('div');
+    plank.className = 'bk-plank';
+    plank.setAttribute('aria-hidden', 'true');
+    rack.appendChild(plank);
+  }
+
+  function clearShelf() {
+    resetBookStage();
+    if (rack) rack.innerHTML = '';
+  }
+
+  function stageSize() {
+    var w = Math.min(300, (window.innerWidth - 36) / 2, (window.innerHeight - 190) / 1.416);
+    return Math.max(120, Math.floor(w));
+  }
+
+  function openBook(v, pick) {
+    if (openVolume) return;
+    var S = stageSize();
+    var r = pick.querySelector('.bk-book').getBoundingClientRect();
+    openVolume = { pick: pick, v: v };
+    bookStageEl.hidden = false;
+    bookStageEl.classList.add('is-on');
+    bookMove.innerHTML = bookHTML(v);
+    var b = bookMove.querySelector('.bk-book');
+    bookMove.style.setProperty('--w', S + 'px');
+    bookMove.style.setProperty('--h', (S * 1.416) + 'px');
+    b.style.setProperty('--w', S + 'px');
+    b.style.setProperty('--h', (S * 1.416) + 'px');
+    bookMove.className = 'bk-move';
+    /* start exactly where the book sits on the shelf, then pull it out */
+    var tx = (r.left + r.width / 2) - window.innerWidth / 2;
+    var ty = (r.top + r.height / 2) - window.innerHeight * 0.44;
+    bookMove.style.transition = 'none';
+    bookMove.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + (r.width / S) + ')';
+    var body = bookMove.querySelector('.bk-b-body');
+    body.style.transition = 'none';
+    body.style.transform = 'rotateY(-30deg)';
+    pick.classList.add('is-out');
+    void bookMove.offsetWidth;
+    bookMove.style.transition = '';
+    bookMove.style.transform = '';
+    body.style.transition = '';
+    body.style.transform = 'rotateY(0deg)';
+    bookMove.classList.add('is-centred');
+    setTimeout(function () {
+      if (!openVolume) return;
+      bookMove.classList.add('is-open');
+      bookStageEl.classList.add('is-ready');
+      setTimeout(function () { closeBookBtn.focus(); }, shelfReduce ? 0 : 600);
+    }, shelfReduce ? 0 : 900);
+  }
+
+  function resetBookStage() {
+    if (openVolume) openVolume.pick.classList.remove('is-out');
+    openVolume = null;
+    bookStageEl.classList.remove('is-on', 'is-ready');
+    bookStageEl.hidden = true;
+    bookMove.innerHTML = '';
+    bookMove.removeAttribute('style');
+    bookMove.className = 'bk-move';
+  }
+
+  function closeBook() {
+    if (!openVolume) return;
+    var pick = openVolume.pick;
+    bookStageEl.classList.remove('is-ready');
+    bookMove.classList.remove('is-open');
+    setTimeout(function () {
+      if (!openVolume) return;
+      var r = pick.querySelector('.bk-book').getBoundingClientRect();
+      var S = stageSize();
+      bookMove.style.transform = 'translate(' + ((r.left + r.width / 2) - window.innerWidth / 2) + 'px,' +
+        ((r.top + r.height / 2) - window.innerHeight * 0.44) + 'px) scale(' + (r.width / S) + ')';
+      bookMove.querySelector('.bk-b-body').style.transform = 'rotateY(-30deg)';
+      bookStageEl.classList.remove('is-on');
+      setTimeout(function () {
+        resetBookStage();
+        pick.focus({ preventScroll: true });
+      }, shelfReduce ? 0 : 900);
+    }, shelfReduce ? 0 : 1150);
+  }
+
+  closeBookBtn.addEventListener('click', closeBook);
+  readBookBtn.addEventListener('click', function () {
+    resetBookStage();
+    setMode('flip');
+    stage.scrollIntoView({ block: 'center', behavior: shelfReduce ? 'auto' : 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && openVolume) closeBook();
+  });
+  bookStageEl.addEventListener('click', function (e) {
+    if (e.target === bookStageEl || e.target.classList.contains('bk-persp')) closeBook();
+  });
+  window.addEventListener('resize', function () {
+    if (!openVolume) return;
+    var S = stageSize();
+    bookMove.style.setProperty('--w', S + 'px');
+    bookMove.style.setProperty('--h', (S * 1.416) + 'px');
+    var b = bookMove.querySelector('.bk-book');
+    if (b) {
+      b.style.setProperty('--w', S + 'px');
+      b.style.setProperty('--h', (S * 1.416) + 'px');
     }
   });
-  var plank=document.createElement('div'); plank.className='plank'; plank.setAttribute('aria-hidden','true');
-  rack.appendChild(plank);
 
-  /* ---- pull the book off the shelf and open it ---- */
-  var stage=document.getElementById('bookstage'), move=document.getElementById('bookmove'), closeBtn=document.getElementById('closeBook');
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var cur=null;
+  /* ---------------------------------------------------------------------
+     4. Screens
+     --------------------------------------------------------------------- */
+  var lastScreen = null;
 
-  function stageSize(){
-    var vw=window.innerWidth, vh=window.innerHeight;
-    var w=Math.min(300,(vw-36)/2,(vh-190)/1.416);
-    return Math.max(120,Math.floor(w));
+  /* the screen settles in when it opens: the class is re-added on every
+     navigation so the entrance replays, then removed once it has played */
+  function animateIn(el) {
+    el.classList.remove('is-in');
+    void el.offsetWidth;
+    el.classList.add('is-in');
+    if (el._inTimer) clearTimeout(el._inTimer);
+    el._inTimer = setTimeout(function () { el.classList.remove('is-in'); }, 1200);
   }
-  function openBook(v,pick){
-    if(cur) return;
-    var S=stageSize();
-    var r=pick.querySelector('.book').getBoundingClientRect();
-    cur={pick:pick,v:v};
-    stage.hidden=false; stage.classList.add('is-on');
-    move.innerHTML=bookHTML(v);
-    var b=move.querySelector('.book');
-    move.style.setProperty('--w',S+'px'); move.style.setProperty('--h',(S*1.416)+'px');
-    b.style.setProperty('--w',S+'px'); b.style.setProperty('--h',(S*1.416)+'px');
-    move.className='move';
-    /* start exactly where the book sits on the shelf */
-    var cx=r.left+r.width/2, cy=r.top+r.height/2;
-    var tx=cx-window.innerWidth/2, ty=cy-window.innerHeight*0.44, k=r.width/S;
-    move.style.transition='none';
-    move.style.transform='translate('+tx+'px,'+ty+'px) scale('+k+')';
-    move.querySelector('.b-body').style.transition='none';
-    move.querySelector('.b-body').style.transform='rotateY(-30deg)';
-    pick.classList.add('is-out');
-    void move.offsetWidth;
-    move.style.transition=''; move.style.transform='';
-    var body=move.querySelector('.b-body'); body.style.transition=''; body.style.transform='rotateY(0deg)';
-    move.classList.add('is-centred');
-    var t1=reduce?0:900;
-    setTimeout(function(){
-      move.classList.add('is-open');
-      stage.classList.add('is-ready');
-      setTimeout(function(){closeBtn.focus()},reduce?0:600);
-    },t1);
+
+  function route() {
+    var raw = (location.hash || '#home').replace(/^#/, '');
+    var bits = raw.split('/');
+    var id = bits[0] || 'home';
+    /* #volume/1 is the chapter list; the pages live at #volume/1/chapter/1 */
+    if (id === 'volume' && bits[2] !== 'chapter') id = 'chapters';
+    if (SCREENS.indexOf(id) === -1) id = 'home';
+
+    SCREENS.forEach(function (name) {
+      var el = document.getElementById(name);
+      if (el) el.classList.toggle('is-active', name === id);
+    });
+    document.documentElement.setAttribute('data-screen', id);
+
+    var comic = findComic('captain-art');
+
+    if (id === 'chapters') {
+      var vol = findVolume(comic, Number(bits[1] || 1)) || (comic && comic.volumes[0]);
+      renderChapters(comic, vol);
+    }
+
+    if (id === 'volume') {
+      var rv = findVolume(comic, Number(bits[1] || 1));
+      var rc = findChapter(rv, Number(bits[3] || 1));
+      if (rv && rc && chapterOpen(rc)) {
+        if (state.key !== comic.id + ':' + rv.n + ':' + rc.n) renderChapter(comic, rv, rc);
+      } else {
+        location.replace('#volume/' + (rv ? rv.n : 1));
+        return;
+      }
+    }
+
+    var active = document.getElementById(id);
+    if (active) animateIn(active);
+
+    lastScreen = id;
+    window.scrollTo(0, 0);
   }
-  function closeBook(){
-    if(!cur) return;
-    var c=cur, pick=c.pick;
-    stage.classList.remove('is-ready');
-    move.classList.remove('is-open');
-    var t1=reduce?0:1150;
-    setTimeout(function(){
-      var r=pick.querySelector('.book').getBoundingClientRect();
-      var S=stageSize();
-      var cx=r.left+r.width/2, cy=r.top+r.height/2;
-      move.style.transform='translate('+(cx-window.innerWidth/2)+'px,'+(cy-window.innerHeight*0.44)+'px) scale('+(r.width/S)+')';
-      move.querySelector('.b-body').style.transform='rotateY(-30deg)';
-      stage.classList.remove('is-on');
-      setTimeout(function(){
-        pick.classList.remove('is-out'); stage.hidden=true; move.innerHTML=''; move.removeAttribute('style'); cur=null;
-        pick.focus({preventScroll:true});
-      },reduce?0:900);
-    },t1);
-  }
-  closeBtn.addEventListener('click',closeBook);
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeBook(); });
-  stage.addEventListener('click',function(e){ if(e.target===stage||e.target.classList.contains('persp')) closeBook(); });
-  /* the stage book is a different size from the shelf book, so reflow its vars when the window changes */
-  window.addEventListener('resize',function(){ if(!cur) return; var S=stageSize(); move.style.setProperty('--w',S+'px'); move.style.setProperty('--h',(S*1.416)+'px'); var b=move.querySelector('.book'); b.style.setProperty('--w',S+'px'); b.style.setProperty('--h',(S*1.416)+'px'); });
+
+  /* ---------------------------------------------------------------------
+     5. Intro — a board, the player's king (the logo) steps one square, the
+        rival king tips over, the studio name lands. Home, first visit in a
+        session. Any touch, click, scroll or Esc ends it at once. Fixed overlay,
+        so the page layout never moves, and it is removed from the DOM when done.
+     --------------------------------------------------------------------- */
+  (function intro() {
+    var el = document.getElementById('intro');
+    if (!el) return;
+
+    var KEY = 'pi-intro-seen';
+    var seen = false;
+    try { seen = window.sessionStorage.getItem(KEY) === '1'; } catch (err) { seen = false; }
+    if (seen) return;
+
+    var where = (location.hash || '#home').replace(/^#/, '').split('/')[0];
+    if (where !== 'home') return;
+    try { window.sessionStorage.setItem(KEY, '1'); } catch (err) {}
+
+    var calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var finished = false, holdTimer = null, killTimer = null;
+
+    el.classList.add('is-live');
+
+    function cleanup() {
+      if (holdTimer) clearTimeout(holdTimer);
+      if (killTimer) clearTimeout(killTimer);
+      window.removeEventListener('pointerdown', skip, true);
+      window.removeEventListener('touchstart', skip, true);
+      window.removeEventListener('wheel', skip, true);
+      window.removeEventListener('keydown', skip, true);
+      if (el.parentNode) el.parentNode.removeChild(el);
+    }
+    function finish(fast) {
+      if (finished) return;
+      finished = true;
+      el.classList.add('is-out');
+      if (fast) el.classList.add('is-fast');
+      killTimer = setTimeout(cleanup, calm ? 430 : (fast ? 300 : 540));
+    }
+    function skip(e) {
+      if (e && e.type === 'keydown' && e.key !== 'Escape' && e.key !== 'Esc') return;
+      finish(true);
+    }
+
+    window.addEventListener('pointerdown', skip, true);
+    window.addEventListener('touchstart', skip, true);
+    window.addEventListener('wheel', skip, { capture: true, passive: true });
+    window.addEventListener('keydown', skip, true);
+
+    /* the scene runs to 2.45s, then the overlay lifts; calm mode is a 0.4s fade */
+    holdTimer = setTimeout(function () { finish(false); }, calm ? 200 : 2450);
+  })();
+
+  /* the cards and the chapter list are built from COMICS on load */
+  renderComics();
+  renderVolumes(findComic('captain-art'));
+
+  /* ---------------------------------------------------------------------
+     4b. Gallery — one square card per post, built from POSTS. A tap opens the
+         lightbox on that post; a post with more than one image gets a small
+         slider (arrows, arrow keys, swipe). A file that is not there removes
+         its own card; with no cards left the «قريبًا» note stays.
+     --------------------------------------------------------------------- */
+  (function gallery() {
+    var grid = document.getElementById('gal-grid');
+    var soon = document.getElementById('gal-soon');
+    var box = document.getElementById('lightbox');
+    if (!grid || !soon || !box) return;
+
+    var boxImg = document.getElementById('lb-img');
+    var boxCap = document.getElementById('lb-cap');
+    var boxCount = document.getElementById('lb-count');
+    var boxPrev = document.getElementById('lb-prev');
+    var boxNext = document.getElementById('lb-next');
+    var boxClose = document.getElementById('lb-close');
+    var stage = document.getElementById('lb-stage');
+    var lastFocus = null;
+    var post = null;
+    var at = 0;
+
+    function draw() {
+      if (!post) return;
+      var img = post.images[at];
+      boxImg.src = 'assets/art/gallery/' + img.file + EXTS[0];
+      boxImg.alt = img.caption || post.title || '';
+      boxImg.onerror = function () {
+        if (boxImg.getAttribute('src').indexOf('.webp') > -1) boxImg.src = 'assets/art/gallery/' + img.file + '.jpg';
+        else if (boxImg.getAttribute('src').indexOf('.jpg') > -1) boxImg.src = 'assets/art/gallery/' + img.file + '.png';
+      };
+      boxCap.textContent = img.caption || post.title || '';
+      boxCap.hidden = !boxCap.textContent;
+      var many = post.images.length > 1;
+      boxCount.hidden = !many;
+      boxCount.textContent = (at + 1) + ' / ' + post.images.length;
+      boxPrev.hidden = !many;
+      boxNext.hidden = !many;
+    }
+
+    function step(dir) {
+      if (!post) return;
+      var n = post.images.length;
+      if (n < 2) return;
+      at = (at + dir + n) % n;
+      draw();
+    }
+
+    function closeBox() {
+      if (box.hidden) return;
+      box.hidden = true;
+      boxImg.removeAttribute('src');
+      document.documentElement.classList.remove('is-locked');
+      post = null;
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+      lastFocus = null;
+    }
+
+    function openBox(p, index, from) {
+      post = p;
+      at = index || 0;
+      lastFocus = from || null;
+      draw();
+      box.hidden = false;
+      document.documentElement.classList.add('is-locked');
+      boxClose.focus();
+    }
+
+    boxClose.addEventListener('click', function (e) { e.stopPropagation(); closeBox(); });
+    boxPrev.addEventListener('click', function (e) { e.stopPropagation(); step(-1); });
+    boxNext.addEventListener('click', function (e) { e.stopPropagation(); step(1); });
+    box.addEventListener('click', closeBox);
+    boxCap.addEventListener('click', function (e) { e.stopPropagation(); });
+    boxCount.addEventListener('click', function (e) { e.stopPropagation(); });
+
+    document.addEventListener('keydown', function (e) {
+      if (box.hidden) return;
+      if (e.key === 'Escape' || e.key === 'Esc') closeBox();
+      else if (e.key === 'ArrowLeft') step(-1);
+      else if (e.key === 'ArrowRight') step(1);
+    });
+
+    var touchX = null;
+    stage.addEventListener('touchstart', function (e) {
+      if (e.touches.length === 1) touchX = e.touches[0].clientX;
+    }, { passive: true });
+    stage.addEventListener('touchend', function (e) {
+      if (touchX === null) return;
+      var dx = (e.changedTouches[0] ? e.changedTouches[0].clientX : touchX) - touchX;
+      touchX = null;
+      if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    var posts = POSTS.filter(function (p) { return p && p.images && p.images.length; });
+    if (!posts.length) return;
+
+    function showSoon() {
+      grid.hidden = true;
+      grid.innerHTML = '';
+      soon.hidden = false;
+    }
+
+    function dropCard(card) {
+      if (card && card.parentNode) card.parentNode.removeChild(card);
+      if (!grid.querySelector('.gal-item')) showSoon();
+    }
+
+    function load(card, img, base, t) {
+      img.onerror = function () {
+        if (t + 1 < EXTS.length) load(card, img, base, t + 1);
+        else dropCard(card);
+      };
+      img.src = base + EXTS[t];
+    }
+
+    soon.hidden = true;
+    grid.hidden = false;
+
+    posts.forEach(function (p) {
+      var card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'gal-item';
+      card.setAttribute('aria-label', (p.title ? p.title + ': ' : '') +
+        (p.images.length > 1 ? p.images.length + ' images' : '1 image'));
+
+      var img = document.createElement('img');
+      img.alt = p.title || '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      card.appendChild(img);
+
+      if (p.images.length > 1) {
+        var badge = document.createElement('span');
+        badge.className = 'gal-count';
+        badge.setAttribute('aria-hidden', 'true');
+        badge.textContent = String(p.images.length);
+        card.appendChild(badge);
+      }
+
+      card.addEventListener('click', function () { openBox(p, 0, card); });
+
+      grid.appendChild(card);
+      load(card, img, 'assets/art/gallery/' + p.images[0].file, 0);
+    });
+  })();
+
+  window.addEventListener('hashchange', route);
+  setMode('flip');
+  route();
 })();
-</script></body>
+</script>
+</body>
 </html>
