@@ -101,7 +101,7 @@ main{position:relative;z-index:1}
   padding:26px 0 22px;
   border-bottom:1px solid var(--hair);
 }
-.brand{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.brand{display:flex;align-items:center;gap:12px;flex:0 0 auto;min-height:44px}
 /* the studio's own logo, unmodified, in the header next to the name */
 .brand-logo{display:block;width:46px;height:46px;object-fit:contain}
 .brand-name{font-size:15px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
@@ -109,6 +109,7 @@ main{position:relative;z-index:1}
 .nav a,.nav-soon{
   font-size:13px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;
   color:var(--ink-dim);position:relative;padding:6px 0;white-space:nowrap;
+  display:inline-flex;align-items:center;min-height:44px;
   transition:color .18s ease;
 }
 .nav a::after,.nav-soon::after{
@@ -120,12 +121,14 @@ main{position:relative;z-index:1}
 .nav-soon{cursor:default;color:var(--ink-faint)}
 /* the chip is collapsed until hover so it never leaves a gap in the menu */
 .nav-soon .soon{
-  font-size:8.5px;letter-spacing:.16em;margin-left:0;padding:0;
+  font-size:11px;letter-spacing:.12em;margin-left:0;padding:0;
   border:0 solid rgba(201,167,242,.28);border-radius:999px;
   color:var(--lilac);opacity:0;transform:translateY(-1px);
   display:inline-block;max-width:0;overflow:hidden;vertical-align:middle;
   transition:opacity .18s ease,max-width .22s ease,margin-left .22s ease,padding .22s ease;
 }
+/* on the pale screens the lilac chip was 1.89:1 against the paper */
+.screen--paper .nav-soon .soon{color:#5d4880;border-color:rgba(93,72,128,.42)}
 .nav-soon:hover .soon,.nav-soon:focus-visible .soon{
   opacity:1;max-width:64px;margin-left:6px;padding:2px 5px;border-width:1px;
 }
@@ -283,6 +286,27 @@ main{position:relative;z-index:1}
 .slot b{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(20,10,35,.72);font-weight:700}
 .slot i{display:block;font-style:normal;font-family:var(--serif);font-size:13px;color:rgba(20,10,35,.62)}
 .vframe.has-art .slot{display:none}
+/* a volume with no cover file yet gets the same cloth board the shelf uses,
+   with its title set in the plate — never the word placeholder */
+.vcloth{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  background-color:var(--cloth,#1f2d63);
+  background-image:
+    repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(-45deg,rgba(0,0,0,.08) 0 1px,transparent 1px 3px),
+    linear-gradient(112deg,rgba(255,255,255,.1),transparent 42%,rgba(0,0,0,.3));
+}
+.vplate{
+  position:absolute;inset:9% 11%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  border:1px solid rgba(233,214,167,.52);outline:1px solid rgba(233,214,167,.24);outline-offset:4px;
+  border-radius:2px;color:#e9d6a7;font-family:var(--serif);
+  text-shadow:0 1px 0 rgba(0,0,0,.5);padding:8px;
+}
+.vplate small{font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.86}
+.vplate strong{font-weight:400;font-size:clamp(17px,2.1vw,26px);line-height:1.1;margin:.45em 0}
+.vplate em{font-style:italic;font-size:13px;line-height:1.3;opacity:.92;padding:0 4%}
+.vplate .vrule{width:38%;height:1px;background:rgba(233,214,167,.45)}
 
 /* sea inside the frame, one mood per volume */
 .v1 .vframe{background:linear-gradient(180deg,#eaf2fb 0%,#d5e3f4 50%,#a9c7e3 68%,#7aa6ce 86%,#5e8bb6 100%)}
@@ -429,17 +453,41 @@ main{position:relative;z-index:1}
   font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;
   padding:7px 11px;border-radius:999px;border:1px solid var(--purple-line);color:#5d4880;
 }
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;
+}
+/* the mute button lives in the reader bar so it is there in every mode */
+.reader-bar-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mute{
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;
+  border-radius:999px;border:1px solid var(--purple-line);background:#fff;color:#4b356f;
+  font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  font-weight:600;cursor:pointer;transition:background .16s ease,border-color .16s ease;
+}
+.mute:hover{background:rgba(124,95,168,.12);border-color:rgba(124,95,168,.55)}
+.mute svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;
+  stroke-linecap:round;stroke-linejoin:round}
+.mute .mute-on{display:none}
+.mute[aria-pressed="true"] .mute-on{display:inline}
+.mute[aria-pressed="true"] .mute-off{display:none}
 
 /* the reader owns horizontal drags: without this a fast swipe is read as the
    browser's own back gesture and leaves the site on mobile */
 html{overscroll-behavior-x:none}
-.stage{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;gap:54px;
+.stage{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;gap:0;
   touch-action:pan-y;overscroll-behavior-x:contain}
+.sheets{display:flex;flex-direction:column;align-items:center;gap:54px;width:100%}
 .stage.is-flip{
   display:block;
   height:calc(var(--sheet-h) + 6px);
-  perspective:1100px;
+  /* the turned sheet swings past the page's right edge, the way a real page
+     does; clipping here keeps it from widening the page, without turning the
+     reader into a scroll container */
+  overflow-x:clip;overflow-y:visible;
 }
+.stage.is-flip .sheets{display:none}
+.stage:not(.is-flip) .flip-wrap{display:none}
 .sheet{
   position:relative;
   height:var(--sheet-h);
@@ -462,21 +510,56 @@ html{overscroll-behavior-x:none}
   font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#7a6698;
 }
 
-/* one page at a time, turning like a page.
-   Manga order, right to left: the spine is on the right edge, so the page you
-   leave swings out to the right and the next one comes in from the left. */
-.stage.is-flip .sheet{
-  position:absolute;top:0;left:50%;
-  transform:translateX(-50%) rotateY(-19deg) scale(.955);
-  transform-origin:100% 50%;
-  opacity:0;pointer-events:none;
-  transition:opacity .28s ease,transform .34s cubic-bezier(.22,.61,.36,1);
+/* one page at a time, and the sheet really turns.
+   Manga order, right to left: the spine is the right edge, so the leaf is
+   hinged there. Its front is the page you are leaving, its back is the plain
+   reverse of the sheet, and the page underneath is the one that arrives.
+   Nothing cross-fades: both faces stay fully opaque and the shadow that falls
+   on the page below is a gradient layer whose opacity follows the turn. */
+.flip-wrap{
+  position:relative;margin:0 auto;
+  width:min(calc(var(--sheet-h) * .70609),100%);
+  height:var(--sheet-h);
+  border-radius:6px;background:#fff;
+  box-shadow:0 26px 50px -38px rgba(42,22,64,.75);
 }
-.stage.is-flip .sheet.is-current{opacity:1;transform:translateX(-50%) rotateY(0) scale(1);pointer-events:auto}
-.stage.is-flip .sheet .pnum{display:none}
-.stage.is-flip .sheet.is-out{opacity:0;transform:translateX(-50%) rotateY(26deg) scale(.955)}
-.stage.is-flip.is-back .sheet{transform:translateX(-50%) rotateY(15deg) scale(.955)}
-.stage.is-flip.is-back .sheet.is-out{transform:translateX(-50%) rotateY(-25deg) scale(.955)}
+.flip{
+  position:relative;width:100%;height:100%;overflow:visible;border-radius:6px;
+  border:1px solid var(--hair-ink);background:#fff;
+  perspective:1500px;perspective-origin:50% 50%;
+  touch-action:pan-y;
+}
+.flip-base{position:absolute;inset:0;background:#fff;transform:translateZ(-2px);border-radius:5px;overflow:hidden}
+/* the page images must not start the browser's own image drag: that fires
+   pointercancel and kills the turn halfway */
+.flip img,.bk-read img{-webkit-user-drag:none;user-select:none;pointer-events:none}
+.flip-base img,.flip-face img{display:block;width:100%;height:100%;object-fit:contain;background:#fff}
+.flip-shade{
+  position:absolute;inset:0;pointer-events:none;opacity:0;transform:translateZ(-1px);
+  background:linear-gradient(to left,rgba(24,12,37,.44) 0,rgba(24,12,37,.17) 30%,rgba(24,12,37,0) 74%);
+}
+.flip-leaf{
+  position:absolute;inset:0;transform-style:preserve-3d;
+  transform-origin:100% 50%;transform:rotateY(0deg);
+  will-change:transform;
+}
+.flip-face{
+  position:absolute;inset:0;overflow:hidden;background:#fff;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+}
+.flip-front{transform:translateZ(.3px)}
+.flip-back{
+  transform:rotateY(180deg) translateZ(.3px);
+  background:linear-gradient(to left,#ded4ea 0,#efe8f7 18%,#faf7fd 60%,#eae2f3 100%);
+}
+.flip-back::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(to right,rgba(42,22,64,.2),rgba(42,22,64,.05) 24%,transparent 52%);
+}
+.flip-count{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(42,22,64,.3);
+}
 
 /* manga order: the next page is to the left, so the buttons swap sides */
 .reader-controls{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
@@ -810,7 +893,7 @@ html.is-locked,html.is-locked body{overflow:hidden}
   .nav{gap:2px 10px;flex:1 0 100%;order:3;padding-top:2px}
   .nav a,.nav-soon{font-size:10.5px;letter-spacing:.07em;padding:12px 0}
   .nav-soon .soon{
-    opacity:1;max-width:none;margin-left:4px;padding:2px 4px;border-width:1px;font-size:8px;
+    opacity:1;max-width:none;margin-left:4px;padding:2px 4px;border-width:1px;font-size:11px;
   }
   .home-panel{grid-template-columns:1fr;margin-top:18px;min-height:0}
   .hero{padding:22px 20px 20px;grid-template-columns:1fr;column-gap:0}
@@ -1030,7 +1113,11 @@ html.is-locked,html.is-locked body{overflow:hidden}
   transition:transform 1.15s cubic-bezier(.65,0,.25,1)}
 .is-open .bk-leaf{transform:translateZ(calc(var(--d)/2)) rotateY(176deg)}
 .bk-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:2px 5px 5px 2px;overflow:hidden}
-.bk-cover{background-color:var(--cloth);background-size:cover;background-position:0 50%}
+.bk-cover{background-color:var(--cloth);
+  /* the cover file carries a white margin at the top and the left; the boards
+     are cropped onto the artwork itself. The right edge of the drawing is cut
+     in the file itself, so nothing here can bring it back. */
+  background-size:106.81% 117.29%;background-position:100% 49.1%}
 .bk-cover::before{content:"";position:absolute;inset:0;
   background:linear-gradient(112deg,rgba(255,255,255,.26) 0,rgba(255,255,255,.04) 30%,transparent 55%,rgba(0,0,0,.22) 100%);
   mix-blend-mode:soft-light}
@@ -1111,7 +1198,7 @@ html.is-locked,html.is-locked body{overflow:hidden}
 
 /* ---------------------------------------------------------------- opened book */
 #bookstage{position:fixed;inset:0;z-index:70;display:none;background:rgba(14,6,24,0);transition:background .6s ease}
-#bookstage.is-on{display:block;background:rgba(14,6,24,.88)}
+#bookstage.is-on{display:block;background:rgba(14,6,24,.94)}
 #bookstage .bk-persp{position:absolute;inset:0;perspective:1800px;perspective-origin:50% 42%}
 .bk-move{position:absolute;left:50%;top:44%;width:var(--w);height:var(--h);margin:calc(var(--h) / -2) 0 0 calc(var(--w) / -2);transform-style:preserve-3d;
   transition:transform .9s cubic-bezier(.2,.8,.2,1)}
@@ -1119,20 +1206,94 @@ html.is-locked,html.is-locked body{overflow:hidden}
 .bk-move.is-open{transform:translateX(calc(var(--w) * -.5))}
 #bookstage .bk-b-body{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 #bookstage .is-front .bk-b-body{transform:rotateY(0deg)}
-.bk-stage-bar{position:absolute;left:0;right:0;
-  bottom:max(22px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
-  display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:0 16px;
-  opacity:0;transition:opacity .4s .2s;pointer-events:none}
-#bookstage.is-ready .bk-stage-bar{opacity:1;pointer-events:auto}
 .bk-btn{font:600 14px/1 var(--sans);min-height:48px;padding:0 22px;border-radius:999px;color:var(--ink);cursor:pointer;
   background:rgba(255,255,255,.06);border:1px solid rgba(201,167,242,.45)}
 .bk-btn:hover{background:rgba(201,167,242,.16)}
-.bk-btn--read{background:var(--lilac);border-color:var(--lilac);color:#1d0f2d}
-.bk-btn--read:hover{background:#dcbfff}
 #bookstage .bk-cshadow{display:none}
 #bookstage .bk-floor{position:absolute;left:50%;top:calc(44% + var(--h) / 2 + 6px);width:calc(var(--w) * 2.2);height:30px;margin-left:calc(var(--w) * -1.1);
   background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.55),transparent 72%);filter:blur(4px);opacity:0;transition:opacity .6s}
 #bookstage.is-on .bk-floor{opacity:1}
+
+/* ---------------------------------------------------------------- the opened book reads
+   Once the cover is open the spread itself is the reader: two pages side by
+   side with the spine down the middle on a wide screen, one full page on a
+   phone. The leaf is the same idea as Flip mode, hinged on the gutter, and on
+   a wide screen one leaf carries two pages (its front and its back). */
+.bk-read{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:var(--rw,700px);height:var(--rh,500px);
+  display:none;perspective:2200px;z-index:2;
+}
+#bookstage.is-reading .bk-read{display:block}
+#bookstage.is-reading .bk-persp,
+#bookstage.is-reading .bk-floor{display:none}
+.bk-spread{
+  position:relative;width:100%;height:100%;transform-style:preserve-3d;
+  background:transparent;border-radius:3px;
+  box-shadow:0 44px 90px -44px rgba(0,0,0,.9),0 0 0 1px rgba(201,167,242,.16);
+}
+.bk-pg{position:absolute;top:0;height:100%;width:50%;background:#fff;overflow:hidden;transform:translateZ(-2px)}
+.bk-pg--right{left:50%}
+.bk-pg--left{left:0}
+.bk-pg img{display:block;width:100%;height:100%;object-fit:contain}
+.bk-read.is-single .bk-pg{width:100%;left:0}
+.bk-read.is-single .bk-pg--left{display:none}
+.bk-gutter{
+  position:absolute;top:0;bottom:0;left:50%;width:60px;margin-left:-30px;
+  pointer-events:none;opacity:.85;
+  background:linear-gradient(to right,transparent,rgba(30,15,45,.2) 42%,rgba(30,15,45,.3) 50%,rgba(30,15,45,.2) 58%,transparent);
+}
+.bk-read.is-single .bk-gutter{display:none}
+/* the studio endpaper sits opposite the first story page, the way a hardback opens */
+.bk-endpaper{
+  background-color:#3a1a52;
+  background-image:
+    repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 1px,transparent 1px 14px),
+    repeating-linear-gradient(-45deg,rgba(255,255,255,.05) 0 1px,transparent 1px 14px),
+    linear-gradient(90deg,rgba(0,0,0,.5),transparent 30%);
+  display:flex;align-items:center;justify-content:center;
+}
+.bk-endpaper .bk-ep{display:flex;flex-direction:column;align-items:center;gap:10px;
+  color:rgba(243,232,255,.82);font-family:var(--serif);text-align:center;font-size:13px}
+.bk-endpaper img{width:34%;height:auto;opacity:.9;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
+.bk-shade{position:absolute;top:0;bottom:0;width:50%;pointer-events:none;opacity:0;transform:translateZ(-1px)}
+.bk-shade--left{left:0;background:linear-gradient(to right,rgba(24,12,37,.42),rgba(24,12,37,0) 80%)}
+.bk-shade--right{left:50%;background:linear-gradient(to left,rgba(24,12,37,.42),rgba(24,12,37,0) 80%)}
+/* the turning leaf: one sheet, two faces */
+.bk-leaf2{
+  position:absolute;top:0;height:100%;width:50%;
+  transform-style:preserve-3d;display:none;will-change:transform;z-index:3;
+}
+.bk-leaf2.on{display:block}
+.bk-leaf2.is-left{left:0;transform-origin:100% 50%}
+.bk-leaf2.is-right{left:50%;transform-origin:0 50%}
+.bk-leaf2.is-full{left:0;width:100%;transform-origin:100% 50%}
+.bk-leaf2 .bk-face{
+  position:absolute;inset:0;overflow:hidden;background:#fff;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+}
+.bk-leaf2 .bk-face img{display:block;width:100%;height:100%;object-fit:contain}
+.bk-leaf2 .bk-f-front{transform:translateZ(.3px)}
+.bk-leaf2 .bk-f-back{
+  transform:rotateY(180deg) translateZ(.3px);
+  background:linear-gradient(to left,#e6ddf0,#f8f4fd 18%,#fff 60%,#f1ebf9);
+}
+.bk-leaf2 .bk-f-back::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(to right,rgba(42,22,64,.18),transparent 30%)}
+/* the bar under the open book */
+.bk-bar{
+  position:absolute;left:0;right:0;z-index:4;
+  bottom:max(14px,env(safe-area-inset-bottom,0px));
+  display:none;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:0 14px;
+}
+#bookstage.is-reading .bk-bar{display:flex}
+.bk-bar .bklabel{
+  min-width:158px;text-align:center;font-size:11.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--ink-dim);font-weight:600;
+}
+.bk-bar .mute{background:rgba(255,255,255,.07);border-color:rgba(201,167,242,.45);color:var(--ink)}
+.bk-bar .mute:hover{background:rgba(201,167,242,.18)}
+.bk-bar .bk-btn{background:rgba(255,255,255,.07)}
 
 @media (max-width:860px){
   .modes{top:8px}
@@ -1153,8 +1314,8 @@ html.is-locked,html.is-locked body{overflow:hidden}
   .bk-lab span{font-size:11.5px}
 }
 @media (prefers-reduced-motion:reduce){
-  .bk-b-body,.bk-leaf,.bk-move,#bookstage .bk-b-body,.bk-pick .bk-book{transition:none}
-  #bookstage{transition:none}
+  .bk-b-body,.bk-leaf,.bk-move,#bookstage .bk-b-body,.bk-pick .bk-book{transition:none !important}
+  #bookstage,.bk-move.is-centred.is-open{transition:none !important}
   .bk-pick.is-nudge .bk-b-body{animation:none}
 }
 
@@ -1328,7 +1489,13 @@ html.is-locked,html.is-locked body{overflow:hidden}
           <h1 id="reader-name">Chp.1 &middot; A Noble and a Scoundrel</h1>
           <span id="reader-series">Captain Art &middot; Vol.1</span>
         </div>
-        <span class="chip" id="reader-count">18 pages</span>
+        <div class="reader-bar-right">
+          <span class="chip" id="reader-count">18 pages</span>
+          <button class="mute" id="mute" type="button" aria-pressed="false" aria-label="Mute the page-turn sound">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.6L13 5.4v13.2L7.6 14.5H4z"/><path d="M16.4 8.6a4.6 4.6 0 0 1 0 6.8"/><path class="mute-on" d="M3.2 3.2l17.6 17.6"/></svg>
+            <span class="mute-off">Sound on</span><span class="mute-on">Muted</span>
+          </button>
+        </div>
       </div>
 
       <div class="reader">
@@ -1352,8 +1519,29 @@ html.is-locked,html.is-locked body{overflow:hidden}
           <div id="bookstage" role="dialog" aria-modal="true" aria-label="Opened book" hidden>
             <div class="bk-floor"></div>
             <div class="bk-persp"><div class="bk-move" id="bookmove"></div></div>
-            <div class="bk-stage-bar">
-              <button class="bk-btn bk-btn--read" id="readBook" type="button">Read chapter 1</button>
+            <!-- the opened book is the reader: two pages on a wide screen, one on a phone -->
+            <div class="bk-read" id="bookread">
+              <div class="bk-spread">
+                <div class="bk-pg bk-pg--right" id="bk-right"></div>
+                <div class="bk-pg bk-pg--left" id="bk-left"></div>
+                <div class="bk-gutter" aria-hidden="true"></div>
+                <div class="bk-shade bk-shade--left" id="bk-shade-left" aria-hidden="true"></div>
+                <div class="bk-shade bk-shade--right" id="bk-shade-right" aria-hidden="true"></div>
+                <div class="bk-leaf2" id="bk-leaf">
+                  <div class="bk-face bk-f-front" id="bk-leaf-front"></div>
+                  <div class="bk-face bk-f-back" id="bk-leaf-back"></div>
+                </div>
+              </div>
+            </div>
+            <p class="sr-only" id="bk-live" aria-live="polite"></p>
+            <div class="bk-bar" id="bookbar">
+              <button class="pgbtn" id="bk-prev" type="button" aria-label="Previous page">&rarr;</button>
+              <span class="bklabel" id="bk-label">Page 3 of 18</span>
+              <button class="pgbtn" id="bk-next" type="button" aria-label="Next page">&larr;</button>
+              <button class="mute" id="bk-mute" type="button" aria-pressed="false" aria-label="Mute the page-turn sound">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.6L13 5.4v13.2L7.6 14.5H4z"/><path d="M16.4 8.6a4.6 4.6 0 0 1 0 6.8"/><path class="mute-on" d="M3.2 3.2l17.6 17.6"/></svg>
+                <span class="mute-off">Sound on</span><span class="mute-on">Muted</span>
+              </button>
               <button class="bk-btn" id="closeBook" type="button">Close book</button>
             </div>
           </div>
@@ -1574,6 +1762,9 @@ html.is-locked,html.is-locked body{overflow:hidden}
   ];
 
   var EXTS = ['.webp', '.jpg', '.png'];
+  /* the cloth colour of each volume: the shelf boards and the volume cards
+     are the same object, so they share it */
+  var VOL_CLOTH = { 1: '#7a1115', 2: '#8b1650', 3: '#1f2d63', 4: '#1f4a3f', 5: '#8a3d1d', 6: '#4a2c6e' };
   var SCREENS = ['home', 'volumes', 'chapters', 'volume', 'about', 'gallery'];
 
   /* ---------------------------------------------------------------------
@@ -1643,6 +1834,130 @@ html.is-locked,html.is-locked body{overflow:hidden}
   function pad(n) { return (n < 10 ? '0' : '') + n; }
 
   /* ---------------------------------------------------------------------
+     2c. Preferences and the page-turn sound.
+         Storage is wrapped: a browser that refuses localStorage still gets a
+         working reader, it just forgets the choice.
+     --------------------------------------------------------------------- */
+  var LS = (function () {
+    try {
+      window.localStorage.setItem('pis:probe', '1');
+      window.localStorage.removeItem('pis:probe');
+      return window.localStorage;
+    } catch (e) { return null; }
+  })();
+
+  function prefGet(key, fallback) {
+    if (!LS) return fallback;
+    try {
+      var v = LS.getItem(key);
+      return v === null ? fallback : v;
+    } catch (e) { return fallback; }
+  }
+
+  function prefSet(key, value) {
+    if (!LS) return;
+    try { LS.setItem(key, value); } catch (e) {}
+  }
+
+  /* the sound is made in the browser, not shipped as a file: a short burst of
+     white noise through a band pass, with a fast envelope. Two voices: a full
+     page turn and the shorter settle of a page dragged by hand. */
+  var sound = {
+    ctx: null,
+    noise: null,
+    muted: prefGet('pis:muted', '0') === '1',
+    plays: 0
+  };
+
+  function audioCtx() {
+    if (sound.ctx) return sound.ctx;
+    var Ctor = window.AudioContext || window.webkitAudioContext;
+    if (!Ctor) return null;
+    try { sound.ctx = new Ctor(); } catch (e) { return null; }
+    return sound.ctx;
+  }
+
+  function noiseBuffer(ctx) {
+    if (sound.noise) return sound.noise;
+    var len = Math.max(1, Math.floor(ctx.sampleRate * 0.4));
+    var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    var data = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    sound.noise = buf;
+    return buf;
+  }
+
+  function playTurn(kind) {
+    if (sound.muted) return;
+    var ctx = audioCtx();
+    if (!ctx) return;
+    if (ctx.state === 'suspended') {
+      try { ctx.resume(); } catch (e) {}
+    }
+    var now = ctx.currentTime + 0.002;
+    var full = kind === 'turn';
+    var dur = full ? 0.30 : 0.17;
+    var vary = 0.9 + Math.random() * 0.2;
+    var src = ctx.createBufferSource();
+    src.buffer = noiseBuffer(ctx);
+    var band = ctx.createBiquadFilter();
+    band.type = 'bandpass';
+    band.frequency.value = (2600 + Math.random() * 1300) * vary;
+    band.Q.value = 0.85;
+    var air = ctx.createBiquadFilter();
+    air.type = 'highpass';
+    air.frequency.value = 1100;
+    var gain = ctx.createGain();
+    var peak = (full ? 0.2 : 0.15) * (0.92 + Math.random() * 0.16);
+    var attack = full ? 0.03 : 0.02;
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(peak, now + attack);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    src.connect(band); band.connect(air); air.connect(gain); gain.connect(ctx.destination);
+    src.start(now);
+    src.stop(now + dur + 0.03);
+    sound.plays++;
+  }
+
+  /* the context is only created by the first real interaction, never on load */
+  function unlockAudio() {
+    var ctx = audioCtx();
+    if (ctx && ctx.state === 'suspended') {
+      try { ctx.resume(); } catch (e) {}
+    }
+  }
+  window.addEventListener('pointerdown', unlockAudio, { once: true, passive: true });
+  window.addEventListener('touchstart', unlockAudio, { once: true, passive: true });
+  window.addEventListener('keydown', unlockAudio, { once: true });
+
+  var muteBtns = [document.getElementById('mute'), document.getElementById('bk-mute')];
+
+  function paintMute() {
+    for (var i = 0; i < muteBtns.length; i++) {
+      var b = muteBtns[i];
+      if (!b) continue;
+      b.setAttribute('aria-pressed', sound.muted ? 'true' : 'false');
+      b.setAttribute('aria-label', sound.muted ? 'Unmute the page-turn sound' : 'Mute the page-turn sound');
+    }
+  }
+
+  function setMuted(v) {
+    sound.muted = !!v;
+    prefSet('pis:muted', sound.muted ? '1' : '0');
+    paintMute();
+  }
+
+  for (var mb = 0; mb < muteBtns.length; mb++) {
+    if (!muteBtns[mb]) continue;
+    muteBtns[mb].addEventListener('click', function () { setMuted(!sound.muted); });
+  }
+  paintMute();
+
+  /* the reading mode is remembered; an unusable stored value falls back to Flip */
+  var savedMode = prefGet('pis:mode', 'flip');
+  if (savedMode === 'scroll' || savedMode === 'book') state.mode = savedMode;
+
+  /* ---------------------------------------------------------------------
      2b. Comics, volumes and chapters — drawn from COMICS, so the cards, the
          chapter list and the reader can never disagree.
      --------------------------------------------------------------------- */
@@ -1704,8 +2019,20 @@ html.is-locked,html.is-locked body{overflow:hidden}
 
       var frame = node('div', 'vframe');
       frame.setAttribute('data-slot', '');
-      frame.appendChild(placeholderSlot());
-      if (vol.cover) coverInto(frame, vol.cover, 'Vol.' + vol.n + ' cover artwork');
+      if (vol.cover) {
+        frame.appendChild(placeholderSlot());
+        coverInto(frame, vol.cover, 'Vol.' + vol.n + ' cover artwork');
+      } else {
+        /* no cover file yet: the same cloth board the shelf uses, titled */
+        frame.classList.add('has-art');
+        var cloth = node('div', 'vcloth');
+        cloth.style.setProperty('--cloth', VOL_CLOTH[vol.n] || '#1f2d63');
+        var plate = node('div', 'vplate');
+        plate.innerHTML = '<small>Captain Art</small><span class="vrule"></span>' +
+          '<strong>Vol. ' + vol.n + '</strong><span class="vrule"></span><em>' + vol.title + '</em>';
+        cloth.appendChild(plate);
+        frame.appendChild(cloth);
+      }
       if (!live) frame.appendChild(node('span', 'vlock', 'soon'));
       card.appendChild(frame);
 
@@ -1786,6 +2113,8 @@ html.is-locked,html.is-locked body{overflow:hidden}
     state.sheets = [];
     state.images = [];
     stage.innerHTML = '';
+    var sheets = node('div', 'sheets');
+    stage.appendChild(sheets);
 
     pages.forEach(function (page, i) {
       var sheet = document.createElement('article');
@@ -1816,7 +2145,7 @@ html.is-locked,html.is-locked body{overflow:hidden}
       pnum.textContent = 'Page ' + pad(i + 1);
       sheet.appendChild(pnum);
 
-      stage.appendChild(sheet);
+      sheets.appendChild(sheet);
       state.sheets.push(sheet);
       state.images.push(img);
     });
@@ -1825,8 +2154,10 @@ html.is-locked,html.is-locked body{overflow:hidden}
       var empty = document.createElement('p');
       empty.className = 'reader-end';
       empty.textContent = 'No pages in this chapter yet.';
-      stage.appendChild(empty);
+      sheets.appendChild(empty);
     }
+
+    buildFlip();
 
     nameEl.textContent = 'Chp.' + ch.n + ' \u00b7 ' + ch.title;
     seriesEl.textContent = comic.title + ' \u00b7 Vol.' + vol.n;
@@ -1889,13 +2220,218 @@ html.is-locked,html.is-locked body{overflow:hidden}
     nextBtn.disabled = !n || state.index === n - 1;
   }
 
+  /* ---------------------------------------------------------------------
+     3c. Flip mode — one leaf, hinged on the spine.
+         Manga order, right to left, so the spine is the right edge and the
+         leaf turns from 0 to 180 degrees around it. Its front is the page you
+         are leaving, its back is the plain reverse of the sheet, and the page
+         underneath is the one that arrives. No cross-fade anywhere: both
+         faces are opaque for the whole turn, and the shadow on the page below
+         is a gradient layer whose opacity follows the turn.
+     --------------------------------------------------------------------- */
+  var reduceQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  function prefersReduce() { return !!(reduceQuery && reduceQuery.matches); }
+
+  var flip = { wrap: null, base: null, shade: null, leaf: null, front: null, frontShade: null,
+               busy: false, drag: null, raf: 0, dir: 1 };
+
+  function buildFlip() {
+    var wrap = node('div', 'flip-wrap');
+    var box = node('div', 'flip');
+    box.id = 'flip';
+
+    var base = node('div', 'flip-base');
+    var baseImg = node('img', 'art');
+    baseImg.alt = '';
+    base.appendChild(baseImg);
+
+    var shade = node('div', 'flip-shade');
+
+    var leaf = node('div', 'flip-leaf');
+    var front = node('div', 'flip-face flip-front');
+    var frontImg = node('img', 'art');
+    frontImg.alt = '';
+    var frontShade = node('div', 'flip-shade');
+    front.appendChild(frontImg);
+    front.appendChild(frontShade);
+    var back = node('div', 'flip-face flip-back');
+    leaf.appendChild(front);
+    leaf.appendChild(back);
+
+    box.appendChild(base);
+    box.appendChild(shade);
+    box.appendChild(leaf);
+    wrap.appendChild(box);
+    stage.appendChild(wrap);
+
+    flip.wrap = wrap;
+    flip.base = baseImg;
+    flip.shade = shade;
+    flip.leaf = leaf;
+    flip.front = frontImg;
+    flip.frontShade = frontShade;
+    flip.busy = false;
+    flip.drag = null;
+    flipShow();
+
+    /* drag: the leaf follows the finger and settles forward past 30% of the
+       page width, back to where it started below that. Manga order: dragging
+       to the right is the next page. The move and up listeners live on the
+       window while a drag is running, so a finger that leaves the page still
+       drives the leaf. */
+    function endDrag(e) {
+      var d = flip.drag;
+      if (!d) return;
+      if (e && e.pointerId !== d.id) return;
+      flip.drag = null;
+      window.removeEventListener('pointermove', moveDrag);
+      window.removeEventListener('pointerup', endDrag);
+      window.removeEventListener('pointercancel', endDrag);
+      if (!d.moved) return;
+      flip.suppressClick = Date.now();
+      var target = state.index + d.dir;
+      if (d.p > 0.3 && target >= 0 && target < state.sheets.length) {
+        flip.busy = true;
+        runFlip(d.p, 1, function () {
+          flip.busy = false;
+          state.index = target;
+          flipShow();
+          afterTurn();
+        });
+      } else {
+        flip.busy = true;
+        runFlip(d.p, 0, function () {
+          flip.busy = false;
+          flipShow();
+        });
+      }
+    }
+
+    function moveDrag(e) {
+      var d = flip.drag;
+      if (!d || e.pointerId !== d.id) return;
+      var dx = e.clientX - d.x;
+      if (!d.moved) {
+        if (Math.abs(dx) < 6) return;
+        d.moved = true;
+        d.dir = dx > 0 ? 1 : -1;
+        if (!beginTurn(d.dir)) { endDrag(null); return; }
+        playTurn('drag');
+      }
+      d.p = Math.min(1, Math.abs(dx) / (d.w * 0.9));
+      flipApply(d.p);
+    }
+
+    box.addEventListener('pointerdown', function (e) {
+      if (e.button > 0 || flip.busy || state.mode !== 'flip') return;
+      var r = box.getBoundingClientRect();
+      flip.drag = { id: e.pointerId, x: e.clientX, w: r.width, dir: 0, p: 0, moved: false };
+      window.addEventListener('pointermove', moveDrag);
+      window.addEventListener('pointerup', endDrag);
+      window.addEventListener('pointercancel', endDrag);
+    });
+  }
+
+  /* the file a page is drawn from: the sheet's own source once it has one */
+  function pageSrc(i) {
+    var img = state.images[i];
+    if (!img) return '';
+    var src = img.getAttribute('src');
+    return src || (img.getAttribute('data-art') + EXTS[0]);
+  }
+
+  function flipApply(p) {
+    if (!flip.leaf) return;
+    p = Math.max(0, Math.min(1, p));
+    var deg = flip.dir > 0 ? p * 180 : 180 - p * 180;
+    flip.leaf.style.transform = 'rotateY(' + deg.toFixed(2) + 'deg)';
+    var s = Math.sin(Math.PI * p);
+    if (flip.shade) flip.shade.style.opacity = (s * 0.55).toFixed(3);
+    if (flip.frontShade) flip.frontShade.style.opacity = (s * 0.5).toFixed(3);
+  }
+
+  /* the resting state: no turn in progress, the current page on both layers */
+  function flipShow() {
+    if (!flip.leaf) return;
+    flip.dir = 1;
+    flip.base.src = pageSrc(state.index);
+    flip.front.src = pageSrc(state.index);
+    flipApply(0);
+  }
+
+  /* set the two layers up for a turn from the current page towards dir */
+  function beginTurn(dir) {
+    var n = state.sheets.length;
+    var target = state.index + dir;
+    if (!n || target < 0 || target >= n) return false;
+    flip.dir = dir;
+    if (dir > 0) {
+      flip.base.src = pageSrc(target);
+      flip.front.src = pageSrc(state.index);
+    } else {
+      flip.base.src = pageSrc(state.index);
+      flip.front.src = pageSrc(target);
+    }
+    flipApply(0);
+    return true;
+  }
+
+  function runFlip(fromP, toP, done) {
+    if (flip.raf) { cancelAnimationFrame(flip.raf); flip.raf = 0; }
+    var dur = prefersReduce() ? 0 : Math.max(150, Math.round(600 * Math.abs(toP - fromP)));
+    if (!dur) { flipApply(toP); if (done) done(); return; }
+    var t0 = performance.now();
+    (function step() {
+      var t = Math.min(1, (performance.now() - t0) / dur);
+      var e = 1 - Math.pow(1 - t, 1.9);
+      flipApply(fromP + (toP - fromP) * e);
+      if (t < 1) { flip.raf = requestAnimationFrame(step); }
+      else { flip.raf = 0; if (done) done(); }
+    })();
+  }
+
+  function afterTurn() {
+    paint(undefined);
+    prefetch();
+    if (openVolume && state.mode === 'book') bookPaint();
+  }
+
+  /* one page turn in Flip mode */
+  function turnPage(dir) {
+    var n = state.sheets.length;
+    var target = state.index + dir;
+    if (!n || target < 0 || target >= n || flip.busy) return;
+    if (prefersReduce()) {
+      state.index = target;
+      flipShow();
+      afterTurn();
+      return;
+    }
+    if (!beginTurn(dir)) return;
+    flip.busy = true;
+    playTurn('turn');
+    runFlip(0, 1, function () {
+      flip.busy = false;
+      state.index = target;
+      flipShow();
+      afterTurn();
+    });
+  }
+
   function goTo(target, dir) {
     var n = state.sheets.length;
     if (!n) return;
     var next = Math.max(0, Math.min(n - 1, target));
     if (next === state.index) return;
 
-    if (state.mode === 'book') return; /* the shelf is not a page turner */
+    if (state.mode === 'book') { bookGoTo(bookSpreadOf(next)); return; }
+    if (state.mode === 'flip') {
+      var delta = next - state.index;
+      /* Home and End jump; a single step turns the page */
+      if (Math.abs(delta) > 1) { state.index = next; flipShow(); afterTurn(); return; }
+      turnPage(delta > 0 ? 1 : -1);
+      return;
+    }
 
     var from = state.sheets[state.index];
     state.index = next;
@@ -1910,17 +2446,18 @@ html.is-locked,html.is-locked body{overflow:hidden}
 
     paint(undefined);
     prefetch();
-    if (state.mode === 'scroll') {
-      state.sheets[next].scrollIntoView({ block: 'center', behavior: 'smooth' });
-    }
+    state.sheets[next].scrollIntoView({ block: 'center', behavior: 'smooth' });
   }
 
   /* three reading modes: flip (the default), scroll, and book.
      The shelf is built when BOOK is chosen and emptied when it is left,
      so it never appears anywhere else on the page. The page you are on
      is kept across every switch. */
-  function setMode(mode) {
+  function setMode(mode, silent) {
+    if (mode !== 'flip' && mode !== 'scroll' && mode !== 'book') mode = 'flip';
     state.mode = mode;
+    /* the choice is remembered; the default stays Flip when nothing is stored */
+    if (!silent) prefSet('pis:mode', mode);
     /* no transition on the switch itself: the pages would fly in from the left */
     stage.classList.add('no-anim');
     stage.classList.toggle('is-flip', mode === 'flip');
@@ -1942,6 +2479,7 @@ html.is-locked,html.is-locked body{overflow:hidden}
     if (mode === 'scroll') { watchScroll(); }
     else { unwatchScroll(); }
     paint(null);
+    if (mode === 'flip') flipShow();
     prefetch();
     if (mode === 'scroll' && state.sheets[state.index]) {
       state.sheets[state.index].scrollIntoView({ block: 'center' });
@@ -1955,13 +2493,15 @@ html.is-locked,html.is-locked body{overflow:hidden}
     }
   }
 
+  /* a tap on the page turns it: left half = next, right half = previous */
   stage.addEventListener('click', function (e) {
     if (state.mode !== 'flip' || !state.sheets.length) return;
-    var sheet = state.sheets[state.index];
-    if (!sheet || !sheet.contains(e.target)) return;
-    var r = sheet.getBoundingClientRect();
-    if (e.clientX < r.left + r.width / 2) goTo(state.index + 1, 1);
-    else goTo(state.index - 1, -1);
+    if (flip.suppressClick && Date.now() - flip.suppressClick < 500) return;
+    var box = flip.wrap;
+    if (!box || !box.contains(e.target)) return;
+    var r = box.getBoundingClientRect();
+    if (e.clientX < r.left + r.width / 2) turnPage(1);
+    else turnPage(-1);
   });
   prevBtn.addEventListener('click', function () { goTo(state.index - 1, -1); });
   nextBtn.addEventListener('click', function () { goTo(state.index + 1, 1); });
@@ -1971,34 +2511,25 @@ html.is-locked,html.is-locked body{overflow:hidden}
     });
   }
 
-  /* keyboard: arrow keys turn pages in flip mode.
-     Manga order: the next page is to the left. */
+  /* keyboard: arrow keys turn pages. Manga order: the next page is to the left. */
   document.addEventListener('keydown', function (e) {
     if (document.documentElement.getAttribute('data-screen') !== 'volume') return;
     if (state.mode === 'scroll') return;
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); goTo(state.index + 1, 1); }
-    else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); goTo(state.index - 1, -1); }
-  });
-
-  /* touch: manga order — swipe right = next page, swipe left = previous */
-  var touchX = 0, touchY = 0, tracking = false;
-  stage.addEventListener('touchstart', function (e) {
-    if (state.mode !== 'flip' || e.touches.length !== 1) return;
-    tracking = true;
-    touchX = e.touches[0].clientX;
-    touchY = e.touches[0].clientY;
-  }, { passive: true });
-
-  stage.addEventListener('touchend', function (e) {
-    if (!tracking) return;
-    tracking = false;
-    var t = e.changedTouches[0];
-    var dx = t.clientX - touchX;
-    var dy = t.clientY - touchY;
-    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-      goTo(state.index + (dx > 0 ? 1 : -1), dx > 0 ? 1 : -1);
+    var nextKey = e.key === 'ArrowLeft' || e.key === 'ArrowDown';
+    var prevKey = e.key === 'ArrowRight' || e.key === 'ArrowUp';
+    if (state.mode === 'book') {
+      if (!openVolume) return;
+      if (nextKey) { e.preventDefault(); bookTurn(1); }
+      else if (prevKey) { e.preventDefault(); bookTurn(-1); }
+      else if (e.key === 'Home') { e.preventDefault(); bookGoTo(0); }
+      else if (e.key === 'End') { e.preventDefault(); bookGoTo(book.spreads.length - 1); }
+      return;
     }
-  }, { passive: true });
+    if (nextKey) { e.preventDefault(); goTo(state.index + 1, 1); }
+    else if (prevKey) { e.preventDefault(); goTo(state.index - 1, -1); }
+    else if (e.key === 'Home') { e.preventDefault(); goTo(0, -1); }
+    else if (e.key === 'End') { e.preventDefault(); goTo(state.sheets.length - 1, 1); }
+  });
 
   /* scroll mode: the counter follows the page nearest the middle of the screen,
      so it keeps moving while the reader scrolls the chapter */
@@ -2095,7 +2626,6 @@ html.is-locked,html.is-locked body{overflow:hidden}
   var bookStageEl = document.getElementById('bookstage');
   var bookMove = document.getElementById('bookmove');
   var closeBookBtn = document.getElementById('closeBook');
-  var readBookBtn = document.getElementById('readBook');
   var shelfReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var openVolume = null; /* { pick, v } while a book is off the shelf */
 
@@ -2237,24 +2767,33 @@ html.is-locked,html.is-locked body{overflow:hidden}
       if (!openVolume) return;
       bookMove.classList.add('is-open');
       bookStageEl.classList.add('is-ready');
-      setTimeout(function () { closeBookBtn.focus(); }, shelfReduce ? 0 : 600);
+      setTimeout(function () {
+        if (!openVolume) return;
+        bookEnterRead();
+        closeBookBtn.focus();
+      }, shelfReduce ? 0 : 700);
     }, shelfReduce ? 0 : 900);
   }
 
   function resetBookStage() {
     if (openVolume) openVolume.pick.classList.remove('is-out');
     openVolume = null;
-    bookStageEl.classList.remove('is-on', 'is-ready');
+    bookStageEl.classList.remove('is-on', 'is-ready', 'is-reading');
     bookStageEl.hidden = true;
     bookMove.innerHTML = '';
     bookMove.removeAttribute('style');
     bookMove.className = 'bk-move';
+    book.built = false;
+    book.spreads = [];
+    book.at = 0;
+    book.busy = false;
+    bookReset();
   }
 
   function closeBook() {
     if (!openVolume) return;
     var pick = openVolume.pick;
-    bookStageEl.classList.remove('is-ready');
+    bookStageEl.classList.remove('is-ready', 'is-reading');
     bookMove.classList.remove('is-open');
     setTimeout(function () {
       if (!openVolume) return;
@@ -2272,11 +2811,6 @@ html.is-locked,html.is-locked body{overflow:hidden}
   }
 
   closeBookBtn.addEventListener('click', closeBook);
-  readBookBtn.addEventListener('click', function () {
-    resetBookStage();
-    setMode('flip');
-    stage.scrollIntoView({ block: 'center', behavior: shelfReduce ? 'auto' : 'smooth' });
-  });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && openVolume) closeBook();
   });
@@ -2293,7 +2827,291 @@ html.is-locked,html.is-locked body{overflow:hidden}
       b.style.setProperty('--w', S + 'px');
       b.style.setProperty('--h', (S * 1.416) + 'px');
     }
+    if (book.built) { bookSize(); }
   });
+
+  /* ---------------------------------------------------------------------
+     3d. The opened book is the reader.
+         A wide screen shows two pages with the spine down the middle and one
+         leaf carrying two pages; a phone shows one page that fills it. The
+         cover is the book's own board, so the first spread you see is the
+         endpaper facing the first story page (page-03), never the cover again.
+     --------------------------------------------------------------------- */
+  var bookReadEl = document.getElementById('bookread');
+  var bkRight = document.getElementById('bk-right');
+  var bkLeft = document.getElementById('bk-left');
+  var bkLeaf = document.getElementById('bk-leaf');
+  var bkLeafFront = document.getElementById('bk-leaf-front');
+  var bkLeafBack = document.getElementById('bk-leaf-back');
+  var bkShadeL = document.getElementById('bk-shade-left');
+  var bkShadeR = document.getElementById('bk-shade-right');
+  var bkLabel = document.getElementById('bk-label');
+  var bkLive = document.getElementById('bk-live');
+  var bkPrevBtn = document.getElementById('bk-prev');
+  var bkNextBtn = document.getElementById('bk-next');
+
+  var book = { spreads: [], at: 0, single: false, busy: false, raf: 0, dir: 1, built: false };
+
+  function bookIsSingle() { return window.innerWidth < 900; }
+
+  function bookBuild() {
+    var n = state.pages.length;
+    var spreads = [];
+    book.single = bookIsSingle();
+    if (!n) { book.spreads = spreads; book.at = 0; return; }
+    if (book.single) {
+      /* a phone shows one page: the first story page, then every page, the
+         last one on its own */
+      for (var i = 1; i < n; i++) spreads.push({ right: i, left: null });
+    } else {
+      /* the book opens on the endpaper facing the first story page; the turn
+         of that endpaper leaf brings page 3 up on the left, and from there two
+         pages share a spread, numbered the way the brief counts them */
+      spreads.push({ right: 1, left: 'endpaper' });
+      if (n > 2) spreads.push({ right: 1, left: 2 });
+      for (var k = 3; k < n; k += 2) {
+        spreads.push({ right: k, left: k + 1 < n ? k + 1 : null });
+      }
+    }
+    book.spreads = spreads;
+    book.at = 0;
+  }
+
+  function bookFill(host, idx) {
+    if (!host) return;
+    host.classList.remove('bk-endpaper');
+    host.innerHTML = '';
+    if (idx === null || typeof idx === 'undefined') return;
+    if (idx === 'endpaper') {
+      host.classList.add('bk-endpaper');
+      host.innerHTML = '<div class="bk-ep"><img alt="" src="' + SHELF_IMG.logo + '"><span>Prince Iris Studios</span></div>';
+      return;
+    }
+    var img = document.createElement('img');
+    img.alt = 'Page ' + pad(idx + 1);
+    img.src = pageSrc(idx);
+    host.appendChild(img);
+  }
+
+  function bookSize() {
+    var single = bookIsSingle();
+    var vh = window.innerHeight, vw = window.innerWidth;
+    var ph = Math.min(vh - 168, 940);
+    var pw = ph * 0.70609;
+    var maxW = single ? vw - 22 : (vw - 72) / 2;
+    if (pw > maxW) { pw = maxW; ph = pw / 0.70609; }
+    pw = Math.max(120, Math.floor(pw));
+    ph = Math.max(170, Math.floor(ph));
+    bookReadEl.style.setProperty('--rw', (single ? pw : pw * 2) + 'px');
+    bookReadEl.style.setProperty('--rh', ph + 'px');
+  }
+
+  function bookReset() {
+    if (bkLeaf) { bkLeaf.className = 'bk-leaf2'; bkLeaf.style.transform = ''; }
+    if (bkShadeL) bkShadeL.style.opacity = 0;
+    if (bkShadeR) bkShadeR.style.opacity = 0;
+  }
+
+  /* the count the reader shows is the chapter's own: 18 pages, in order */
+  function bookLabelText(s) {
+    var total = state.pages.length;
+    var right = s.right + 1;
+    var left = typeof s.left === 'number' ? s.left + 1 : null;
+    if (left === null) return 'Page ' + right + ' of ' + total;
+    return 'Pages ' + right + '\u2013' + left + ' of ' + total;
+  }
+
+  function bookPaint() {
+    if (!book.built) return;
+    var s = book.spreads[book.at];
+    if (!s) return;
+    bookFill(bkRight, s.right);
+    if (!book.single) bookFill(bkLeft, s.left);
+    var label = bookLabelText(s);
+    if (bkLabel) bkLabel.textContent = label;
+    if (bkLive) bkLive.textContent = label;
+    if (bkPrevBtn) bkPrevBtn.disabled = book.at === 0;
+    if (bkNextBtn) bkNextBtn.disabled = book.at === book.spreads.length - 1;
+    /* the reader keeps the same page position across the modes */
+    if (typeof s.right === 'number') state.index = s.right;
+    /* only what is on screen and what comes next is downloaded */
+    var nextSpread = book.spreads[book.at + 1];
+    if (nextSpread) {
+      loadArt(state.images[nextSpread.right]);
+      if (typeof nextSpread.left === 'number') loadArt(state.images[nextSpread.left]);
+    }
+  }
+
+  function bookApply(p) {
+    if (!bkLeaf) return;
+    p = Math.max(0, Math.min(1, p));
+    var deg = book.dir > 0 ? p * 180 : 180 - p * 180;
+    bkLeaf.style.transform = 'rotateY(' + deg.toFixed(2) + 'deg)';
+    var s = Math.sin(Math.PI * p);
+    if (book.dir > 0 && bkShadeL) bkShadeL.style.opacity = (s * 0.55).toFixed(3);
+    if (book.dir < 0 && bkShadeR) bkShadeR.style.opacity = (s * 0.55).toFixed(3);
+  }
+
+  function bookRun(fromP, toP, done) {
+    if (book.raf) { cancelAnimationFrame(book.raf); book.raf = 0; }
+    var dur = prefersReduce() ? 0 : Math.max(160, Math.round(620 * Math.abs(toP - fromP)));
+    if (!dur) { bookApply(toP); if (done) done(); return; }
+    var t0 = performance.now();
+    (function step() {
+      var t = Math.min(1, (performance.now() - t0) / dur);
+      var e = 1 - Math.pow(1 - t, 1.9);
+      bookApply(fromP + (toP - fromP) * e);
+      if (t < 1) { book.raf = requestAnimationFrame(step); }
+      else { book.raf = 0; if (done) done(); }
+    })();
+  }
+
+  function bookTurn(dir) {
+    if (!book.built || book.busy || !book.spreads.length) return;
+    var target = book.at + dir;
+    if (target < 0 || target >= book.spreads.length) return;
+    var s = book.spreads[book.at];
+    var nx = book.spreads[target];
+    if (prefersReduce()) {
+      book.at = target;
+      bookReset();
+      bookPaint();
+      playTurn('turn');
+      return;
+    }
+    book.busy = true;
+    book.dir = dir;
+    bookReset();
+
+    if (book.single) {
+      bkLeaf.className = 'bk-leaf2 on is-full';
+      if (dir > 0) { bookFill(bkRight, nx.right); bookFill(bkLeafFront, s.right); }
+      else { bookFill(bkRight, s.right); bookFill(bkLeafFront, nx.right); }
+      bookFill(bkLeafBack, null);
+    } else {
+      bkLeaf.className = 'bk-leaf2 on ' + (dir > 0 ? 'is-left' : 'is-right');
+      bookFill(bkLeft, nx.left);
+      bookFill(bkRight, s.right);
+      if (dir > 0) {
+        bookFill(bkLeafFront, s.left);
+        bookFill(bkLeafBack, nx.right);
+      } else {
+        bookFill(bkLeafFront, nx.right);
+        bookFill(bkLeafBack, s.left);
+      }
+    }
+
+    playTurn('turn');
+    bookApply(0);
+    bookRun(0, 1, function () {
+      book.busy = false;
+      book.at = target;
+      bookReset();
+      bookPaint();
+    });
+  }
+
+  function bookGoTo(target) {
+    if (!book.built || !book.spreads.length) return;
+    var t = Math.max(0, Math.min(book.spreads.length - 1, target));
+    if (t === book.at) return;
+    /* Home and End cross several spreads at once: land on the spread */
+    if (Math.abs(t - book.at) > 1) {
+      book.at = t;
+      bookReset();
+      bookPaint();
+      return;
+    }
+    bookTurn(t > book.at ? 1 : -1);
+  }
+
+  function bookSpreadOf(pageIndex) {
+    for (var i = 0; i < book.spreads.length; i++) {
+      var s = book.spreads[i];
+      if (s.right === pageIndex || s.left === pageIndex) return i;
+    }
+    return pageIndex <= 0 ? 0 : book.spreads.length - 1;
+  }
+
+  function bookEnterRead() {
+    bookBuild();
+    book.built = true;
+    bookReadEl.classList.toggle('is-single', book.single);
+    bookSize();
+    book.at = bookSpreadOf(state.index);
+    bookStageEl.classList.add('is-reading');
+    bookReset();
+    bookPaint();
+  }
+
+  if (bkPrevBtn) bkPrevBtn.addEventListener('click', function () { bookTurn(-1); });
+  if (bkNextBtn) bkNextBtn.addEventListener('click', function () { bookTurn(1); });
+
+  /* drag on the open book: the leaf follows the finger, and past 30% of the
+     page width it settles onto the next spread instead of going back */
+  if (bookReadEl) {
+    function bookEndDrag(e) {
+      var d = book.drag;
+      if (!d || (e && e.pointerId !== d.id)) return;
+      book.drag = null;
+      if (!d.moved) return;
+      book.suppressClick = Date.now();
+      var target = book.at + d.dir;
+      if (d.p > 0.3 && target >= 0 && target < book.spreads.length) {
+        book.busy = true;
+        bookRun(d.p, 1, function () {
+          book.busy = false;
+          book.at = target;
+          bookReset();
+          bookPaint();
+        });
+      } else {
+        book.busy = true;
+        bookRun(d.p, 0, function () { book.busy = false; bookReset(); });
+      }
+    }
+
+    bookReadEl.addEventListener('pointerdown', function (e) {
+      if (e.button > 0 || book.busy || !book.built) return;
+      var r = bookReadEl.getBoundingClientRect();
+      book.drag = { id: e.pointerId, x: e.clientX, w: r.width, dir: 0, p: 0, moved: false };
+      try { bookReadEl.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+
+    bookReadEl.addEventListener('pointermove', function (e) {
+      var d = book.drag;
+      if (!d || e.pointerId !== d.id) return;
+      var dx = e.clientX - d.x;
+      if (!d.moved) {
+        if (Math.abs(dx) < 8) return;
+        d.moved = true;
+        d.dir = dx > 0 ? 1 : -1;
+        var s = book.spreads[book.at];
+        var nx = book.spreads[book.at + d.dir];
+        if (!nx || !s) { book.drag = null; return; }
+        book.dir = d.dir;
+        bookReset();
+        if (book.single) {
+          bkLeaf.className = 'bk-leaf2 on is-full';
+          if (d.dir > 0) { bookFill(bkRight, nx.right); bookFill(bkLeafFront, s.right); }
+          else { bookFill(bkRight, s.right); bookFill(bkLeafFront, nx.right); }
+          bookFill(bkLeafBack, null);
+        } else {
+          bkLeaf.className = 'bk-leaf2 on ' + (d.dir > 0 ? 'is-left' : 'is-right');
+          bookFill(bkLeft, nx.left);
+          bookFill(bkRight, s.right);
+          if (d.dir > 0) { bookFill(bkLeafFront, s.left); bookFill(bkLeafBack, nx.right); }
+          else { bookFill(bkLeafFront, nx.right); bookFill(bkLeafBack, s.left); }
+        }
+        playTurn('drag');
+      }
+      d.p = Math.min(1, Math.abs(dx) / (d.w * 0.9));
+      bookApply(d.p);
+    });
+
+    bookReadEl.addEventListener('pointerup', bookEndDrag);
+    bookReadEl.addEventListener('pointercancel', bookEndDrag);
+  }
 
   /* ---------------------------------------------------------------------
      4. Screens
@@ -2339,7 +3157,10 @@ html.is-locked,html.is-locked body{overflow:hidden}
       var rv = findVolume(comic, Number(bits[1] || 1));
       var rc = findChapter(rv, Number(bits[3] || 1));
       if (rv && rc && chapterOpen(rc)) {
-        if (state.key !== comic.id + ':' + rv.n + ':' + rc.n) renderChapter(comic, rv, rc);
+        if (state.key !== comic.id + ':' + rv.n + ':' + rc.n) {
+          renderChapter(comic, rv, rc);
+          setMode(state.mode, true);
+        }
       } else {
         location.replace('#volume/' + (rv ? rv.n : 1));
         return;
@@ -2577,7 +3398,7 @@ html.is-locked,html.is-locked body{overflow:hidden}
   window.addEventListener('resize', function () {
     if (document.documentElement.getAttribute('data-screen') === 'volume') fitReader();
   });
-  setMode('flip');
+  setMode(state.mode, true);
   route();
 })();
 </script>
